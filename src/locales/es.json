@@ -726,5 +726,9 @@
   {
     "Key": "ブラウザーを開けませんでした。",
     "Value": "No se pudo abrir el navegador."
+  },
+  {
+    "Key": "バックアップ",
+    "Value": "Copia de seguridad"
   }
 ]

@@ -14,6 +14,7 @@ namespace AppLayout
     {
         const string DownloadBase = "https://github.com/nekomimiyks/AppLayout/releases/download/";
         const string InstallerName = "AppLayout-Setup.exe";
+        const string CacheName = "AppLayout-GitHub-Updates";
         const int InstallerLimit = 50 * 1024 * 1024;
         const string Endpoint = "https://api.github.com/repos/nekomimiyks/AppLayout/releases/latest";
         internal static readonly Version InstalledVersion = ReadInstalledVersion();
@@ -95,7 +96,7 @@ namespace AppLayout
 
         internal static string Download(Update update)
         {
-            string folder = Path.Combine(Path.GetTempPath(), "AppLayout-update-" + Guid.NewGuid().ToString("N"));
+            string folder = Path.Combine(Path.GetTempPath(), CacheName, Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(folder);
             string path = Path.Combine(folder, InstallerName);
             try
@@ -149,6 +150,38 @@ namespace AppLayout
                 }
             }
             throw new IOException("AppLayout installer download failed.");
+        }
+
+        internal static void CleanOldDownloads()
+        {
+            string cache = Path.Combine(Path.GetTempPath(), CacheName);
+            try
+            {
+                if (!Directory.Exists(cache) || IsReparsePoint(cache)) return;
+                foreach (string folder in Directory.EnumerateDirectories(cache))
+                {
+                    Guid id;
+                    if (!Guid.TryParseExact(Path.GetFileName(folder), "N", out id)) continue;
+                    try
+                    {
+                        if (IsReparsePoint(folder)) continue;
+                        string path = Path.Combine(folder, InstallerName);
+                        if (!File.Exists(path) || IsReparsePoint(path) ||
+                            File.GetLastWriteTimeUtc(path) > DateTime.UtcNow.AddDays(-1)) continue;
+                        // An executing setup remains protected by Windows' executable mapping.
+                        RemoveDownload(path);
+                    }
+                    catch (IOException) { }
+                    catch (UnauthorizedAccessException) { }
+                }
+            }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        }
+
+        static bool IsReparsePoint(string path)
+        {
+            return (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0;
         }
 
         internal static void RemoveDownload(string path)

@@ -83,6 +83,24 @@ namespace AppLayout
             finally { if (s != null) Marshal.ReleaseComObject(s); }
         }
 
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
+        static extern int GetApplicationUserModelId(IntPtr process, ref uint length, StringBuilder appId);
+
+        internal static string PackageLaunchIdFor(uint pid)
+        {
+            IntPtr process = OpenProcess(0x1000, false, pid);
+            if (process == IntPtr.Zero) return "";
+            try
+            {
+                uint length = 0;
+                if (GetApplicationUserModelId(process, ref length, null) != 122) return "";
+                var id = new StringBuilder((int)length);
+                return GetApplicationUserModelId(process, ref length, id) == 0 ? id.ToString() : "";
+            }
+            catch (EntryPointNotFoundException) { return ""; }
+            finally { CloseHandle(process); }
+        }
+
         public static string ExePathFor(uint pid)
         {
             IntPtr h = OpenProcess(0x1000, false, pid);

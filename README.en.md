@@ -27,13 +27,13 @@ On the old PC, open settings and choose **Back up settings**. Copy the JSON file
 
 ## Screenshots
 
-![Main window in dark mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/en/main-dark.png)
+![Main window in dark mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/en/main-dark.png)
 
-![Main window in light mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/en/main-light.png)
+![Main window in light mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/en/main-light.png)
 
-![Edit layout](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/en/edit.png)
+![Edit layout](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/en/edit.png)
 
-![Settings and backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/en/settings-backup.png)
+![Settings and backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/en/settings-backup.png)
 
 Select About AppLayout in the lower-right corner to see the running version and links to the developer’s published apps. If the Microsoft Store app cannot open, the link opens in your default browser.
 

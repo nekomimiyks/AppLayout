@@ -27,13 +27,13 @@ Abre la configuración en el PC anterior y guarda la copia en JSON. Copia el arc
 
 ## Capturas de pantalla
 
-![Ventana principal en modo oscuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/es/main-dark.png)
+![Ventana principal en modo oscuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/es/main-dark.png)
 
-![Ventana principal en modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/es/main-light.png)
+![Ventana principal en modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/es/main-light.png)
 
-![Edición de una disposición](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/es/edit.png)
+![Edición de una disposición](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/es/edit.png)
 
-![Ajustes y copia de seguridad](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/es/settings-backup.png)
+![Ajustes y copia de seguridad](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/es/settings-backup.png)
 
 En la esquina inferior derecha, selecciona Acerca de AppLayout para ver la versión en uso y los enlaces a las aplicaciones del desarrollador. Si no se puede abrir la aplicación Microsoft Store, se abre el navegador predeterminado.
 

@@ -91,6 +91,7 @@ namespace AppLayout {
      if(exiting || checking || ReleaseCheck.InstalledVersion==null || !controller.CheckForUpdates)return;
      checking=true;
      ThreadPool.QueueUserWorkItem(delegate {
+      ReleaseCheck.CleanOldDownloads();
       ReleaseCheck.Update latest=null;
       try { latest=ReleaseCheck.CheckLatest(); }
       catch(System.Net.WebException) { }

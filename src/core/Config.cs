@@ -97,7 +97,7 @@ namespace AppLayout
                 AppId = w.AppId ?? "",
                 TitleMode = "none",
                 Title = "",
-                LaunchId = w.AppId ?? "",
+                LaunchId = string.IsNullOrEmpty(w.AppId) ? Native.PackageLaunchIdFor(w.Pid) : w.AppId,
                 Shortcut = "",
                 ExePath = w.ExePath ?? ""
             };

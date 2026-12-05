@@ -59,8 +59,21 @@ begin
 end;
 
 function InitializeUninstall(): Boolean;
+var
+  InstalledExe: String;
+  Stream: TFileStream;
 begin
-  Result := not CheckForMutexes('Local\AppLayoutGUI-Single');
+  InstalledExe := ExpandConstant('{app}\AppLayout.exe');
+  Result := True;
+  if not FileExists(InstalledExe) then
+    Exit;
+  { Windows denies write access while this specific executable is mapped. }
+  try
+    Stream := TFileStream.Create(InstalledExe, fmOpenReadWrite or fmShareDenyNone);
+    Stream.Free;
+  except
+    Result := False;
+  end;
   if not Result then
     SuppressibleMsgBox(CustomMessage('CloseBeforeUninstall'), mbError, MB_OK, IDOK);
 end;

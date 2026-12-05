@@ -10,7 +10,7 @@ namespace AppLayout
     {
         const int QueryEndSession = 0x0011;
         const int EndSession = 0x0016;
-        const long CloseApp = 0x40000000;
+        const long CloseApp = 0x00000001; // ENDSESSION_CLOSEAPP (WinUser.h)
         const long Logoff = 0x80000000;
         const int InsufficientBuffer = 122;
         const uint NoCrash = 1, NoHang = 2, NoReboot = 8;

@@ -28,7 +28,7 @@ namespace AppLayout
         bool tracksDisplays;
         internal bool DisplayReady { get { return !tracksDisplays || displays.IsReady(CurrentSignal); } }
         int CurrentSignal { get { return Interlocked.CompareExchange(ref displaySignal, 0, 0); } }
-        readonly HashSet<string> launchedAtStartup = new HashSet<string>();
+        readonly HashSet<string> launchedAtStartup = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         bool launchPassDone;
         public string LogPath;
 
@@ -116,10 +116,9 @@ namespace AppLayout
                         lock (store.Sync)
                         {
                             if (!stopping && store.Config.Enabled && store.Config.LaunchMissingAtStartup &&
-                                DisplayReady && store.Apps == apps && !launchedAtStartup.Contains(a.Id) &&
-                                !WindowScanner.HasCloakedMatch(wins, a) && TryLaunch(a))
+                                DisplayReady && store.Apps == apps &&
+                                !WindowScanner.HasCloakedMatch(wins, a) && TryLaunch(a, wins))
                             {
-                                launchedAtStartup.Add(a.Id);
                                 st.Text = "起動しました";
                             }
                         }
@@ -189,25 +188,45 @@ namespace AppLayout
             }
         }
 
-        bool TryLaunch(AppEntry a)
+        bool TryLaunch(AppEntry a, List<WinInfo> windows)
+        {
+            return TryLaunch(a, windows, delegate(ProcessStartInfo target)
+            {
+                using (Process.Start(target)) { }
+            });
+        }
+
+        internal bool TryLaunch(AppEntry a, List<WinInfo> windows, Action<ProcessStartInfo> start)
         {
             // ブラウザ型アプリ（Chromeアプリ等）は本体プロセスが別用途で動いていても起動する
             bool hostedApp = !string.IsNullOrEmpty(a.AppId);
             try
             {
+                if (hostedApp && windows.Exists(w => !WindowScanner.IsOwn(w) && string.Equals(w.AppId, a.AppId, StringComparison.OrdinalIgnoreCase))) return false;
                 if (!hostedApp)
                 {
                     var processes = Process.GetProcessesByName(a.Process ?? "");
                     foreach (var process in processes) process.Dispose();
                     if (processes.Length > 0) return false;
                 }
+                ProcessStartInfo target;
                 if (!string.IsNullOrEmpty(a.Shortcut) && File.Exists(a.Shortcut))
-                    Process.Start(new ProcessStartInfo(a.Shortcut) { UseShellExecute = true });
-                else if (!string.IsNullOrEmpty(a.LaunchId))
-                    Process.Start("explorer.exe", "shell:AppsFolder\\" + a.LaunchId);
-                else if (!string.IsNullOrEmpty(a.ExePath) && File.Exists(a.ExePath))
-                    Process.Start(new ProcessStartInfo(a.ExePath) { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(a.ExePath) });
-                else return false;
+                    target = new ProcessStartInfo(Path.GetFullPath(a.Shortcut)) { UseShellExecute = true };
+                else if (string.IsNullOrEmpty(a.LaunchId) && !string.IsNullOrEmpty(a.ExePath) && File.Exists(a.ExePath))
+                {
+                    string path = Path.GetFullPath(a.ExePath);
+                    target = new ProcessStartInfo(path) { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(path) };
+                }
+                else
+                {
+                    string id = string.IsNullOrEmpty(a.LaunchId) ? PackagedLaunch.Resolve(a.ExePath) : a.LaunchId;
+                    if (id.Length == 0) return false;
+                    target = new ProcessStartInfo("explorer.exe", "shell:AppsFolder\\" + id);
+                }
+                string key = target.FileName + "\0" + target.Arguments;
+                if (launchedAtStartup.Contains(key)) return false;
+                start(target);
+                launchedAtStartup.Add(key);
                 return true;
             }
             catch (Exception ex) { Log("起動失敗 " + a.Name + ": " + ex.Message); return false; }

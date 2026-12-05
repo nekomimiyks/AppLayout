@@ -27,13 +27,13 @@ Sur l’ancien PC, ouvrez les paramètres et créez une sauvegarde JSON. Copiez 
 
 ## Captures d’écran
 
-![Fenêtre principale en mode sombre](https://raw.githubusercontent.com/nekomimiyks/AppLayout/26c43f945695644895426e43eca75ea1fd3ea786/fr/main-dark.png)
+![Fenêtre principale en mode sombre](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/fr/main-dark.png)
 
-![Fenêtre principale en mode clair](https://raw.githubusercontent.com/nekomimiyks/AppLayout/26c43f945695644895426e43eca75ea1fd3ea786/fr/main-light.png)
+![Fenêtre principale en mode clair](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/fr/main-light.png)
 
-![Modification d’une disposition](https://raw.githubusercontent.com/nekomimiyks/AppLayout/26c43f945695644895426e43eca75ea1fd3ea786/fr/edit.png)
+![Modification d’une disposition](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/fr/edit.png)
 
-![Paramètres et sauvegarde](https://raw.githubusercontent.com/nekomimiyks/AppLayout/26c43f945695644895426e43eca75ea1fd3ea786/fr/settings-backup.png)
+![Paramètres et sauvegarde](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/fr/settings-backup.png)
 
 En bas à droite, ouvrez À propos d’AppLayout pour voir la version en cours et les liens vers les applications publiées. Si l’application Microsoft Store ne peut pas s’ouvrir, le lien s’ouvre dans le navigateur par défaut.
 

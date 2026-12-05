@@ -27,13 +27,13 @@ No PC antigo, abra as configurações e faça um backup em JSON. Copie o arquivo
 
 ## Capturas de tela
 
-![Janela principal no modo escuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/26c43f945695644895426e43eca75ea1fd3ea786/pt/main-dark.png)
+![Janela principal no modo escuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/pt/main-dark.png)
 
-![Janela principal no modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/26c43f945695644895426e43eca75ea1fd3ea786/pt/main-light.png)
+![Janela principal no modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/pt/main-light.png)
 
-![Edição de layout](https://raw.githubusercontent.com/nekomimiyks/AppLayout/26c43f945695644895426e43eca75ea1fd3ea786/pt/edit.png)
+![Edição de layout](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/pt/edit.png)
 
-![Configurações e backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/26c43f945695644895426e43eca75ea1fd3ea786/pt/settings-backup.png)
+![Configurações e backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/pt/settings-backup.png)
 
 No canto inferior direito, abra Sobre o AppLayout para ver a versão em uso e os links para os aplicativos publicados. Se o aplicativo Microsoft Store não puder ser aberto, o link abrirá no navegador padrão.
 

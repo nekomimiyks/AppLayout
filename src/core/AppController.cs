@@ -284,11 +284,13 @@ namespace AppLayout {
   public bool AutoStart {
 #if STORE_BUILD
    get {
+    if(!StoreUpdateRestart.HasPackageIdentity())return false;
     try { return IsStartupEnabled(ReadStartupResult(Windows.ApplicationModel.StartupTask.GetAsync("AppLayoutStartup")).State); }
     catch(System.Runtime.InteropServices.COMException){return false;}
     catch(TimeoutException){return false;}
    }
    set {
+    if(!StoreUpdateRestart.HasPackageIdentity())throw new InvalidOperationException();
     var task=ReadStartupResult(Windows.ApplicationModel.StartupTask.GetAsync("AppLayoutStartup"));
     if(value)ReadStartupResult(task.RequestEnableAsync());
     else task.Disable();
@@ -317,7 +319,14 @@ namespace AppLayout {
    return operation.GetResults();
   }
 #endif
-  public void Start() { keeper.Start(); } public void Stop() { stopped=true;keeper.Stop(); }
+  public void Start() { keeper.Start(); } public void Stop() { if(stopped)return;stopped=true;keeper.Stop(); }
+#if STORE_BUILD
+  internal void PrepareForPackageUpdate() {
+   Stop();
+   // UI edits are saved when accepted. Let any in-flight display migration finish its atomic save.
+   lock(store.Sync) { }
+  }
+#endif
   public string Language {
    get {return L.NormalizeSelection(store.Config.Language);}
    set {

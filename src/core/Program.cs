@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Threading;
 using System.Windows.Forms;
@@ -15,8 +15,16 @@ namespace AppLayout
         static void Main(string[] args)
         {
             Native.MakeDpiAware();
-            bool startup = false;
-            foreach (var a in args) if (a.Equals("/startup", StringComparison.OrdinalIgnoreCase)) startup = true;
+            bool startup = Array.Exists(args, a => a.Equals("/startup", StringComparison.OrdinalIgnoreCase));
+            bool startHidden = startup;
+#if STORE_BUILD
+            var restart = StoreUpdateRestart.Activation(args);
+            if (restart != StoreUpdateRestart.Resume.None)
+            {
+                startup = false;
+                startHidden = restart == StoreUpdateRestart.Resume.Tray;
+            }
+#endif
 
             bool created;
             // 単一起動の判定より先にイベントを確保し、初回起動中の表示要求も保持する。
@@ -25,6 +33,9 @@ namespace AppLayout
             {
                 if (!created)
                 {
+#if STORE_BUILD
+                    if (restart != StoreUpdateRestart.Resume.None) return;
+#endif
                     // 既に起動中なら、そちらのウィンドウを前面に出す
                     Native.AllowSetForegroundWindow(-1);
                     showEvent.Set();
@@ -43,7 +54,10 @@ namespace AppLayout
                 L.SetLanguage(store.Config.Language);
                 var controller = new AppController(store, startup);
                 using (var form = UiFactory.CreateMainForm(controller))
-                    Shell.Run(form, controller, startup);
+#if STORE_BUILD
+                using (StoreUpdateRestart.AttachIfPackaged(form, controller, store.Path, startHidden))
+#endif
+                    Shell.Run(form, controller, startHidden);
             }
         }
     }

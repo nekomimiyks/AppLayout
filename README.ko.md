@@ -27,13 +27,13 @@ AppLayout은 Windows 창의 위치와 크기를 저장하고 저장된 배치로
 
 ## 스크린샷
 
-![기본 화면(어두운 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/26c43f945695644895426e43eca75ea1fd3ea786/ko/main-dark.png)
+![기본 화면(어두운 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/ko/main-dark.png)
 
-![기본 화면(밝은 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/26c43f945695644895426e43eca75ea1fd3ea786/ko/main-light.png)
+![기본 화면(밝은 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/ko/main-light.png)
 
-![배치 편집](https://raw.githubusercontent.com/nekomimiyks/AppLayout/26c43f945695644895426e43eca75ea1fd3ea786/ko/edit.png)
+![배치 편집](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/ko/edit.png)
 
-![설정 및 백업](https://raw.githubusercontent.com/nekomimiyks/AppLayout/26c43f945695644895426e43eca75ea1fd3ea786/ko/settings-backup.png)
+![설정 및 백업](https://raw.githubusercontent.com/nekomimiyks/AppLayout/abe6c6f3c97f7cd30242ce53d5811699c1fb010a/ko/settings-backup.png)
 
 오른쪽 아래의 AppLayout 정보에서 실행 중인 버전과 개발자가 공개한 앱의 링크를 볼 수 있습니다. Microsoft Store 앱을 열 수 없으면 기본 브라우저에서 목록을 엽니다.
 

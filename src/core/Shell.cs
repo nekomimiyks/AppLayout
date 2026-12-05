@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Windows.Forms;
 namespace AppLayout {
  public static class Shell {
-  public static void Run(Form form, AppController controller, bool startupMode) {
+  public static void Run(Form form, AppController controller, bool startHidden) {
    bool exiting = false;
    int languageRefreshPending = 0;
    var ui = SynchronizationContext.Current as WindowsFormsSynchronizationContext ?? new WindowsFormsSynchronizationContext();
@@ -149,7 +149,7 @@ namespace AppLayout {
     try {
      controller.Start();
      updateSettingChanged(null,EventArgs.Empty);
-     if (!startupMode) Application.Run(form);
+     if (!startHidden) Application.Run(form);
      else {
       form.ShowInTaskbar=false;
       // MainForm に渡すとメッセージループ開始時に表示されるため、通知領域からの要求まで隠しておく。

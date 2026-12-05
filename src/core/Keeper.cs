@@ -86,6 +86,7 @@ namespace AppLayout
             var result = new Dictionary<AppEntry, EntryStatus>();
             lock (store.Sync)
             {
+                if (stopping) return 1;
                 if (tracksDisplays && (signal != CurrentSignal || !displays.Observe(key, signal, uptime.ElapsedMilliseconds)))
                 {
                     Publish(result);

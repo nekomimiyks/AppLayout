@@ -730,5 +730,41 @@
   {
     "Key": "バックアップ",
     "Value": "Backup"
+  },
+  {
+    "Key": "起動パスが違います",
+    "Value": "The launch path is different."
+  },
+  {
+    "Key": "起動パス",
+    "Value": "Launch path"
+  },
+  {
+    "Key": "参照…",
+    "Value": "Browse…"
+  },
+  {
+    "Key": "現在のパスを使う",
+    "Value": "Use current path"
+  },
+  {
+    "Key": "対象アプリを確認できません。編集画面を開き直してください。",
+    "Value": "The running app could not be identified. Reopen the editor."
+  },
+  {
+    "Key": "ファイルのフルパスを入力してください。",
+    "Value": "Enter the full path to the file."
+  },
+  {
+    "Key": "起動するファイルを選択",
+    "Value": "Select a file to launch"
+  },
+  {
+    "Key": "実行ファイル",
+    "Value": "Executable files"
+  },
+  {
+    "Key": "すべてのファイル",
+    "Value": "All files"
   }
 ]

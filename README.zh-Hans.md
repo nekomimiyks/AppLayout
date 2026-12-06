@@ -21,19 +21,19 @@ AppLayout 可以保存 Windows 窗口的位置和大小，并将窗口恢复到�
 
 可以为不同的显示器配置分别保存布局。连接或断开显示器后，请等待配置更新，再排列窗口并开启对应行。恢复相同配置时，AppLayout 会选用对应的布局。备份包含所有配置。升级后，旧布局将归入首次检测到的配置。
 
+在编辑窗口中直接输入启动路径，或点击“浏览”选择 EXE 文件。如果运行中的应用使用不同的路径，可选择“使用当前路径”，然后确认保存。登录时会先排列已打开的窗口，首次检查布局约 60 秒后再启动仍未运行的已注册应用。
+
 ## 备份和还原设置
 
 在旧电脑上打开设置，选择**备份设置**并保存 JSON 文件。将文件复制到新电脑，选择**从备份还原**。重新启用自动布局前，请检查显示器。
 
 ## 界面截图
 
-![主界面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/zh-Hans/main-dark.png)
+![主界面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/zh-Hans/main-dark.png)
 
-![主界面（浅色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/zh-Hans/main-light.png)
+![主界面（浅色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/zh-Hans/main-light.png)
 
-![编辑布局](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/zh-Hans/edit.png)
-
-![设置与备份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/zh-Hans/settings-backup.png)
+![设置与备份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/zh-Hans/settings-backup.png)
 
 点击主窗口右下角的“关于 AppLayout”可查看当前版本和开发者发布的应用。无法打开 Microsoft Store 应用时，将在默认浏览器中打开列表。
 

@@ -730,5 +730,41 @@
   {
     "Key": "バックアップ",
     "Value": "Sauvegarde"
+  },
+  {
+    "Key": "起動パスが違います",
+    "Value": "Le chemin de lancement est différent."
+  },
+  {
+    "Key": "起動パス",
+    "Value": "Chemin de lancement"
+  },
+  {
+    "Key": "参照…",
+    "Value": "Parcourir…"
+  },
+  {
+    "Key": "現在のパスを使う",
+    "Value": "Utiliser le chemin actuel"
+  },
+  {
+    "Key": "対象アプリを確認できません。編集画面を開き直してください。",
+    "Value": "Impossible d’identifier l’application en cours. Rouvrez la fenêtre de modification."
+  },
+  {
+    "Key": "ファイルのフルパスを入力してください。",
+    "Value": "Saisissez le chemin complet du fichier."
+  },
+  {
+    "Key": "起動するファイルを選択",
+    "Value": "Choisir le fichier à lancer"
+  },
+  {
+    "Key": "実行ファイル",
+    "Value": "Fichiers exécutables"
+  },
+  {
+    "Key": "すべてのファイル",
+    "Value": "Tous les fichiers"
   }
 ]

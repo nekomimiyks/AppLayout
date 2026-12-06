@@ -24,11 +24,13 @@ GitHub版の「設定を開く」で「更新を自動で確認」をONにする
 
 ディスプレイの構成ごとに配置を保存できます。モニターを接続・切断して上部の「ディスプレイ構成」が更新されたら、各ウィンドウを並べて対象行を **ON** にします。同じ構成に戻ると、その構成の配置が選ばれます。「配置を有効」が **ON** の間は自動で戻ります。構成は台数・解像度・画面の並び・メイン画面で判定します。バックアップには全構成が含まれます。旧設定は、更新後に最初に確定した構成に引き継がれます。
 
+「編集」で起動パスを直接入力するか、「参照…」からEXEを選びます。実行中のアプリと登録パスが違うときは「現在のパスを使う」も選べます。「登録を確定」で保存します。ログオン時は起動済みのウィンドウを先に配置し、最初の配置確認から約60秒後に未起動の登録アプリを起動します。
+
 ## 設定のバックアップと復元
 
 右上の **「設定を開く」** を押すと、バックアップと復元のボタンが表示されます。
 
-![設定画面。「設定をバックアップ」と「バックアップから復元」のボタン](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/ja/settings-backup.png)
+![設定画面。「設定をバックアップ」と「バックアップから復元」のボタン](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/ja/settings-backup.png)
 
 1. 元のPCで **「設定をバックアップ」** を押し、JSONファイルを保存します。
 2. USBメモリやOneDriveなどで、保存したJSONを新しいPCにコピーします。
@@ -39,18 +41,16 @@ GitHub版の「設定を開く」で「更新を自動で確認」をONにする
 
 ## スクリーンショット
 
-![メイン画面（ダーク）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/ja/main-dark.png)
+![メイン画面（ダーク）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/ja/main-dark.png)
 
-![メイン画面（ライト）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/ja/main-light.png)
-
-![配置の編集](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/ja/edit.png)
+![メイン画面（ライト）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/ja/main-light.png)
 
 メイン画面の右下にある「アプリについて」から、実行中のバージョンと開発元の公開アプリ一覧を確認できます。Microsoft StoreのリンクはStoreアプリを優先し、開けない場合は既定のブラウザーで表示します。
 
 
 ## ソースからビルド
 
-インストーラーを作る場合は、Inno Setup の `ISCC.exe` のパスを `-Compiler` に指定して `installer\pack.ps1 -Version 1.4.4 -OutDir .\dist` を実行します。
+インストーラーを作る場合は、Inno Setup の `ISCC.exe` のパスを `-Compiler` に指定して `installer\pack.ps1 -Version 1.4.6 -OutDir .\dist` を実行します。
 
 WindowsのPowerShellで次を実行します。Windowsの.NET Frameworkコンパイラで `AppLayout.exe` が生成されます。
 

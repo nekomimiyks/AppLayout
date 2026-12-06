@@ -730,5 +730,41 @@
   {
     "Key": "バックアップ",
     "Value": "Sicherung"
+  },
+  {
+    "Key": "起動パスが違います",
+    "Value": "Der Startpfad weicht ab."
+  },
+  {
+    "Key": "起動パス",
+    "Value": "Startpfad"
+  },
+  {
+    "Key": "参照…",
+    "Value": "Durchsuchen…"
+  },
+  {
+    "Key": "現在のパスを使う",
+    "Value": "Aktuellen Pfad verwenden"
+  },
+  {
+    "Key": "対象アプリを確認できません。編集画面を開き直してください。",
+    "Value": "Die laufende App konnte nicht ermittelt werden. Öffnen Sie den Editor erneut."
+  },
+  {
+    "Key": "ファイルのフルパスを入力してください。",
+    "Value": "Geben Sie den vollständigen Dateipfad ein."
+  },
+  {
+    "Key": "起動するファイルを選択",
+    "Value": "Datei zum Starten auswählen"
+  },
+  {
+    "Key": "実行ファイル",
+    "Value": "Ausführbare Dateien"
+  },
+  {
+    "Key": "すべてのファイル",
+    "Value": "Alle Dateien"
   }
 ]

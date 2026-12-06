@@ -730,5 +730,41 @@
   {
     "Key": "バックアップ",
     "Value": "Backup"
+  },
+  {
+    "Key": "起動パスが違います",
+    "Value": "O caminho de inicialização é diferente."
+  },
+  {
+    "Key": "起動パス",
+    "Value": "Caminho de inicialização"
+  },
+  {
+    "Key": "参照…",
+    "Value": "Procurar…"
+  },
+  {
+    "Key": "現在のパスを使う",
+    "Value": "Usar o caminho atual"
+  },
+  {
+    "Key": "対象アプリを確認できません。編集画面を開き直してください。",
+    "Value": "Não foi possível identificar o aplicativo em execução. Abra o editor novamente."
+  },
+  {
+    "Key": "ファイルのフルパスを入力してください。",
+    "Value": "Insira o caminho completo do arquivo."
+  },
+  {
+    "Key": "起動するファイルを選択",
+    "Value": "Selecionar o arquivo a abrir"
+  },
+  {
+    "Key": "実行ファイル",
+    "Value": "Arquivos executáveis"
+  },
+  {
+    "Key": "すべてのファイル",
+    "Value": "Todos os arquivos"
   }
 ]

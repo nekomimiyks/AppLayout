@@ -21,19 +21,19 @@ AppLayout 可以儲存 Windows 視窗的位置和大小，並將視窗還原到�
 
 可針對不同的顯示器配置分別儲存配置。連接或拔除顯示器後，請等待配置更新，再排列視窗並開啟對應列。回到相同的顯示器配置時，AppLayout 會選用對應的配置。備份包含所有顯示器配置。更新後，舊配置會移入首次偵測到的顯示器配置。
 
+在編輯視窗中直接輸入啟動路徑，或點選「瀏覽」選取 EXE 檔案。如果執行中的應用程式使用不同的路徑，可選擇「使用目前路徑」，然後確認儲存。登入時會先排列已開啟的視窗，首次檢查配置約 60 秒後再啟動仍未執行的已登錄應用程式。
+
 ## 備份和還原設定
 
 在舊電腦上開啟設定，選擇**備份設定**並儲存 JSON 檔案。將檔案複製到新電腦，選擇**從備份還原**。重新啟用自動配置前，請檢查螢幕。
 
 ## 介面截圖
 
-![主介面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/zh-Hant/main-dark.png)
+![主介面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/zh-Hant/main-dark.png)
 
-![主介面（淺色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/zh-Hant/main-light.png)
+![主介面（淺色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/zh-Hant/main-light.png)
 
-![編輯配置](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/zh-Hant/edit.png)
-
-![設定與備份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/zh-Hant/settings-backup.png)
+![設定與備份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/zh-Hant/settings-backup.png)
 
 點選主視窗右下角的「關於 AppLayout」即可查看目前版本及開發者發佈的應用程式。若無法開啟 Microsoft Store 應用程式，會在預設瀏覽器中開啟清單。
 

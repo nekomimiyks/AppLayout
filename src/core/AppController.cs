@@ -224,7 +224,7 @@ namespace AppLayout {
     }
     e = NewEntry(window);
    }
-   using (var d = new EntryEditDialog(e, !row.Saved)) { if (d.ShowDialog(owner) != DialogResult.OK) return false; }
+   using (var d = new EntryEditDialog(e, !row.Saved, row.Window)) { if (d.ShowDialog(owner) != DialogResult.OK) return false; }
    lock(store.Sync) {
     RequireDisplay(row.Display);
     var previous = store.Apps;

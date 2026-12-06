@@ -21,19 +21,19 @@ Schalten Sie die Zeile auf **OFF**, um das gespeicherte Layout zu entfernen. Üb
 
 Speichern Sie Anordnungen separat für jede Bildschirmkonfiguration. Warten Sie nach dem Anschließen oder Trennen eines Monitors, bis die Anzeige aktualisiert wurde, ordnen Sie die Fenster an und schalten Sie die gewünschten Zeilen **ON**. AppLayout wählt die gespeicherten Anordnungen bei derselben Konfiguration erneut aus. Sicherungen enthalten alle Konfigurationen. Bisherige Anordnungen werden der ersten erkannten Konfiguration zugeordnet.
 
+Geben Sie beim Bearbeiten den Startpfad ein oder wählen Sie über „Durchsuchen“ eine EXE-Datei. Bei einer Abweichung können Sie den aktuellen Pfad der laufenden App übernehmen. Bestätigen Sie die Änderung. Beim Anmelden ordnet AppLayout zuerst die geöffneten Fenster an. Etwa 60 Sekunden nach der ersten Prüfung startet es noch fehlende registrierte Apps.
+
 ## Einstellungen sichern und wiederherstellen
 
 Öffnen Sie auf dem alten PC die Einstellungen und sichern Sie sie als JSON-Datei. Kopieren Sie die Datei auf den neuen PC und wählen Sie **Aus Sicherung wiederherstellen**. Prüfen Sie die Bildschirme, bevor Sie die automatische Anordnung wieder aktivieren.
 
 ## Screenshots
 
-![Hauptfenster im Dunkelmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/de/main-dark.png)
+![Hauptfenster im Dunkelmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/de/main-dark.png)
 
-![Hauptfenster im Hellmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/de/main-light.png)
+![Hauptfenster im Hellmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/de/main-light.png)
 
-![Layout bearbeiten](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/de/edit.png)
-
-![Einstellungen und Sicherung](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/de/settings-backup.png)
+![Einstellungen und Sicherung](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/de/settings-backup.png)
 
 Unter „Über AppLayout“ unten rechts finden Sie die laufende Version und Links zu den veröffentlichten Apps. Falls die Microsoft Store-App nicht geöffnet werden kann, öffnet sich die Seite im Standardbrowser.
 

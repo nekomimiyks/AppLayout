@@ -21,19 +21,19 @@ AppLayout은 Windows 창의 위치와 크기를 저장하고 저장된 배치로
 
 디스플레이 구성별로 배치를 저장할 수 있습니다. 모니터를 연결하거나 분리한 뒤 구성이 갱신되면 창을 원하는 위치에 놓고 해당 행을 **ON**으로 전환하세요. 같은 구성으로 돌아오면 저장된 배치가 선택됩니다. 백업에는 모든 구성이 포함됩니다. 기존 배치는 업데이트 후 처음 감지된 구성으로 이전됩니다.
 
+편집 화면에서 실행 경로를 직접 입력하거나 찾아보기로 EXE 파일을 선택한 뒤 확정해 저장하세요. 실행 중인 앱의 경로가 다르면 현재 경로를 사용할 수 있습니다. 로그인하면 열린 창을 먼저 배치하고, 첫 배치 확인 후 약 60초 뒤에도 실행되지 않은 등록 앱을 시작합니다.
+
 ## 설정 백업 및 복원
 
 기존 PC에서 설정을 열고 **설정 백업**을 선택해 JSON 파일을 저장합니다. 새 PC로 복사한 뒤 **백업에서 복원**을 선택합니다. 자동 배치를 다시 켜기 전에 모니터를 확인하세요.
 
 ## 스크린샷
 
-![기본 화면(어두운 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/ko/main-dark.png)
+![기본 화면(어두운 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/ko/main-dark.png)
 
-![기본 화면(밝은 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/ko/main-light.png)
+![기본 화면(밝은 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/ko/main-light.png)
 
-![배치 편집](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/ko/edit.png)
-
-![설정 및 백업](https://raw.githubusercontent.com/nekomimiyks/AppLayout/a96a9607b9d78a8a4fcb432afcc0b41a39150ac6/ko/settings-backup.png)
+![설정 및 백업](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/ko/settings-backup.png)
 
 오른쪽 아래의 AppLayout 정보에서 실행 중인 버전과 개발자가 공개한 앱의 링크를 볼 수 있습니다. Microsoft Store 앱을 열 수 없으면 기본 브라우저에서 목록을 엽니다.
 

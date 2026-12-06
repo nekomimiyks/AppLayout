@@ -22,7 +22,8 @@ namespace AppLayout
         readonly AutoResetEvent wake = new AutoResetEvent(false);
         Thread thread;
         volatile bool stopping;
-        readonly bool startupMode;
+        const long StartupGraceMilliseconds = 60000;
+        long firstPlacementAt = -1;
         readonly Stopwatch uptime = Stopwatch.StartNew();
         int displaySignal;
         bool tracksDisplays;
@@ -38,7 +39,6 @@ namespace AppLayout
         {
             this.store = store;
             displays = new DisplayDetection(store);
-            this.startupMode = startupMode;
             launchPassDone = !startupMode;
         }
 
@@ -100,7 +100,7 @@ namespace AppLayout
             var wins = apps.Count == 0 ? new List<WinInfo>() : WindowScanner.ReadAll();
             Dictionary<IntPtr, int> assignments;
             var matchesByEntry = WindowScanner.MatchLayouts(apps, wins, out assignments);
-            bool doLaunch = !launchPassDone && uptime.Elapsed.TotalSeconds > 20;
+            bool placementDeferred = false;
 
             foreach (var a in apps)
             {
@@ -111,18 +111,6 @@ namespace AppLayout
                 if (matches.Count == 0)
                 {
                     st = new EntryStatus { Text = "未起動（ウィンドウなし）", Kind = 2 };
-                    if (doLaunch && launchMissing && enabled)
-                    {
-                        lock (store.Sync)
-                        {
-                            if (!stopping && store.Config.Enabled && store.Config.LaunchMissingAtStartup &&
-                                DisplayReady && store.Apps == apps &&
-                                !WindowScanner.HasCloakedMatch(wins, a) && TryLaunch(a, wins))
-                            {
-                                st.Text = "起動しました";
-                            }
-                        }
-                    }
                 }
                 else if (matches.Count > 1 || assignments[matches[0].Handle] > 1)
                     st = new EntryStatus { Text = "該当が複数", Kind = 1 };
@@ -135,6 +123,7 @@ namespace AppLayout
                     else
                     {
                         int r = Apply(w, a, apps, true);
+                        if (r == WindowScanner.PlacementDeferred) placementDeferred = true;
                         if (r == 1) st = new EntryStatus { Text = "位置を戻しました", Kind = 0 };
                         else if (r == 0 || r == WindowScanner.PlacementDeferred) st = new EntryStatus { Text = "配置中", Kind = 0 };
                         else
@@ -147,14 +136,35 @@ namespace AppLayout
                 }
                 result[a] = st;
             }
-            if (doLaunch)
+            if (!launchPassDone && !stopping)
             {
-                lock (store.Sync) launchPassDone = DisplayReady && store.Apps == apps;
-                if (launchPassDone) launchedAtStartup.Clear();
+                long now = uptime.ElapsedMilliseconds;
+                if (firstPlacementAt < 0) firstPlacementAt = now;
+                if (now - firstPlacementAt >= StartupGraceMilliseconds && !placementDeferred)
+                {
+                    if (enabled && launchMissing)
+                    {
+                        foreach (var entry in apps)
+                        {
+                            if (matchesByEntry[entry].Count != 0) continue;
+                            // 起動待ちの間や直前の別アプリの起動で増えたウィンドウも確認する。
+                            var current = WindowScanner.ReadAll();
+                            if (current.Exists(w => !WindowScanner.IsOwn(w) && entry.Matches(w))) continue;
+                            lock (store.Sync)
+                            {
+                                if (stopping || !store.Config.Enabled || !store.Config.LaunchMissingAtStartup ||
+                                    !DisplayReady || store.Apps != apps) break;
+                                if (TryLaunch(entry, current)) result[entry].Text = "起動しました";
+                            }
+                        }
+                    }
+                    lock (store.Sync) launchPassDone = DisplayReady && store.Apps == apps;
+                    if (launchPassDone) launchedAtStartup.Clear();
+                }
             }
 
             Publish(result);
-            return interval;
+            return launchPassDone ? interval : Math.Min(interval, 2);
         }
 
         void Publish(Dictionary<AppEntry, EntryStatus> result)

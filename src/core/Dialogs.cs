@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.IO;
 using System.Windows.Forms;
 
 namespace AppLayout
@@ -81,7 +82,7 @@ namespace AppLayout
     public class EntryEditDialog : DpiAwareForm
     {
         readonly AppEntry entry;
-        TextBox txtName, txtTitle;
+        TextBox txtName, txtTitle, txtPath;
         ThemedSelect cmbMode;
         NumericUpDown numX, numY, numW, numH;
         CheckBox chkMax;
@@ -98,7 +99,9 @@ namespace AppLayout
         static readonly string[] ModeKeys = { "none", "exact", "contains", "regex" };
         static readonly string[] ModeLabels = { "アプリで判定", "タイトルが完全に一致", "タイトルに含む", "正規表現" };
 
-        public EntryEditDialog(AppEntry e, bool isNew)
+        AppEntry pendingLaunchTarget;
+
+        public EntryEditDialog(AppEntry e, bool isNew, WinInfo runningWindow = null)
         {
             entry = e;
             AppTheme.Apply(this);
@@ -129,6 +132,47 @@ namespace AppLayout
             txtName = new TextBox { Name = "EntryName", Text = e.Name ?? "", MaxLength = 200, Dock = DockStyle.Fill };
             AddBlock(Field(L.T("名前"), txtName));
 
+            txtPath = new TextBox { Name = "RegisteredExePath", Text = e.ExePath ?? "", Multiline = false, WordWrap = false };
+            var pathRow = new TableLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, ColumnCount = 2, RowCount = 1, Margin = Padding.Empty };
+            pathRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            pathRow.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            var pathField = Field(L.T("起動パス"), txtPath);
+            pathField.Margin = Padding.Empty;
+            pathRow.Controls.Add(pathField, 0, 0);
+            var browse = AppTheme.Button(L.T("参照…"), false);
+            browse.Name = "BrowseLaunchPath";
+            browse.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            browse.Click += delegate { BrowseLaunchPath(); };
+            pathRow.Controls.Add(browse, 1, 0);
+            AddBlock(pathRow);
+            if (!isNew && !string.IsNullOrEmpty(e.ExePath) && runningWindow != null && !string.IsNullOrEmpty(runningWindow.ExePath) &&
+                !string.Equals(e.ExePath, runningWindow.ExePath, StringComparison.OrdinalIgnoreCase))
+            {
+                var actions = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, Margin = Padding.Empty, WrapContents = true };
+                var warning = new Label { Name = "LaunchPathWarning", AutoSize = true, ForeColor = AppTheme.Warning,
+                    Anchor = AnchorStyles.Left, Margin = new Padding(0, Ui.S(4), 0, 0) };
+                L.BindText(warning, "起動パスが違います");
+                var update = AppTheme.Button(L.T("現在のパスを使う"), false);
+                update.Name = "UseCurrentLaunchPath";
+                actions.Controls.AddRange(new Control[] { warning, update });
+                AddBlock(actions);
+                update.Click += delegate {
+                    var live = WindowScanner.Describe(runningWindow.Handle, null);
+                    if (live == null || live.Pid != runningWindow.Pid || !e.Matches(live) ||
+                        !string.Equals(live.ExePath, runningWindow.ExePath, StringComparison.OrdinalIgnoreCase))
+                    {
+                        MessageBox.Show(this, L.T("対象アプリを確認できません。編集画面を開き直してください。"), Text);
+                        return;
+                    }
+                    pendingLaunchTarget = AppEntry.FromWindow(live);
+                    txtPath.Text = live.ExePath;
+                };
+                Action showMismatch = delegate {
+                    actions.Visible = !string.Equals(txtPath.Text, runningWindow.ExePath, StringComparison.OrdinalIgnoreCase);
+                };
+                txtPath.TextChanged += delegate { showMismatch(); };
+                showMismatch();
+            }
             AddSection(L.T("配置"));
             var geometry = new TableLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 2, Margin = Padding.Empty };
             geometry.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50)); geometry.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
@@ -221,6 +265,32 @@ namespace AppLayout
             base.Dispose(disposing);
         }
 
+        static bool IsFullFilePath(string path)
+        {
+            try {
+                var root = Path.GetPathRoot(path);
+                return root != null && (root.Length == 3 && root[1] == ':' || root.StartsWith(@"\\")) &&
+                    path.Length > root.Length && path.IndexOfAny(new[] { '*', '?' }, root.Length) < 0 &&
+                    Path.GetFileName(Path.GetFullPath(path)).Length > 0;
+            } catch (ArgumentException) { return false; }
+            catch (NotSupportedException) { return false; }
+            catch (PathTooLongException) { return false; }
+        }
+
+        void BrowseLaunchPath()
+        {
+            using (var picker = new OpenFileDialog { Title = L.T("起動するファイルを選択"), CheckFileExists = true,
+                RestoreDirectory = true, Filter = L.T("実行ファイル") + " (*.exe)|*.exe|" + L.T("すべてのファイル") + " (*.*)|*.*" })
+            {
+                string path = txtPath.Text.Trim().Trim('"');
+                if (IsFullFilePath(path) && Directory.Exists(Path.GetDirectoryName(path)))
+                {
+                    picker.InitialDirectory = Path.GetDirectoryName(path);
+                    if (File.Exists(path)) picker.FileName = Path.GetFileName(path);
+                }
+                if (picker.ShowDialog(this) == DialogResult.OK) txtPath.Text = picker.FileName;
+            }
+        }
         void AddSection(string text)
         {
             var heading = new Label { Text = text, ForeColor = AppTheme.Accent, Font = new Font(Font, FontStyle.Bold), AutoSize = true, Dock = DockStyle.Fill, Margin = new Padding(0, Ui.S(10), 0, Ui.S(7)) };
@@ -265,7 +335,7 @@ namespace AppLayout
         void UpdateInputSizes()
         {
             if (txtTitle == null || txtTitle.Parent == null) return;
-            foreach (var input in new Control[] { txtName, numX, numY, numW, numH, txtTitle })
+            foreach (var input in new Control[] { txtName, txtPath, numX, numY, numW, numH, txtTitle })
                 ((InputFrame)input.Parent).UpdateHeight();
             cmbMode.Height = cmbMode.GetPreferredSize(Size.Empty).Height;
         }
@@ -359,6 +429,21 @@ namespace AppLayout
             {
                 try { new System.Text.RegularExpressions.Regex(p.Title, System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(100)); }
                 catch (ArgumentException) { MessageBox.Show(this, L.T("正規表現の書き方が正しくありません。"), "AppLayout", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtTitle.Focus(); return; }
+            }
+            string path = txtPath.Text.Trim();
+            if (path.Length >= 2 && path[0] == '"' && path[path.Length-1] == '"') path = path.Substring(1, path.Length-2);
+            if (!string.Equals(path, entry.ExePath ?? "", StringComparison.OrdinalIgnoreCase))
+            {
+                if (path.Length > 0 && !IsFullFilePath(path))
+                {
+                    MessageBox.Show(this, L.T("ファイルのフルパスを入力してください。"), Text);
+                    txtPath.Focus();
+                    return;
+                }
+                entry.LaunchId = pendingLaunchTarget != null && string.Equals(path, pendingLaunchTarget.ExePath, StringComparison.OrdinalIgnoreCase)
+                    ? pendingLaunchTarget.LaunchId : PackagedLaunch.Resolve(path);
+                entry.Shortcut = "";
+                entry.ExePath = path;
             }
             entry.Name = txtName.Text.Trim();
             entry.TitleMode = p.TitleMode; entry.Title = p.TitleMode == "none" ? "" : p.Title;

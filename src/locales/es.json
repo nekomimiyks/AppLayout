@@ -730,5 +730,41 @@
   {
     "Key": "バックアップ",
     "Value": "Copia de seguridad"
+  },
+  {
+    "Key": "起動パスが違います",
+    "Value": "La ruta de inicio es distinta."
+  },
+  {
+    "Key": "起動パス",
+    "Value": "Ruta de inicio"
+  },
+  {
+    "Key": "参照…",
+    "Value": "Examinar…"
+  },
+  {
+    "Key": "現在のパスを使う",
+    "Value": "Usar la ruta actual"
+  },
+  {
+    "Key": "対象アプリを確認できません。編集画面を開き直してください。",
+    "Value": "No se pudo identificar la aplicación en ejecución. Vuelva a abrir el editor."
+  },
+  {
+    "Key": "ファイルのフルパスを入力してください。",
+    "Value": "Introduzca la ruta completa del archivo."
+  },
+  {
+    "Key": "起動するファイルを選択",
+    "Value": "Seleccionar el archivo que se abrirá"
+  },
+  {
+    "Key": "実行ファイル",
+    "Value": "Archivos ejecutables"
+  },
+  {
+    "Key": "すべてのファイル",
+    "Value": "Todos los archivos"
   }
 ]

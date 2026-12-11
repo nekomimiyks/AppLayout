@@ -29,11 +29,11 @@ Geben Sie beim Bearbeiten den Startpfad ein oder wählen Sie über „Durchsuche
 
 ## Screenshots
 
-![Hauptfenster im Dunkelmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/de/main-dark.png)
+![Hauptfenster im Dunkelmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/de/main-dark.png)
 
-![Hauptfenster im Hellmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/de/main-light.png)
+![Hauptfenster im Hellmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/de/main-light.png)
 
-![Einstellungen und Sicherung](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/de/settings-backup.png)
+![Einstellungen und Sicherung](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/de/settings-backup.png)
 
 Unter „Über AppLayout“ unten rechts finden Sie die laufende Version und Links zu den veröffentlichten Apps. Falls die Microsoft Store-App nicht geöffnet werden kann, öffnet sich die Seite im Standardbrowser.
 

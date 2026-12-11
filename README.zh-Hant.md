@@ -29,11 +29,11 @@ AppLayout 可以儲存 Windows 視窗的位置和大小，並將視窗還原到�
 
 ## 介面截圖
 
-![主介面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/zh-Hant/main-dark.png)
+![主介面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/zh-Hant/main-dark.png)
 
-![主介面（淺色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/zh-Hant/main-light.png)
+![主介面（淺色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/zh-Hant/main-light.png)
 
-![設定與備份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/306b60bc746a5f846a4eeba03b98e21774304eee/zh-Hant/settings-backup.png)
+![設定與備份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/zh-Hant/settings-backup.png)
 
 點選主視窗右下角的「關於 AppLayout」即可查看目前版本及開發者發佈的應用程式。若無法開啟 Microsoft Store 應用程式，會在預設瀏覽器中開啟清單。
 

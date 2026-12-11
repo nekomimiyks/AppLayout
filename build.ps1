@@ -58,6 +58,7 @@ if ($Store) {
     $storeArgs = @('/define:STORE_BUILD', "/r:$runtime",
         ('/r:' + (Join-Path $env:WINDIR 'Microsoft.NET\assembly\GAC_MSIL\System.Runtime\v4.0_4.0.0.0__b03f5f7f11d50a3a\System.Runtime.dll')),
         ('/r:' + (Join-Path $metadata 'Windows.ApplicationModel.winmd')),
+        ('/r:' + (Join-Path $metadata 'Windows.Services.winmd')),
         ('/r:' + (Join-Path $metadata 'Windows.Foundation.winmd')))
 }
 $versionResource = $null

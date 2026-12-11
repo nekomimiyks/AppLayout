@@ -148,9 +148,11 @@ namespace AppLayout
 
         internal int PlacementCount { get { return Layouts.Sum(apps => apps.Count); } }
 
-        public LayoutConfig() { Defaults(); }
+        // バックアップの検証前に、欠落した apps を空の登録一覧で補わない。
+        // 通常の設定ファイルは従来どおり Normalize で補う。
+        public LayoutConfig() { Defaults(); Apps = new List<AppEntry>(); }
         [OnDeserializing] void OnDeserializing(StreamingContext c) { Defaults(); }
-        void Defaults() { Enabled = true; LaunchMissingAtStartup = true; MinimizeToTrayOnClose = true; IntervalSeconds = 2; Apps = new List<AppEntry>(); }
+        void Defaults() { Enabled = true; LaunchMissingAtStartup = true; MinimizeToTrayOnClose = true; IntervalSeconds = 2; }
     }
 
     public class ConfigStore

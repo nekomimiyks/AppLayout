@@ -145,8 +145,7 @@ namespace AppLayout
             browse.Click += delegate { BrowseLaunchPath(); };
             pathRow.Controls.Add(browse, 1, 0);
             AddBlock(pathRow);
-            if (!isNew && !string.IsNullOrEmpty(e.ExePath) && runningWindow != null && !string.IsNullOrEmpty(runningWindow.ExePath) &&
-                !string.Equals(e.ExePath, runningWindow.ExePath, StringComparison.OrdinalIgnoreCase))
+            if (!isNew && runningWindow != null && !string.IsNullOrEmpty(runningWindow.ExePath))
             {
                 var actions = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, Margin = Padding.Empty, WrapContents = true };
                 var warning = new Label { Name = "LaunchPathWarning", AutoSize = true, ForeColor = AppTheme.Warning,
@@ -168,7 +167,7 @@ namespace AppLayout
                     txtPath.Text = live.ExePath;
                 };
                 Action showMismatch = delegate {
-                    actions.Visible = !string.Equals(txtPath.Text, runningWindow.ExePath, StringComparison.OrdinalIgnoreCase);
+                    actions.Visible = !string.Equals(EnteredPath(), runningWindow.ExePath, StringComparison.OrdinalIgnoreCase);
                 };
                 txtPath.TextChanged += delegate { showMismatch(); };
                 showMismatch();
@@ -277,12 +276,18 @@ namespace AppLayout
             catch (PathTooLongException) { return false; }
         }
 
+        string EnteredPath()
+        {
+            string path = txtPath.Text.Trim();
+            return path.Length >= 2 && path[0] == '"' && path[path.Length-1] == '"' ? path.Substring(1, path.Length-2) : path;
+        }
+
         void BrowseLaunchPath()
         {
             using (var picker = new OpenFileDialog { Title = L.T("起動するファイルを選択"), CheckFileExists = true,
                 RestoreDirectory = true, Filter = L.T("実行ファイル") + " (*.exe)|*.exe|" + L.T("すべてのファイル") + " (*.*)|*.*" })
             {
-                string path = txtPath.Text.Trim().Trim('"');
+                string path = EnteredPath();
                 if (IsFullFilePath(path) && Directory.Exists(Path.GetDirectoryName(path)))
                 {
                     picker.InitialDirectory = Path.GetDirectoryName(path);
@@ -430,8 +435,7 @@ namespace AppLayout
                 try { new System.Text.RegularExpressions.Regex(p.Title, System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(100)); }
                 catch (ArgumentException) { MessageBox.Show(this, L.T("正規表現の書き方が正しくありません。"), "AppLayout", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtTitle.Focus(); return; }
             }
-            string path = txtPath.Text.Trim();
-            if (path.Length >= 2 && path[0] == '"' && path[path.Length-1] == '"') path = path.Substring(1, path.Length-2);
+            string path = EnteredPath();
             if (!string.Equals(path, entry.ExePath ?? "", StringComparison.OrdinalIgnoreCase))
             {
                 if (path.Length > 0 && !IsFullFilePath(path))

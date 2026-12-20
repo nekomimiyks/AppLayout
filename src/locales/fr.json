@@ -256,8 +256,16 @@
     "Value": "Démarrer à la connexion"
   },
   {
-    "Key": "ログイン時の自動起動のとき、保存済みのアプリが起動していなければ起動します。",
-    "Value": "Au démarrage automatique à la connexion, lance les applications enregistrées qui ne sont pas encore ouvertes."
+    "Key": "起動時に最小化を維持",
+    "Value": "Garder les fenêtres réduites"
+  },
+  {
+    "Key": "オンにすると、AppLayoutの起動時に最小化中の登録アプリを開きません。オフの場合は登録位置に戻します。",
+    "Value": "Au démarrage d’AppLayout, les fenêtres enregistrées restent réduites. Si cette option est désactivée, elles retrouvent leur position enregistrée."
+  },
+  {
+    "Key": "ログイン時の初回配置から約10秒後に、まだ起動していない登録アプリを起動します。",
+    "Value": "Lancer les applications enregistrées encore fermées environ 10 secondes après le premier placement à l’ouverture de session."
   },
   {
     "Key": "をOFFにしました。配置の登録を解除しました。",

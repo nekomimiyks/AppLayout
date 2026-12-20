@@ -234,11 +234,11 @@ namespace AppLayout
             return Describe(h, cache, null);
         }
 
-        internal static WinInfo ReadCurrent(WinInfo previous)
+        internal static WinInfo ReadCurrent(WinInfo previous, bool allowMinimized = false)
         {
             if (previous == null) return null;
             var window = Describe(previous.Handle, null);
-            if (window == null || window.Cloaked || window.Minimized || !Native.IsWindowVisible(window.Handle) ||
+            if (window == null || window.Cloaked || (!allowMinimized && window.Minimized) || !Native.IsWindowVisible(window.Handle) ||
                 window.Pid != previous.Pid || !string.Equals(window.ProcessName, previous.ProcessName, StringComparison.OrdinalIgnoreCase) ||
                 AppEntry.ClassKey(window.Class) != AppEntry.ClassKey(previous.Class) ||
                 !string.Equals(window.AppId, previous.AppId, StringComparison.Ordinal)) return null;
@@ -338,7 +338,7 @@ namespace AppLayout
         }
 
         internal static int Apply(IntPtr w, uint expectedPid, int x, int y, int width, int height, bool maximized,
-            Func<bool> canContinue, Func<bool> uniqueMatch)
+            Func<bool> canContinue, Func<bool> uniqueMatch, bool restoreMinimized = false)
         {
             if (w == IntPtr.Zero || width <= 0 || height <= 0 ||
                 (long)x + width > int.MaxValue || (long)y + height > int.MaxValue) return -1;
@@ -349,7 +349,7 @@ namespace AppLayout
             {
                 uint currentPid;
                 return canContinue() && Native.GetWindowThreadProcessId(w, out currentPid) == thread &&
-                    currentPid == expectedPid && Native.IsWindowVisible(w) && !IsCloaked(w) && !Native.IsIconic(w);
+                    currentPid == expectedPid && Native.IsWindowVisible(w) && !IsCloaked(w) && (restoreMinimized || !Native.IsIconic(w));
             };
             if (!stillTarget()) return -1;
             var r = new Native.RECT { Left = x, Top = y, Right = x + width, Bottom = y + height };
@@ -368,7 +368,11 @@ namespace AppLayout
             zoomed = Native.IsZoomed(w);
             if (zoomed && maximized && Native.MonitorFromRect(ref now, 0) == targetMonitor) return 0;
             if (!zoomed && !maximized && SameBounds(now, r)) return 0;
-            if (zoomed && maximized)
+            if (restoreMinimized && Native.IsIconic(w))
+            {
+                if (!SetDisplayPlacement(w, r, targetMonitor, ref now, maximized)) return -1;
+            }
+            else if (zoomed && maximized)
             {
                 // 最大化済みの HWND は SetWindowPlacement の通常位置を変えても移動しない。
                 // 最大化を解除せず、移動先の作業領域に枠を合わせて一度だけ移動する。
@@ -385,7 +389,7 @@ namespace AppLayout
             }
             return WaitForPlacement(w, stillTarget, delegate(Native.RECT bounds)
             {
-                return Native.IsZoomed(w) == maximized &&
+                return !Native.IsIconic(w) && Native.IsZoomed(w) == maximized &&
                     (maximized ? Native.MonitorFromRect(ref bounds, 0) == targetMonitor : SameBounds(bounds, r));
             }) ? 1 : -1;
         }
@@ -425,7 +429,7 @@ namespace AppLayout
             const int asyncPlacement = 4, showMaximized = 3, showNormalWithoutActivation = 4;
             var placement = new Native.WINDOWPLACEMENT { length = Marshal.SizeOf(typeof(Native.WINDOWPLACEMENT)) };
             if (!Native.GetWindowPlacement(window, ref placement)) return false;
-            if (!maximized || Native.MonitorFromRect(ref current, 0) != monitor)
+            if (!maximized || Native.IsIconic(window) || Native.MonitorFromRect(ref current, 0) != monitor)
             {
                 const int toolWindow = 0x80;
                 if ((Native.GetWindowLong(window, -20) & toolWindow) == 0)

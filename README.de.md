@@ -21,7 +21,9 @@ Schalten Sie die Zeile auf **OFF**, um das gespeicherte Layout zu entfernen. Üb
 
 Speichern Sie Anordnungen separat für jede Bildschirmkonfiguration. Warten Sie nach dem Anschließen oder Trennen eines Monitors, bis die Anzeige aktualisiert wurde, ordnen Sie die Fenster an und schalten Sie die gewünschten Zeilen **ON**. AppLayout wählt die gespeicherten Anordnungen bei derselben Konfiguration erneut aus. Sicherungen enthalten alle Konfigurationen. Bisherige Anordnungen werden der ersten erkannten Konfiguration zugeordnet.
 
-Geben Sie beim Bearbeiten den Startpfad ein oder wählen Sie über „Durchsuchen“ eine EXE-Datei. Bei einer Abweichung können Sie den aktuellen Pfad der laufenden App übernehmen. Bestätigen Sie die Änderung. Beim Anmelden ordnet AppLayout zuerst die geöffneten Fenster an. Etwa 60 Sekunden nach der ersten Prüfung startet es noch fehlende registrierte Apps.
+Geben Sie beim Bearbeiten den Startpfad ein oder wählen Sie über „Durchsuchen“ eine EXE-Datei. Bei einer Abweichung können Sie den aktuellen Pfad der laufenden App übernehmen. Bestätigen Sie die Änderung. Beim Anmelden ordnet AppLayout zuerst die geöffneten Fenster an. Etwa 10 Sekunden nach der ersten Prüfung startet es noch fehlende registrierte Apps.
+
+Beim Start stellt AppLayout minimierte registrierte Fenster einmalig an ihrer gespeicherten Position und in ihrer gespeicherten Größe wieder her. Aktivieren Sie „Minimiert lassen“ in den Einstellungen, um dies zu verhindern. Später minimierte Fenster bleiben minimiert.
 
 ## Einstellungen sichern und wiederherstellen
 
@@ -29,11 +31,11 @@ Geben Sie beim Bearbeiten den Startpfad ein oder wählen Sie über „Durchsuche
 
 ## Screenshots
 
-![Hauptfenster im Dunkelmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/de/main-dark.png)
+![Hauptfenster im Dunkelmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/de/main-dark.png)
 
-![Hauptfenster im Hellmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/de/main-light.png)
+![Hauptfenster im Hellmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/de/main-light.png)
 
-![Einstellungen und Sicherung](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/de/settings-backup.png)
+![Einstellungen und Sicherung](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/de/settings-backup.png)
 
 Unter „Über AppLayout“ unten rechts finden Sie die laufende Version und Links zu den veröffentlichten Apps. Falls die Microsoft Store-App nicht geöffnet werden kann, öffnet sich die Seite im Standardbrowser.
 

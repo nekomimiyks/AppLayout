@@ -14,7 +14,8 @@ namespace AppLayout {
   public static string Enabled { get { return L.T("配置を有効"); } } public static string AutoStart { get { return L.T("ログイン時に自動起動"); } } public static string LaunchMissing { get { return L.T("アプリ自動起動"); } } public static string MinimizeToTrayOnClose { get { return L.T("アプリ終了時自動縮小"); } }
   public static string EnabledTip { get { return L.T("オンの間、保存したウィンドウを約2秒ごとに保存位置へ戻します。オフにするとウィンドウを自由に動かせます。"); } }
   public static string AutoStartTip { get { return L.T("Windowsにサインインしたとき、画面を出さずにタスクトレイに常駐した状態で起動します。"); } }
-  public static string LaunchMissingTip { get { return L.T("ログイン時の自動起動のとき、保存済みのアプリが起動していなければ起動します。"); } }
+  public static string LaunchMissingTip { get { return L.T("ログイン時の初回配置から約10秒後に、まだ起動していない登録アプリを起動します。"); } }
+  public static string KeepMinimizedTip { get { return L.T("オンにすると、AppLayoutの起動時に最小化中の登録アプリを開きません。オフの場合は登録位置に戻します。"); } }
   public static string MinimizeToTrayOnCloseTip { get { return L.T("×ボタンで閉じたとき、終了せずにタスクトレイに入ります。オフのときは×で終了します。"); } }
   public static string Save { get { return L.T("今の位置で配置"); } } public static string Unsave { get { return L.T("すべての配置を解除"); } } public static string Restore { get { return L.T("配置を実行"); } } public static string Edit { get { return L.T("編集"); } }
   public static string Name { get { return L.T("名前"); } } public static string Process { get { return L.T("アプリ（プロセス名）"); } } public static string Position { get { return L.T("位置(X, Y)"); } } public static string Size { get { return L.T("サイズ(幅×高さ)"); } } public static string Monitor { get { return L.T("モニタ"); } } public static string TitleRule { get { return L.T("ウィンドウの見分け方"); } } public static string Maximized { get { return L.T("最大化"); } } public static string Status { get { return L.T("状態"); } }
@@ -26,11 +27,11 @@ namespace AppLayout {
   volatile bool stopped;
   public event EventHandler RowsChanged;
   public string LastMessage { get; private set; }
-  public AppController(ConfigStore store, bool startupMode) {
+  public AppController(ConfigStore store, bool startupMode, bool restoreOnOpen = true) {
    this.store = store;
    // 汎用 SynchronizationContext の Post は UI スレッドに戻らない。
    context = SynchronizationContext.Current as WindowsFormsSynchronizationContext ?? new WindowsFormsSynchronizationContext();
-   keeper = new Keeper(store, startupMode); LastMessage = "";
+   keeper = new Keeper(store, startupMode, restoreOnOpen); LastMessage = "";
    keeper.StatusUpdated += delegate(Dictionary<AppEntry, EntryStatus> s) {
     if(!stopped) context.Post(delegate { if(!stopped) { statuses=s;Changed(); } },null);
    };
@@ -258,6 +259,7 @@ namespace AppLayout {
   }
   public bool Enabled { get { return store.Config.Enabled; } set { SaveSetting(ref store.Config.Enabled,value);keeper.Kick();Changed(); } }
   public bool LaunchMissing { get { return store.Config.LaunchMissingAtStartup; } set { SaveSetting(ref store.Config.LaunchMissingAtStartup,value);Changed(); } }
+  public bool KeepMinimized { get { return store.Config.KeepMinimizedAtStartup; } set { SaveSetting(ref store.Config.KeepMinimizedAtStartup,value);Changed(); } }
   public bool MinimizeToTrayOnClose { get { return store.Config.MinimizeToTrayOnClose; } set { SaveSetting(ref store.Config.MinimizeToTrayOnClose,value);Changed(); } }
   internal event EventHandler UpdateCheckingChanged;
   internal event EventHandler UpdateStatusChanged, UpdateRequested;

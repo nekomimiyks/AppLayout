@@ -48,7 +48,7 @@ namespace AppLayout
         readonly Label languageLabel, backupLabel;
         readonly Button backup, restoreBackup;
         bool arrangingPreferences, preferencesLayoutPending;
-        readonly CheckBox enabled, login, launch, tray;
+        readonly CheckBox enabled, login, launch, tray, keepMinimized;
         readonly CheckBox updateCheck;
         readonly Button installUpdate;
         long nextOrder;
@@ -121,12 +121,14 @@ namespace AppLayout
 
             preferences = Strip(AppTheme.Background, 7, 7);
             preferences.ColumnCount = 4;
-            preferences.RowCount = 8;
+            preferences.RowCount = 9;
             preferences.ColumnStyles.Clear();
             for (int i = 0; i < 3; i++) preferences.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             preferences.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             login = Check(Texts.AutoStart, Texts.AutoStartTip); launch = Check(Texts.LaunchMissing, Texts.LaunchMissingTip);
             tray = Check(Texts.MinimizeToTrayOnClose, Texts.MinimizeToTrayOnCloseTip);
+            keepMinimized = Check(L.T("起動時に最小化を維持"), Texts.KeepMinimizedTip);
+            keepMinimized.Name = "KeepMinimizedAtStartup";
             languageLabel = Caption(L.T("言語"), secondary, AppTheme.Muted);
             backupLabel = Caption(L.T("バックアップ"), secondary, AppTheme.Muted);
             language = new ThemedSelect { Name = "LanguageSelector", Anchor = AnchorStyles.Left | AnchorStyles.Right,
@@ -139,17 +141,18 @@ namespace AppLayout
             login.TabIndex = 0;
             launch.TabIndex = 1;
             tray.TabIndex = 2;
-            language.TabIndex = 5;
-            backupActions.TabIndex = 6;
+            keepMinimized.TabIndex = 3;
+            language.TabIndex = 6;
+            backupActions.TabIndex = 7;
             backupActions.Controls.AddRange(new Control[] { backup, restoreBackup });
-            preferences.Controls.AddRange(new Control[] { login, launch, tray, languageLabel, language, backupLabel, backupActions });
+            preferences.Controls.AddRange(new Control[] { login, launch, tray, keepMinimized, languageLabel, language, backupLabel, backupActions });
             if (ReleaseCheck.InstalledVersion != null)
             {
                 updateCheck = Check(L.T("更新を自動で確認"), L.T("GitHubで新しいバージョンが見つかると通知します。"));
-                updateCheck.TabIndex = 3;
+                updateCheck.TabIndex = 4;
                 L.BindText(updateCheck, "更新を自動で確認");
                 installUpdate = AppTheme.Button("", false);
-                installUpdate.TabIndex = 4;
+                installUpdate.TabIndex = 5;
                 installUpdate.Visible = false;
                 installUpdate.Click += delegate { controller.RequestUpdate(); };
                 preferences.Controls.AddRange(new Control[] { updateCheck, installUpdate });
@@ -212,6 +215,7 @@ namespace AppLayout
             BindSetting(login, delegate(bool value) { controller.AutoStart = value; });
             BindSetting(launch, delegate(bool value) { controller.LaunchMissing = value; });
             BindSetting(tray, delegate(bool value) { controller.MinimizeToTrayOnClose = value; });
+            BindSetting(keepMinimized, delegate(bool value) { controller.KeepMinimized = value; });
             if (updateCheck != null) BindSetting(updateCheck, delegate(bool value) { controller.CheckForUpdates = value; });
             ReadSettings();
             MeasureGrid();
@@ -231,6 +235,7 @@ namespace AppLayout
                 settings.AccessibleName=settings.Text;
                 tips.SetToolTip(enabled,Texts.EnabledTip);tips.SetToolTip(login,Texts.AutoStartTip);
                 tips.SetToolTip(launch,Texts.LaunchMissingTip);tips.SetToolTip(tray,Texts.MinimizeToTrayOnCloseTip);
+                tips.SetToolTip(keepMinimized, Texts.KeepMinimizedTip);
                 if (updateCheck != null) tips.SetToolTip(updateCheck,L.T("GitHubで新しいバージョンが見つかると通知します。"));
                 UpdateStatusChanged(null, EventArgs.Empty);
                 ReadSettings();RefreshLedger();MeasureGrid();ArrangeCommands();
@@ -258,8 +263,8 @@ namespace AppLayout
             if (arrangingPreferences || !preferences.Visible) return;
             int available = preferences.ClientSize.Width - preferences.Padding.Horizontal;
             if (available <= 0) return;
-            int firstColumn = Math.Max(PreferredWidth(login), PreferredWidth(launch));
-            int secondColumn = Math.Max(PreferredWidth(tray), PreferredWidth(updateCheck));
+            int firstColumn = Math.Max(PreferredWidth(updateCheck), Math.Max(PreferredWidth(login), PreferredWidth(launch)));
+            int secondColumn = Math.Max(PreferredWidth(tray), PreferredWidth(keepMinimized));
             if (installUpdate != null && installUpdate.Visible) secondColumn = Math.Max(secondColumn, PreferredWidth(installUpdate));
             int labels = Math.Max(PreferredWidth(languageLabel), PreferredWidth(backupLabel));
             int actions = Math.Max(Math.Max(Pixel(240), PreferredWidth(language)),
@@ -272,7 +277,7 @@ namespace AppLayout
             {
                 int span = compact ? 4 : 1;
                 var limit = new Size(compact ? available : 0, 0);
-                var switches = new[] { login, launch, tray, updateCheck };
+                var switches = new[] { login, launch, tray, keepMinimized };
                 for (int i = 0; i < switches.Length; i++)
                 {
                     var toggle = switches[i];
@@ -283,8 +288,11 @@ namespace AppLayout
                 }
                 if (installUpdate != null)
                 {
+                    updateCheck.MaximumSize = limit;
+                    updateCheck.Margin = new Padding(0, Pixel(3), compact ? 0 : Pixel(16), Pixel(3));
+                    PlacePreference(updateCheck, 0, compact ? 4 : 2, span);
                     installUpdate.Margin = new Padding(0, Pixel(3), 0, Pixel(3));
-                    PlacePreference(installUpdate, compact ? 0 : 1, compact ? 4 : 2, span);
+                    PlacePreference(installUpdate, compact ? 0 : 1, compact ? 5 : 2, span);
                 }
 
                 languageLabel.Margin = new Padding(0, compact ? Pixel(6) : 0, compact ? 0 : Pixel(12), 0);
@@ -292,13 +300,13 @@ namespace AppLayout
                 backupLabel.Visible = !compact;
                 language.Anchor = compact ? AnchorStyles.Left | AnchorStyles.Right : AnchorStyles.Left;
                 if (!compact) language.Width = actions;
-                PlacePreference(languageLabel, compact ? 0 : 2, compact ? 5 : 0, span);
-                PlacePreference(language, compact ? 0 : 3, compact ? 6 : 0, span);
+                PlacePreference(languageLabel, compact ? 0 : 2, compact ? 6 : 0, span);
+                PlacePreference(language, compact ? 0 : 3, compact ? 7 : 0, span);
                 PlacePreference(backupLabel, 2, 1, 1);
                 backupActions.FlowDirection = compact ? FlowDirection.TopDown : FlowDirection.LeftToRight;
                 backup.Margin = new Padding(0, Pixel(3), compact ? 0 : Pixel(8), Pixel(3));
                 restoreBackup.Margin = new Padding(0, Pixel(3), 0, Pixel(3));
-                PlacePreference(backupActions, compact ? 0 : 3, compact ? 7 : 1, span);
+                PlacePreference(backupActions, compact ? 0 : 3, compact ? 8 : 1, span);
             }
             finally
             {
@@ -525,6 +533,7 @@ namespace AppLayout
             {
                 enabled.Checked = controller.Enabled; login.Checked = controller.AutoStart; launch.Checked = controller.LaunchMissing;
                 tray.Checked = controller.MinimizeToTrayOnClose;
+                keepMinimized.Checked = controller.KeepMinimized;
                 if (updateCheck != null) updateCheck.Checked = controller.CheckForUpdates;
                 autoStatus.Text = enabled.Checked ? L.T("約2秒ごとに自動復元") : L.T("自動復元を一時停止中");
                 ArrangeCommands();

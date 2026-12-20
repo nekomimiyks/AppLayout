@@ -256,8 +256,16 @@
     "Value": "Iniciar ao entrar no Windows"
   },
   {
-    "Key": "ログイン時の自動起動のとき、保存済みのアプリが起動していなければ起動します。",
-    "Value": "Durante a inicialização automática ao entrar no Windows, abre os aplicativos salvos que ainda não estão em execução."
+    "Key": "起動時に最小化を維持",
+    "Value": "Manter minimizadas"
+  },
+  {
+    "Key": "オンにすると、AppLayoutの起動時に最小化中の登録アプリを開きません。オフの場合は登録位置に戻します。",
+    "Value": "Ao iniciar o AppLayout, as janelas registradas permanecem minimizadas. Se desativado, elas voltam às posições salvas."
+  },
+  {
+    "Key": "ログイン時の初回配置から約10秒後に、まだ起動していない登録アプリを起動します。",
+    "Value": "Inicia os aplicativos registrados que ainda não estão em execução cerca de 10 segundos após o primeiro posicionamento ao entrar no Windows."
   },
   {
     "Key": "をOFFにしました。配置の登録を解除しました。",

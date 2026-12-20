@@ -135,6 +135,7 @@ namespace AppLayout
         [DataMember(Name = "language", Order = 7, EmitDefaultValue = false)] public string Language;
         [DataMember(Name = "checkForUpdates", Order = 8, EmitDefaultValue = false)] public bool CheckForUpdates;
         [DataMember(Name = "displayLayouts", Order = 9, EmitDefaultValue = false)] internal List<DisplayLayout> DisplayLayouts;
+        [DataMember(Name = "keepMinimizedAtStartup", Order = 10, EmitDefaultValue = false)] public bool KeepMinimizedAtStartup;
 
         internal IEnumerable<List<AppEntry>> Layouts
         {

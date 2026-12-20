@@ -21,7 +21,9 @@ Desative a linha (**OFF**) para remover o layout salvo. Use **Editar** para ajus
 
 Salve layouts separados para cada configuração de telas. Depois de conectar ou desconectar um monitor, aguarde a atualização da configuração, organize as janelas e ative as linhas correspondentes. Ao voltar à mesma configuração, o AppLayout seleciona os layouts salvos. O backup inclui todas as configurações. Os layouts anteriores são associados à primeira configuração detectada após a atualização.
 
-Ao editar um layout, digite o caminho de inicialização ou selecione um arquivo EXE em Procurar. Se o aplicativo em execução usar outro caminho, você poderá usar o caminho atual. Confirme para salvar. Ao entrar no Windows, o AppLayout posiciona primeiro as janelas abertas. Cerca de 60 segundos após a primeira verificação, inicia os aplicativos registrados que ainda não estão em execução.
+Ao editar um layout, digite o caminho de inicialização ou selecione um arquivo EXE em Procurar. Se o aplicativo em execução usar outro caminho, você poderá usar o caminho atual. Confirme para salvar. Ao entrar no Windows, o AppLayout posiciona primeiro as janelas abertas. Cerca de 10 segundos após a primeira verificação, inicia os aplicativos registrados que ainda não estão em execução.
+
+Ao iniciar, o AppLayout restaura uma única vez a posição e o tamanho das janelas cadastradas que estão minimizadas. Para evitar isso, ative “Manter minimizadas” nas configurações. As janelas minimizadas depois continuarão minimizadas.
 
 ## Backup e restauração das configurações
 
@@ -29,11 +31,11 @@ No PC antigo, abra as configurações e faça um backup em JSON. Copie o arquivo
 
 ## Capturas de tela
 
-![Janela principal no modo escuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/pt/main-dark.png)
+![Janela principal no modo escuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/pt/main-dark.png)
 
-![Janela principal no modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/pt/main-light.png)
+![Janela principal no modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/pt/main-light.png)
 
-![Configurações e backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/pt/settings-backup.png)
+![Configurações e backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/pt/settings-backup.png)
 
 No canto inferior direito, abra Sobre o AppLayout para ver a versão em uso e os links para os aplicativos publicados. Se o aplicativo Microsoft Store não puder ser aberto, o link abrirá no navegador padrão.
 

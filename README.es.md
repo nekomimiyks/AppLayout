@@ -21,7 +21,9 @@ Desactiva la fila (**OFF**) para eliminar su disposición guardada. Usa **Editar
 
 Guarda disposiciones distintas para cada configuración de pantallas. Después de conectar o desconectar un monitor, espera a que se actualice la configuración, ordena las ventanas y activa las filas correspondientes. Al volver a la misma configuración, AppLayout selecciona sus disposiciones. La copia de seguridad incluye todas las configuraciones. Las disposiciones anteriores se asignan a la primera configuración detectada tras actualizar.
 
-Al editar una disposición, escriba la ruta de inicio o elija un archivo EXE con Examinar. Si la ruta de la aplicación en ejecución es distinta, puede usar la ruta actual. Confirme para guardar. Al iniciar sesión, AppLayout coloca primero las ventanas abiertas. Unos 60 segundos después de la primera comprobación, inicia las aplicaciones registradas que aún falten.
+Al editar una disposición, escriba la ruta de inicio o elija un archivo EXE con Examinar. Si la ruta de la aplicación en ejecución es distinta, puede usar la ruta actual. Confirme para guardar. Al iniciar sesión, AppLayout coloca primero las ventanas abiertas. Unos 10 segundos después de la primera comprobación, inicia las aplicaciones registradas que aún falten.
+
+Al iniciarse, AppLayout restaura una sola vez la posición y el tamaño de las ventanas registradas que están minimizadas. Para evitarlo, active «Mantener minimizadas» en la configuración. Las ventanas que minimice después permanecerán minimizadas.
 
 ## Copia de seguridad y restauración
 
@@ -29,11 +31,11 @@ Abre la configuración en el PC anterior y guarda la copia en JSON. Copia el arc
 
 ## Capturas de pantalla
 
-![Ventana principal en modo oscuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/es/main-dark.png)
+![Ventana principal en modo oscuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/es/main-dark.png)
 
-![Ventana principal en modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/es/main-light.png)
+![Ventana principal en modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/es/main-light.png)
 
-![Ajustes y copia de seguridad](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/es/settings-backup.png)
+![Ajustes y copia de seguridad](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/es/settings-backup.png)
 
 En la esquina inferior derecha, selecciona Acerca de AppLayout para ver la versión en uso y los enlaces a las aplicaciones del desarrollador. Si no se puede abrir la aplicación Microsoft Store, se abre el navegador predeterminado.
 

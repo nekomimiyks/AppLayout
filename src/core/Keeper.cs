@@ -22,7 +22,13 @@ namespace AppLayout
         readonly AutoResetEvent wake = new AutoResetEvent(false);
         Thread thread;
         volatile bool stopping;
-        const long StartupGraceMilliseconds = 60000;
+        const long StartupGraceMilliseconds = 10000;
+        // ログイン時は遅れて現れる自動起動アプリも初回だけ復元する。
+        const long StartupWindowMilliseconds = StartupGraceMilliseconds + 30000;
+        readonly bool logon;
+        bool firstScan;
+        HashSet<AppEntry> pendingRestore;
+        DisplayLayout startupDisplay;
         long firstPlacementAt = -1;
         readonly Stopwatch uptime = Stopwatch.StartNew();
         int displaySignal;
@@ -35,11 +41,13 @@ namespace AppLayout
 
         public event Action<Dictionary<AppEntry, EntryStatus>> StatusUpdated;
 
-        public Keeper(ConfigStore store, bool startupMode)
+        public Keeper(ConfigStore store, bool startupMode, bool restoreOnOpen = true)
         {
             this.store = store;
             displays = new DisplayDetection(store);
             launchPassDone = !startupMode;
+            logon = startupMode;
+            firstScan = restoreOnOpen;
         }
 
         public void Start()
@@ -96,6 +104,15 @@ namespace AppLayout
                 enabled = store.Config.Enabled;
                 launchMissing = store.Config.LaunchMissingAtStartup;
                 interval = store.Config.IntervalSeconds;
+                if (firstScan)
+                {
+                    firstScan = false;
+                    startupDisplay = store.ActiveDisplay;
+                    pendingRestore = new HashSet<AppEntry>(apps);
+                }
+                if (!enabled || store.Config.KeepMinimizedAtStartup || startupDisplay != store.ActiveDisplay ||
+                    (firstPlacementAt >= 0 && uptime.ElapsedMilliseconds - firstPlacementAt >= StartupWindowMilliseconds))
+                    pendingRestore = null;
             }
             var wins = apps.Count == 0 ? new List<WinInfo>() : WindowScanner.ReadAll();
             Dictionary<IntPtr, int> assignments;
@@ -106,6 +123,8 @@ namespace AppLayout
             {
                 if (stopping) break;
                 var matches = matchesByEntry[a];
+                // 初回に通常表示だったものも消し込み、その後の手動最小化を尊重する。
+                bool firstMatch = pendingRestore != null && (matches.Count != 0 || !logon) && pendingRestore.Remove(a);
 
                 EntryStatus st;
                 if (matches.Count == 0)
@@ -119,11 +138,16 @@ namespace AppLayout
                 else
                 {
                     var w = matches[0];
-                    if (w.Minimized) st = new EntryStatus { Text = "最小化中（そのまま）", Kind = 0 };
+                    bool minimized = w.Minimized;
+                    if (minimized && !firstMatch) st = new EntryStatus { Text = "最小化中（そのまま）", Kind = 0 };
                     else
                     {
-                        int r = Apply(w, a, apps, true);
-                        if (r == WindowScanner.PlacementDeferred) placementDeferred = true;
+                        int r = Apply(w, a, apps, true, minimized);
+                        if (r == WindowScanner.PlacementDeferred)
+                        {
+                            placementDeferred = true;
+                            if (minimized) pendingRestore.Add(a);
+                        }
                         if (r == 1) st = new EntryStatus { Text = "位置を戻しました", Kind = 0 };
                         else if (r == 0 || r == WindowScanner.PlacementDeferred) st = new EntryStatus { Text = "配置中", Kind = 0 };
                         else
@@ -136,10 +160,11 @@ namespace AppLayout
                 }
                 result[a] = st;
             }
+            if (pendingRestore != null && pendingRestore.Count == 0) pendingRestore = null;
+            if (firstPlacementAt < 0) firstPlacementAt = uptime.ElapsedMilliseconds;
             if (!launchPassDone && !stopping)
             {
                 long now = uptime.ElapsedMilliseconds;
-                if (firstPlacementAt < 0) firstPlacementAt = now;
                 if (now - firstPlacementAt >= StartupGraceMilliseconds && !placementDeferred)
                 {
                     if (enabled && launchMissing)
@@ -164,7 +189,7 @@ namespace AppLayout
             }
 
             Publish(result);
-            return launchPassDone ? interval : Math.Min(interval, 2);
+            return launchPassDone && pendingRestore == null ? interval : Math.Min(interval, 2);
         }
 
         void Publish(Dictionary<AppEntry, EntryStatus> result)
@@ -173,28 +198,29 @@ namespace AppLayout
             if (!stopping && h != null) h(result);
         }
 
-        internal int Apply(WinInfo previous, AppEntry entry, List<AppEntry> matchedEntries, bool automatic)
+        internal int Apply(WinInfo previous, AppEntry entry, List<AppEntry> matchedEntries, bool automatic, bool restoreMinimized = false)
         {
             lock (placementSync)
             {
                 DisplayLayout display;
                 lock (store.Sync) display = store.ActiveDisplay;
-                var window = WindowScanner.ReadCurrent(previous);
+                var window = WindowScanner.ReadCurrent(previous, restoreMinimized);
                 if (window == null || !entry.Matches(window) ||
                     matchedEntries.Exists(other => other != entry && other.Matches(window))) return -1;
                 return WindowScanner.Apply(window.Handle, window.Pid, entry.X, entry.Y, entry.Width, entry.Height,
                     entry.Maximized, delegate
                     {
                         lock (store.Sync)
-                            return !stopping && DisplayReady && store.Apps == matchedEntries && (!automatic || store.Config.Enabled);
+                            return !stopping && DisplayReady && store.Apps == matchedEntries && (!automatic || store.Config.Enabled)
+                                && (!restoreMinimized || !store.Config.KeepMinimizedAtStartup);
                     }, delegate
                     {
                         if (display != null && DisplayTopology.Key(WindowScanner.GetMonitors()) != display.Key) return false;
                         if (WindowScanner.HasOtherMatch(window, entry)) return false;
-                        var latest = WindowScanner.ReadCurrent(window);
+                        var latest = WindowScanner.ReadCurrent(window, restoreMinimized);
                         return latest != null && entry.Matches(latest) &&
                             !matchedEntries.Exists(other => other != entry && other.Matches(latest));
-                    });
+                    }, restoreMinimized);
             }
         }
 

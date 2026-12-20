@@ -256,8 +256,16 @@
     "Value": "Start at sign-in"
   },
   {
-    "Key": "ログイン時の自動起動のとき、保存済みのアプリが起動していなければ起動します。",
-    "Value": "When starting at sign-in, launch saved apps that are not already running."
+    "Key": "起動時に最小化を維持",
+    "Value": "Keep minimized at startup"
+  },
+  {
+    "Key": "オンにすると、AppLayoutの起動時に最小化中の登録アプリを開きません。オフの場合は登録位置に戻します。",
+    "Value": "When on, registered windows stay minimized when AppLayout starts. When off, they reopen at their saved positions."
+  },
+  {
+    "Key": "ログイン時の初回配置から約10秒後に、まだ起動していない登録アプリを起動します。",
+    "Value": "About 10 seconds after the first placement at sign-in, launch saved apps that are still not running."
   },
   {
     "Key": "をOFFにしました。配置の登録を解除しました。",

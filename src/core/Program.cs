@@ -17,11 +17,13 @@ namespace AppLayout
             Native.MakeDpiAware();
             bool startup = Array.Exists(args, a => a.Equals("/startup", StringComparison.OrdinalIgnoreCase));
             bool startHidden = startup;
+            bool restoreOnOpen = true;
 #if STORE_BUILD
             var restart = StoreUpdateRestart.Activation(args);
             if (restart != StoreUpdateRestart.Resume.None)
             {
                 startup = false;
+                restoreOnOpen = false;
                 startHidden = restart == StoreUpdateRestart.Resume.Tray;
             }
 #endif
@@ -52,7 +54,7 @@ namespace AppLayout
                     return;
                 }
                 L.SetLanguage(store.Config.Language);
-                var controller = new AppController(store, startup);
+                var controller = new AppController(store, startup, restoreOnOpen);
                 using (var form = UiFactory.CreateMainForm(controller))
 #if STORE_BUILD
                 using (StoreUpdateRestart.AttachIfPackaged(form, controller, store.Path, startHidden))

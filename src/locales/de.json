@@ -256,8 +256,16 @@
     "Value": "Bei Anmeldung starten"
   },
   {
-    "Key": "ログイン時の自動起動のとき、保存済みのアプリが起動していなければ起動します。",
-    "Value": "Startet beim automatischen Start nach der Anmeldung gespeicherte Apps, die noch nicht ausgeführt werden."
+    "Key": "起動時に最小化を維持",
+    "Value": "Minimiert lassen"
+  },
+  {
+    "Key": "オンにすると、AppLayoutの起動時に最小化中の登録アプリを開きません。オフの場合は登録位置に戻します。",
+    "Value": "Beim Start von AppLayout bleiben registrierte Fenster minimiert. Wenn ausgeschaltet, werden sie an ihrer gespeicherten Position geöffnet."
+  },
+  {
+    "Key": "ログイン時の初回配置から約10秒後に、まだ起動していない登録アプリを起動します。",
+    "Value": "Etwa 10 Sekunden nach der ersten Anordnung bei der Anmeldung werden noch nicht laufende registrierte Apps gestartet."
   },
   {
     "Key": "をOFFにしました。配置の登録を解除しました。",

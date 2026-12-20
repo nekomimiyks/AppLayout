@@ -256,8 +256,16 @@
     "Value": "Iniciar al iniciar sesión"
   },
   {
-    "Key": "ログイン時の自動起動のとき、保存済みのアプリが起動していなければ起動します。",
-    "Value": "Durante el inicio automático al iniciar sesión, abre las aplicaciones guardadas que aún no estén en ejecución."
+    "Key": "起動時に最小化を維持",
+    "Value": "Mantener minimizadas"
+  },
+  {
+    "Key": "オンにすると、AppLayoutの起動時に最小化中の登録アプリを開きません。オフの場合は登録位置に戻します。",
+    "Value": "Al iniciar AppLayout, las ventanas registradas permanecen minimizadas. Si se desactiva, vuelven a su posición guardada."
+  },
+  {
+    "Key": "ログイン時の初回配置から約10秒後に、まだ起動していない登録アプリを起動します。",
+    "Value": "Inicia las aplicaciones registradas que sigan sin ejecutarse unos 10 segundos después de la primera colocación al iniciar sesión."
   },
   {
     "Key": "をOFFにしました。配置の登録を解除しました。",

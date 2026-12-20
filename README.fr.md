@@ -21,7 +21,9 @@ Désactivez une ligne (**OFF**) pour supprimer sa disposition enregistrée. Util
 
 Enregistrez des dispositions différentes pour chaque configuration d’écran. Après avoir connecté ou déconnecté un écran, attendez la mise à jour de la configuration, puis placez vos fenêtres et activez leurs lignes. AppLayout sélectionne les dispositions enregistrées lorsque cette configuration revient. La sauvegarde inclut toutes les configurations. Les anciennes dispositions sont associées à la première configuration détectée.
 
-Dans la fenêtre de modification, saisissez le chemin de lancement ou choisissez un fichier EXE avec Parcourir. Si le chemin de l’application ouverte diffère, vous pouvez utiliser son chemin actuel. Confirmez pour enregistrer. À la connexion, AppLayout place les fenêtres ouvertes, puis lance les applications enregistrées encore absentes environ 60 secondes après la première vérification.
+Dans la fenêtre de modification, saisissez le chemin de lancement ou choisissez un fichier EXE avec Parcourir. Si le chemin de l’application ouverte diffère, vous pouvez utiliser son chemin actuel. Confirmez pour enregistrer. À la connexion, AppLayout place les fenêtres ouvertes, puis lance les applications enregistrées encore absentes environ 10 secondes après la première vérification.
+
+Au démarrage, AppLayout restaure une seule fois la position et la taille des fenêtres enregistrées réduites. Activez « Garder les fenêtres réduites » dans les paramètres pour éviter cette restauration. Les fenêtres réduites par la suite restent réduites.
 
 ## Sauvegarder et restaurer les paramètres
 
@@ -29,11 +31,11 @@ Sur l’ancien PC, ouvrez les paramètres et créez une sauvegarde JSON. Copiez 
 
 ## Captures d’écran
 
-![Fenêtre principale en mode sombre](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/fr/main-dark.png)
+![Fenêtre principale en mode sombre](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/fr/main-dark.png)
 
-![Fenêtre principale en mode clair](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/fr/main-light.png)
+![Fenêtre principale en mode clair](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/fr/main-light.png)
 
-![Paramètres et sauvegarde](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/fr/settings-backup.png)
+![Paramètres et sauvegarde](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/fr/settings-backup.png)
 
 En bas à droite, ouvrez À propos d’AppLayout pour voir la version en cours et les liens vers les applications publiées. Si l’application Microsoft Store ne peut pas s’ouvrir, le lien s’ouvre dans le navigateur par défaut.
 

@@ -21,7 +21,9 @@ Turn a row **OFF** to remove its saved layout. Use **Edit** to adjust the positi
 
 Save layouts separately for each display setup. After connecting or disconnecting a monitor, wait for the display setup to update, arrange your windows, and turn the relevant rows **ON**. AppLayout selects those saved layouts when the same setup returns. Automatic restoration follows **Enable layouts**. Backups include all setups. Existing layouts move to the first setup detected after upgrading.
 
-In Edit, enter the launch path or choose an EXE with Browse. If the running app uses a different path, choose Use current path. Confirm to save. At sign-in, AppLayout arranges open windows first. About 60 seconds after the first layout check, it starts registered apps that are still missing.
+In Edit, enter the launch path or choose an EXE with Browse. If the running app uses a different path, choose Use current path. Confirm to save. At sign-in, AppLayout arranges open windows first. About 10 seconds after the first layout check, it starts registered apps that are still missing.
+
+At startup, AppLayout restores minimized registered windows to their saved positions and sizes once. Turn on “Keep minimized at startup” in Settings to leave them minimized. Windows you minimize later stay minimized.
 
 ## Back up and restore settings
 
@@ -29,11 +31,11 @@ On the old PC, open settings and choose **Back up settings**. Copy the JSON file
 
 ## Screenshots
 
-![Main window in dark mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/en/main-dark.png)
+![Main window in dark mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/en/main-dark.png)
 
-![Main window in light mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/en/main-light.png)
+![Main window in light mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/en/main-light.png)
 
-![Settings and backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/c3553672571d977482f561a5695f9935c9bd9e36/en/settings-backup.png)
+![Settings and backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/en/settings-backup.png)
 
 Select About AppLayout in the lower-right corner to see the running version and links to the developer’s published apps. If the Microsoft Store app cannot open, the link opens in your default browser.
 

@@ -4,6 +4,8 @@
 
 AppLayout saves the position and size of Windows application windows and restores your saved layouts. It supports multiple monitors and maximized windows.
 
+Open About to rate the app in Microsoft Store, request a feature or report a bug on GitHub.
+
 ## Download
 
 [Download the latest release](https://github.com/nekomimiyks/AppLayout/releases/latest)
@@ -31,11 +33,11 @@ On the old PC, open settings and choose **Back up settings**. Copy the JSON file
 
 ## Screenshots
 
-![Main window in dark mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/en/main-dark.png)
+![Main window in dark mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/en/main-dark.png)
 
-![Main window in light mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/en/main-light.png)
+![Main window in light mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/en/main-light.png)
 
-![Settings and backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/en/settings-backup.png)
+![Settings and backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/en/settings-backup.png)
 
 Select About AppLayout in the lower-right corner to see the running version and links to the developer’s published apps. If the Microsoft Store app cannot open, the link opens in your default browser.
 

@@ -4,6 +4,8 @@
 
 Windowsのウィンドウの位置とサイズを保存し、登録した配置に戻すアプリです。複数のモニターと最大化に対応しています。
 
+「アプリについて」から、Microsoft Storeでの評価と、GitHubでの機能リクエスト・不具合報告ができるようになりました。
+
 ## ダウンロード
 
 [GitHub Releasesから最新版をダウンロード](https://github.com/nekomimiyks/AppLayout/releases/latest)
@@ -32,7 +34,7 @@ GitHub版の「設定を開く」で「更新を自動で確認」をONにする
 
 右上の **「設定を開く」** を押すと、バックアップと復元のボタンが表示されます。
 
-![設定画面。「設定をバックアップ」と「バックアップから復元」のボタン](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/ja/settings-backup.png)
+![設定画面。「設定をバックアップ」と「バックアップから復元」のボタン](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/ja/settings-backup.png)
 
 1. 元のPCで **「設定をバックアップ」** を押し、JSONファイルを保存します。
 2. USBメモリやOneDriveなどで、保存したJSONを新しいPCにコピーします。
@@ -43,9 +45,9 @@ GitHub版の「設定を開く」で「更新を自動で確認」をONにする
 
 ## スクリーンショット
 
-![メイン画面（ダーク）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/ja/main-dark.png)
+![メイン画面（ダーク）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/ja/main-dark.png)
 
-![メイン画面（ライト）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/ja/main-light.png)
+![メイン画面（ライト）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/ja/main-light.png)
 
 メイン画面の右下にある「アプリについて」から、実行中のバージョンと開発元の公開アプリ一覧を確認できます。Microsoft StoreのリンクはStoreアプリを優先し、開けない場合は既定のブラウザーで表示します。
 

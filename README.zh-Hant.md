@@ -4,6 +4,8 @@
 
 AppLayout 可以儲存 Windows 視窗的位置和大小，並將視窗還原到已儲存的配置。支援多部顯示器和最大化視窗。
 
+在「關於此應用程式」中，可前往 Microsoft Store 評分，或在 GitHub 上建議新功能及回報問題。
+
 ## 下載
 
 [從 GitHub Releases 下載最新版本](https://github.com/nekomimiyks/AppLayout/releases/latest)
@@ -31,11 +33,11 @@ AppLayout 可以儲存 Windows 視窗的位置和大小，並將視窗還原到�
 
 ## 介面截圖
 
-![主介面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/zh-Hant/main-dark.png)
+![主介面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/zh-Hant/main-dark.png)
 
-![主介面（淺色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/zh-Hant/main-light.png)
+![主介面（淺色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/zh-Hant/main-light.png)
 
-![設定與備份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/zh-Hant/settings-backup.png)
+![設定與備份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/zh-Hant/settings-backup.png)
 
 點選主視窗右下角的「關於 AppLayout」即可查看目前版本及開發者發佈的應用程式。若無法開啟 Microsoft Store 應用程式，會在預設瀏覽器中開啟清單。
 

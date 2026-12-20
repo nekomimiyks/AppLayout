@@ -716,6 +716,22 @@
     "Value": "Versión: {0}"
   },
   {
+    "Key": "フィードバック",
+    "Value": "Comentarios"
+  },
+  {
+    "Key": "アプリを評価する",
+    "Value": "Calificar la aplicación"
+  },
+  {
+    "Key": "機能をリクエストする",
+    "Value": "Solicitar una función"
+  },
+  {
+    "Key": "不具合を報告する",
+    "Value": "Informar de un error"
+  },
+  {
     "Key": "GitHubの公開アプリ",
     "Value": "Aplicaciones en GitHub"
   },

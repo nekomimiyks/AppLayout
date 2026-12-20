@@ -4,6 +4,8 @@
 
 AppLayout은 Windows 창의 위치와 크기를 저장하고 저장된 배치로 되돌리는 앱입니다. 여러 모니터와 최대화된 창을 지원합니다.
 
+앱 정보에서 Microsoft Store에 평점을 남기거나 GitHub에서 기능을 요청하고 버그를 신고할 수 있습니다.
+
 ## 다운로드
 
 [GitHub Releases에서 최신 버전 다운로드](https://github.com/nekomimiyks/AppLayout/releases/latest)
@@ -31,11 +33,11 @@ AppLayout은 Windows 창의 위치와 크기를 저장하고 저장된 배치로
 
 ## 스크린샷
 
-![기본 화면(어두운 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/ko/main-dark.png)
+![기본 화면(어두운 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/ko/main-dark.png)
 
-![기본 화면(밝은 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/ko/main-light.png)
+![기본 화면(밝은 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/ko/main-light.png)
 
-![설정 및 백업](https://raw.githubusercontent.com/nekomimiyks/AppLayout/509d5ee22e7ab920c29847370386123051977bb1/ko/settings-backup.png)
+![설정 및 백업](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/ko/settings-backup.png)
 
 오른쪽 아래의 AppLayout 정보에서 실행 중인 버전과 개발자가 공개한 앱의 링크를 볼 수 있습니다. Microsoft Store 앱을 열 수 없으면 기본 브라우저에서 목록을 엽니다.
 

@@ -9,6 +9,10 @@ namespace AppLayout
 {
     internal sealed class AboutDialog : DpiAwareForm
     {
+        const string ReviewUri = "ms-windows-store://review/?ProductId=9N36X9JGXH91";
+        const string ReviewPage = "https://apps.microsoft.com/detail/9N36X9JGXH91";
+        const string NewIssue = "https://github.com/nekomimiyks/AppLayout/issues/new?title=";
+
         internal const string GitHubUrl = "https://github.com/nekomimiyks";
         internal const string StoreUrl = "https://apps.microsoft.com/search/publisher?name=nekomimiyks";
         internal const string StoreAppUrl = "ms-windows-store://publisher/?name=nekomimiyks";
@@ -28,20 +32,56 @@ namespace AppLayout
             var name = new Label { AutoSize = true, Text = "AppLayout", Margin = new Padding(0, 0, 0, Ui.S(6)) };
             var version = new Label { Name = "AboutVersion", AutoSize = true, Text = L.F("バージョン: {0}", RunningVersion()),
                 ForeColor = AppTheme.Muted, Margin = new Padding(0, 0, 0, Ui.S(16)) };
-            var github = PublisherLink(L.T("GitHubの公開アプリ"), GitHubUrl);
-            var store = PublisherLink(L.T("Microsoft Storeの公開アプリ"), StoreUrl);
+            var github = MakeLink(L.T("GitHubの公開アプリ"), GitHubUrl);
+            var store = MakeLink(L.T("Microsoft Storeの公開アプリ"), StoreUrl);
             var close = AppTheme.Button(L.T("閉じる"), false);
             close.Anchor = AnchorStyles.Right;
             close.Margin = new Padding(0, Ui.S(8), 0, 0);
             close.DialogResult = DialogResult.Cancel;
             CancelButton = close;
-            content.Controls.Add(name);
-            content.Controls.Add(version);
-            content.Controls.Add(github);
-            content.Controls.Add(store);
+            var rows = new TableLayoutPanel { AutoSize = true, ColumnCount = 2, Dock = DockStyle.Top, Margin = Padding.Empty };
+            rows.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            rows.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            version.Anchor = AnchorStyles.Right | AnchorStyles.Top;
+            version.Margin = new Padding(Ui.S(24), 0, 0, Ui.S(12));
+            rows.Controls.Add(name);
+            rows.Controls.Add(version);
+            AddDivider(rows);
+            var heading = new Label { AutoSize = true, Text = L.T("フィードバック"), Margin = new Padding(0, 0, 0, Ui.S(12)) };
+            rows.Controls.Add(heading);
+            rows.SetColumnSpan(heading, 2);
+            AddFeedback(rows, L.T("アプリを評価する"), "Microsoft Store", ReviewUri);
+            AddFeedback(rows, L.T("機能をリクエストする"), "GitHub", NewIssue + "%5BFeature%5D%20");
+            AddFeedback(rows, L.T("不具合を報告する"), "GitHub", NewIssue + "%5BBug%5D%20");
+            AddDivider(rows);
+            content.Controls.Add(rows);
+            var publishers = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
+            github.Margin = new Padding(0, 0, Ui.S(16), 0);
+            store.Margin = Padding.Empty;
+            publishers.Controls.Add(github);
+            publishers.Controls.Add(store);
+            content.Controls.Add(publishers);
             content.Controls.Add(close);
             Controls.Add(content);
             ActiveControl = close;
+        }
+
+        static void AddDivider(TableLayoutPanel rows)
+        {
+            var divider = new Panel { Height = 1, BackColor = AppTheme.Border, Dock = DockStyle.Top, Margin = new Padding(0, 0, 0, Ui.S(12)) };
+            rows.Controls.Add(divider);
+            rows.SetColumnSpan(divider, 2);
+        }
+
+        void AddFeedback(TableLayoutPanel rows, string caption, string destination, string url)
+        {
+            var link = MakeLink(caption, url);
+            link.Margin = new Padding(0, 0, Ui.S(28), Ui.S(12));
+            var target = new Label { AutoSize = true, Anchor = AnchorStyles.Top | AnchorStyles.Right,
+                Text = destination + " ↗", Margin = Padding.Empty, Cursor = Cursors.Hand, ForeColor = AppTheme.Muted };
+            target.Click += delegate { ((IButtonControl)link).PerformClick(); };
+            rows.Controls.Add(link);
+            rows.Controls.Add(target);
         }
 
         static string RunningVersion()
@@ -61,7 +101,7 @@ namespace AppLayout
             return L.T("開発ビルド");
         }
 
-        LinkLabel PublisherLink(string caption, string url)
+        LinkLabel MakeLink(string caption, string url)
         {
             var link = AppTheme.Link(caption, AppTheme.Accent);
             link.Margin = new Padding(0, 0, 0, Ui.S(8));
@@ -72,6 +112,11 @@ namespace AppLayout
                 {
                     string target = (string)e.Link.LinkData;
                     if (target == StoreUrl) OpenStore(OpenUrl);
+                    else if (target == ReviewUri)
+                    {
+                        try { OpenUrl(ReviewUri); }
+                        catch (Win32Exception) { OpenUrl(ReviewPage); }
+                    }
                     else OpenUrl(target);
                 }
                 catch (Win32Exception)

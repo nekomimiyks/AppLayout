@@ -31,7 +31,7 @@ Beim Start stellt AppLayout minimierte registrierte Fenster einmalig an ihrer ge
 
 Mit dem neuen Raster ordnen Sie geöffnete Apps in bis zu 18 Zeilen und 18 Spalten an. Die Fenster passen sich sofort an.
 
-![Raster](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/de/split.png)
+![Raster](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/de/split.png)
 
 1. Öffnen Sie das Raster im Hauptfenster oder im Infobereich. Mit Strg + Alt + Z öffnen Sie es mit der aktiven App als Vorauswahl.
 2. Wählen Sie den Monitor, links die Zeilenzahl und unten die Spaltenzahl. Zwei Zeilen und vier Spalten ergeben acht Bereiche.
@@ -45,11 +45,11 @@ Mit dem neuen Raster ordnen Sie geöffnete Apps in bis zu 18 Zeilen und 18 Spalt
 
 ## Screenshots
 
-![Hauptfenster im Dunkelmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/de/main-dark.png)
+![Hauptfenster im Dunkelmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/de/main-dark.png)
 
-![Hauptfenster im Hellmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/de/main-light.png)
+![Hauptfenster im Hellmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/de/main-light.png)
 
-![Einstellungen und Sicherung](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/de/settings-backup.png)
+![Einstellungen und Sicherung](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/de/settings-backup.png)
 
 Unter „Über AppLayout“ unten rechts finden Sie die laufende Version und Links zu den veröffentlichten Apps. Falls die Microsoft Store-App nicht geöffnet werden kann, öffnet sich die Seite im Standardbrowser.
 

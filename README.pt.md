@@ -31,7 +31,7 @@ Ao iniciar, o AppLayout restaura uma única vez a posição e o tamanho das jane
 
 A nova grade permite organizar os aplicativos abertos em até 18 linhas e 18 colunas. As janelas mudam de posição e tamanho em tempo real.
 
-![Grade](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/pt/split.png)
+![Grade](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/pt/split.png)
 
 1. Abra Grade na janela principal ou na área de notificação. Use Ctrl + Alt + Z para abrir a grade com o aplicativo ativo selecionado.
 2. Escolha o monitor, o número de linhas à esquerda e o de colunas embaixo. Duas linhas e quatro colunas criam oito áreas.
@@ -45,11 +45,11 @@ No PC antigo, abra as configurações e faça um backup em JSON. Copie o arquivo
 
 ## Capturas de tela
 
-![Janela principal no modo escuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/pt/main-dark.png)
+![Janela principal no modo escuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/pt/main-dark.png)
 
-![Janela principal no modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/pt/main-light.png)
+![Janela principal no modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/pt/main-light.png)
 
-![Configurações e backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/pt/settings-backup.png)
+![Configurações e backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/pt/settings-backup.png)
 
 No canto inferior direito, abra Sobre o AppLayout para ver a versão em uso e os links para os aplicativos publicados. Se o aplicativo Microsoft Store não puder ser aberto, o link abrirá no navegador padrão.
 

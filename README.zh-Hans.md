@@ -31,7 +31,7 @@ AppLayout 可以保存 Windows 窗口的位置和大小，并将窗口恢复到�
 
 新增分区布局，最多支持18列×18行。调整布局时，正在运行的应用窗口会实时移动和缩放。
 
-![分区布局](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/zh-Hans/split.png)
+![分区布局](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/zh-Hans/split.png)
 
 1. 从主窗口或系统托盘打开“分区布局”。按 Ctrl + Alt + Z 可在打开时选中当前应用。
 2. 选择显示器，在左侧选择行数，在下方选择列数。例如，2行4列可分成8个区域。
@@ -45,11 +45,11 @@ AppLayout 可以保存 Windows 窗口的位置和大小，并将窗口恢复到�
 
 ## 界面截图
 
-![主界面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/zh-Hans/main-dark.png)
+![主界面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/zh-Hans/main-dark.png)
 
-![主界面（浅色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/zh-Hans/main-light.png)
+![主界面（浅色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/zh-Hans/main-light.png)
 
-![设置与备份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/zh-Hans/settings-backup.png)
+![设置与备份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/zh-Hans/settings-backup.png)
 
 点击主窗口右下角的“关于 AppLayout”可查看当前版本和开发者发布的应用。无法打开 Microsoft Store 应用时，将在默认浏览器中打开列表。
 

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using System.Runtime.InteropServices;
 
 namespace AppLayout
 {
@@ -13,7 +12,7 @@ namespace AppLayout
         {
             sealed class Original
             {
-                public Native.WINDOWPLACEMENT Placement;
+                public SplitOrigin Origin;
                 public Rectangle Zone;
             }
             readonly Dictionary<WindowRow,Original> active=new Dictionary<WindowRow,Original>();
@@ -27,8 +26,7 @@ namespace AppLayout
                 var h=row.Window.Handle;
                 if(!keep && WindowScanner.ReadCurrent(row.Window,true)!=null)
                 {
-                    old.Placement.flags|=4;
-                    Native.SetWindowPlacement(h,ref old.Placement);
+                    old.Origin.Restore(h);
                 }
                 active.Remove(row);
                 owner.keeper.PreviewHandles.Remove(h);
@@ -56,13 +54,13 @@ namespace AppLayout
                         if(first)
                         {
                             original=new Original();
-                            original.Placement.length=Marshal.SizeOf(typeof(Native.WINDOWPLACEMENT));
-                            if(!Native.GetWindowPlacement(w.Handle,ref original.Placement)){ok=false;continue;}
+                            if(!original.Origin.Capture(w)){ok=false;continue;}
                             active.Add(row,original);
                             owner.keeper.PreviewHandles.Add(w.Handle);
                         }
                         var rect=OuterBounds(w,zone);
-                        if(w.Minimized || w.Maximized)
+                        // 最大化を解除するのは確定時のみ。解除・キャンセルで入力先を変えない。
+                        if(w.Minimized)
                         {
                             var dest=new Native.RECT{Left=rect.Left,Top=rect.Top,Right=rect.Right,Bottom=rect.Bottom};
                             ok &= WindowScanner.SetDisplayPlacement(w.Handle,dest,monitor.Handle,ref w.Bounds,false);
@@ -70,7 +68,9 @@ namespace AppLayout
                         else if(first || rect.Left!=w.Bounds.Left || rect.Top!=w.Bounds.Top || rect.Width!=w.Width || rect.Height!=w.Height)
                         {
                             // 操作中は相手の応答待ちをせず、初回だけ通常のウィンドウの手前に出す。
-                            uint flags=0x4000u|0x0010u|(first?0u:4u);
+                            // 最前面アプリをさらに前に出すと、分割画面の一覧と閉じるボタンを覆う。
+                            bool raise=first && (Native.GetWindowLong(w.Handle,-20)&8)==0;
+                            uint flags=0x4000u|0x0010u|(raise?0u:4u);
                             ok &= Native.SetWindowPos(w.Handle,IntPtr.Zero,rect.X,rect.Y,rect.Width,rect.Height,flags);
                         }
                         original.Zone=zone;

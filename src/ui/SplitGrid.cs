@@ -17,6 +17,7 @@ namespace AppLayout
         int hover=-1, start=-1, last=-1;
         SplitLayout.Edge edge,hot;
         bool dragging;
+        internal bool Dragging {get{return dragging;}}
         bool movable;
         internal bool Movable
         {
@@ -229,6 +230,13 @@ namespace AppLayout
         protected override void OnKeyDown(KeyEventArgs e)
         {
             base.OnKeyDown(e);
+            // ドラッグ開始時のセル番号・境界を、途中のキー操作で無効にしない。
+            if(dragging && (e.KeyCode==Keys.Delete || e.KeyCode==Keys.Space ||
+                (e.KeyCode>=Keys.Left && e.KeyCode<=Keys.Down)))
+            {
+                e.SuppressKeyPress=true;
+                return;
+            }
             if(e.KeyCode==Keys.Delete){Unassign();return;}
             if(e.KeyCode==Keys.Space && Selected>=0){SelectRange(Selected,Selected,Pending);e.Handled=true;return;}
             if(e.KeyCode<Keys.Left || e.KeyCode>Keys.Down)return;

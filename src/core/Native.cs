@@ -40,6 +40,10 @@ namespace AppLayout
         [DllImport("user32.dll")] public static extern bool IsWindow(IntPtr w);
         [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr w);
         [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+        [DllImport("user32.dll")] public static extern IntPtr GetWindow(IntPtr window,uint command);
+        [DllImport("user32.dll")] public static extern bool IsWindowEnabled(IntPtr window);
+        [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern IntPtr SendMessageTimeout(
+            IntPtr window,uint message,IntPtr wParam,IntPtr lParam,uint flags,uint timeout,out UIntPtr result);
         [DllImport("user32.dll")] public static extern bool AllowSetForegroundWindow(int pid);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowText(IntPtr w, StringBuilder b, int n);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetClassName(IntPtr w, StringBuilder b, int n);
@@ -339,7 +343,8 @@ namespace AppLayout
         }
 
         internal static int Apply(IntPtr w, uint expectedPid, int x, int y, int width, int height, bool maximized,
-            Func<bool> canContinue, Func<bool> uniqueMatch, bool restoreMinimized = false, int tolerance = 2)
+            Func<bool> canContinue, Func<bool> uniqueMatch, bool restoreMinimized = false, int tolerance = 2,
+            int restoreTimeout = 120)
         {
             if (w == IntPtr.Zero || width <= 0 || height <= 0 ||
                 (long)x + width > int.MaxValue || (long)y + height > int.MaxValue) return -1;
@@ -392,10 +397,10 @@ namespace AppLayout
             {
                 return !Native.IsIconic(w) && Native.IsZoomed(w) == maximized &&
                     (maximized ? Native.MonitorFromRect(ref bounds, 0) == targetMonitor : SameBounds(bounds, r, tolerance));
-            }) ? 1 : -1;
+            },zoomed && !maximized ? restoreTimeout : 120) ? 1 : -1;
         }
 
-        static bool MoveWindow(IntPtr window, Native.RECT bounds)
+        internal static bool MoveWindow(IntPtr window, Native.RECT bounds)
         {
             const uint positionFlags = 0x0004 | 0x0010 | 0x4000; // Z順・フォーカスを維持し、他プロセスへは非同期。
             return Native.SetWindowPos(window, IntPtr.Zero, bounds.Left, bounds.Top,
@@ -455,7 +460,7 @@ namespace AppLayout
                    Math.Abs((long)left.Right - right.Right) <= tolerance && Math.Abs((long)left.Bottom - right.Bottom) <= tolerance;
         }
 
-        static bool WaitForPlacement(IntPtr window, Func<bool> stillTarget, Predicate<Native.RECT> matches)
+        static bool WaitForPlacement(IntPtr window, Func<bool> stillTarget, Predicate<Native.RECT> matches, int timeout)
         {
             var elapsed = Stopwatch.StartNew();
             do
@@ -464,7 +469,7 @@ namespace AppLayout
                 if (!stillTarget() || !Native.GetWindowRect(window, out bounds)) return false;
                 if (matches(bounds)) return true;
                 Thread.Sleep(10);
-            } while (elapsed.ElapsedMilliseconds < 120);
+            } while (elapsed.ElapsedMilliseconds < timeout);
             return false;
         }
     }

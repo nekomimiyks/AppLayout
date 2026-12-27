@@ -15,14 +15,22 @@ namespace AppLayout
             get
             {
                 var p=base.CreateParams;
-                p.ExStyle |= 0x08000000 | 0x80 | 0x20 | 0x80000; // NOACTIVATE, TOOLWINDOW, TRANSPARENT, LAYERED
+                // Form.TopMost の設定は初回のハンドル作成時に枠をアクティブ化する。
+                // 作成時のスタイルだけで最前面に置き、編集中のクリックを奪わない。
+                p.ExStyle |= 0x8 | 0x08000000 | 0x80 | 0x20 | 0x80000; // TOPMOST, NOACTIVATE, TOOLWINDOW, TRANSPARENT, LAYERED
                 return p;
             }
         }
         internal ZoneOutline()
         {
             FormBorderStyle=FormBorderStyle.None; ShowInTaskbar=false;
-            TopMost=true; StartPosition=FormStartPosition.Manual; Opacity=.9;
+            StartPosition=FormStartPosition.Manual; Opacity=.9;
+        }
+        protected override void WndProc(ref Message m)
+        {
+            if(m.Msg==0x84){m.Result=new IntPtr(-1);return;} // WM_NCHITTEST: HTTRANSPARENT
+            if(m.Msg==0x21){m.Result=new IntPtr(3);return;}  // WM_MOUSEACTIVATE: MA_NOACTIVATE
+            base.WndProc(ref m);
         }
         internal void Mark(Rectangle rect,Rectangle exclude,int stroke)
         {
@@ -60,7 +68,8 @@ namespace AppLayout
                     int index=IndexFromPoint(pt);
                     if(index>=0)
                     {
-                        SelectedIndex=SelectedIndex==index?-1:index;
+                        // ダブルクリックの2回目で、選んだばかりの行を解除しない。
+                        SelectedIndex=SelectedIndex==index && m.Msg!=0x203?-1:index;
                         held=true;Capture=true;OnMouseDown(mouse);
                     }
                 }
@@ -173,6 +182,7 @@ namespace AppLayout
             bool marked=(e.State&DrawItemState.Selected)!=0;
             int assigned=grid.Apps.Where(p=>p.Value==w).Select(p=>p.Key+1).FirstOrDefault();
             using(var brush=new SolidBrush(marked?AppTheme.ActiveRow:AppTheme.Surface))e.Graphics.FillRectangle(brush,r);
+            if(marked)using(var brush=new SolidBrush(AppTheme.Accent))e.Graphics.FillRectangle(brush,r.Left,r.Top,S(3),r.Height);
             int badge=S(24);var square=new Rectangle(r.X+S(8),r.Y+(r.Height-badge)/2,badge,badge);
             InputLook.Frame(e.Graphics,square,assigned>0?AppTheme.Primary:AppTheme.Band,assigned>0?AppTheme.Primary:AppTheme.Border,S(5));
             TextRenderer.DrawText(e.Graphics,assigned>0?assigned.ToString():"⠿",Font,square,assigned>0?AppTheme.OnPrimary:AppTheme.Muted,
@@ -222,14 +232,23 @@ namespace AppLayout
             var zones=grid.PreviewZones();
             if(hovering!=null)zones[hovering]=hoverZone;
             bool ok=live.Show(zones,monitors[monitor.SelectedIndex],final);
+            // 別モニターへ移動した最前面アプリが自ら前に出ても、編集画面の入力先は維持する。
+            if(showingPreview && zones.Count>0 && ((Native.GetWindowLong(Handle,-20)&8)==0 ||
+                zones.Any(p=>p.Value.IntersectsWith(Bounds) && (Native.GetWindowLong(p.Key.Window.Handle,-20)&8)!=0)))
+                KeepAbovePreview();
             if(!ok && zones.Count>0){state.Text=L.T("配置を変更できませんでした");state.ForeColor=AppTheme.Warning;}
+        }
+        internal void KeepAbovePreview()
+        {
+            Native.SetWindowPos(Handle,new IntPtr(-1),0,0,0,0,0x213); // TOPMOST, NOOWNERZORDER | NOMOVE | NOSIZE | NOACTIVATE
         }
         void ChangeColumns(int n){grid.ResetGrid(n,grid.Model.Rows,true);}
         void ChangeRows(int n){grid.ResetGrid(grid.Model.Columns,n,true);}
         void Place(bool persist)
         {
-            if(grid.Apps.Count==0)return;
+            if(grid.Dragging || dragging || grid.Apps.Count==0)return;
             render.Stop();settle.Stop();outline.Hide();
+            bool hadFocus=Native.GetForegroundWindow()==Handle;
             try
             {
                 live.Show(grid.PreviewZones(),monitors[monitor.SelectedIndex],true);
@@ -240,6 +259,9 @@ namespace AppLayout
             }
             catch(Exception ex)
             {
+                var foreground=Native.GetForegroundWindow();
+                if(hadFocus && grid.Apps.Values.Any(w=>w.Window.Handle==foreground))Activate();
+                KeepAbovePreview();
                 MessageBox.Show(this,ex.Message,L.T("配置を変更できませんでした"),MessageBoxButtons.OK,MessageBoxIcon.Warning);
             }
         }
@@ -293,6 +315,7 @@ namespace AppLayout
         protected override bool ProcessCmdKey(ref Message msg,Keys key)
         {
             if(key==Keys.Escape){DialogResult=DialogResult.Cancel;return true;}
+            if((grid.Dragging || dragging) && (key==Keys.Enter || key==(Keys.Control|Keys.Z)))return true;
             if(key==(Keys.Control|Keys.Z)){grid.Undo();return true;}
             if(key==Keys.Enter && grid.Focused && save.Enabled){save.PerformClick();return true;}
             return base.ProcessCmdKey(ref msg,key);

@@ -137,7 +137,7 @@ namespace AppLayout
         static Rectangle OuterBounds(WinInfo w, Rectangle cell)
         {
             Native.RECT visible;
-            if (w.Minimized || w.Maximized || ReadFrame(w.Handle, 9, out visible, Marshal.SizeOf(typeof(Native.RECT))) != 0)
+            if (w.Minimized || ReadFrame(w.Handle, 9, out visible, Marshal.SizeOf(typeof(Native.RECT))) != 0)
                 return cell;
             int l = visible.Left-w.Bounds.Left, t = visible.Top-w.Bounds.Top;
             int r = w.Bounds.Right-visible.Right, b = w.Bounds.Bottom-visible.Bottom;
@@ -189,8 +189,52 @@ namespace AppLayout
             public WindowRow Row;
             public Rectangle Zone;
             public AppEntry Entry;
-            public Native.WINDOWPLACEMENT Original;
+            public SplitOrigin Original;
             public WinInfo Moved;
+        }
+
+        // スナップ前の通常位置と、実際に見えているウィンドウの位置は一致しない。
+        struct SplitOrigin
+        {
+            Native.WINDOWPLACEMENT placement;
+            Native.RECT bounds;
+            public bool Capture(WinInfo w)
+            {
+                bounds=w.Bounds;
+                placement.length=Marshal.SizeOf(typeof(Native.WINDOWPLACEMENT));
+                return Native.GetWindowPlacement(w.Handle,ref placement);
+            }
+            public void Restore(IntPtr window,bool rollback=false)
+            {
+                // プレビューと同じく表示状態には触れず、実寸だけ戻す。最大化の再要求はフォーカスを奪う。
+                var monitor=Native.MonitorFromRect(ref bounds,0);
+                Native.RECT current;
+                bool crossed=Native.GetWindowRect(window,out current) && Native.MonitorFromRect(ref current,0)!=monitor;
+                // 確定で最大化解除を非同期要求済みなら、遅れて反映される解除より後に最大化を戻す。
+                bool resetMax=rollback && placement.showCmd==3;
+                if(!resetMax && placement.showCmd!=2 && !Native.IsIconic(window) &&
+                    Native.IsZoomed(window)==(placement.showCmd==3) &&
+                    monitor!=IntPtr.Zero && WindowScanner.MoveWindow(window,bounds))
+                {
+                    // WM_DPICHANGED で対象が推奨サイズに変更した場合も、同じ画面上でもう一度合わせる。
+                    if(crossed && (!Native.GetWindowRect(window,out current) || !bounds.Equals(current)))
+                        WindowScanner.MoveWindow(window,bounds);
+                    return;
+                }
+                var restore=placement;
+                if(restore.showCmd==1)restore.showCmd=4; // SW_SHOWNOACTIVATE
+                else if(restore.showCmd==2)restore.showCmd=7; // SW_SHOWMINNOACTIVE
+                restore.flags|=4;
+                if(!Native.SetWindowPlacement(window,ref restore) || !resetMax || monitor==IntPtr.Zero)return;
+                WindowScanner.MoveWindow(window,bounds);
+                // エラー画面より後に復元先へ入力が移らないよう、状態の反映を短時間だけ待つ。
+                var wait=System.Diagnostics.Stopwatch.StartNew();
+                while(wait.ElapsedMilliseconds<200 && Native.IsWindow(window))
+                {
+                    if(Native.IsZoomed(window) && Native.GetWindowRect(window,out current) && current.Equals(bounds))break;
+                    System.Threading.Thread.Sleep(10);
+                }
+            }
         }
 
         internal void PlaceSplit(Dictionary<int,WindowRow> assigned,MonitorDesc monitor,SplitLayout grid,bool save)
@@ -219,11 +263,18 @@ namespace AppLayout
                         if(save && (!entry.Matches(w) || WindowScanner.HasOtherMatch(w,entry)))
                             throw new InvalidOperationException(L.T("該当が複数"));
                         var plan=new Plan{Row=row,Entry=entry,Zone=SplitLayout.Project(SplitLayout.WorkArea(monitor),grid.Cells[pair.Key])};
-                        plan.Original.length=Marshal.SizeOf(typeof(Native.WINDOWPLACEMENT));
-                        if(plan.Zone.Width<=0 || plan.Zone.Height<=0 || !Native.GetWindowPlacement(w.Handle,ref plan.Original))
+                        if(plan.Zone.Width<=0 || plan.Zone.Height<=0 || !plan.Original.Capture(w))
                             throw new InvalidOperationException(L.T("配置を変更できませんでした"));
                         plans.Add(plan);
                     }
+                }
+                // 最大化解除を要求する前に相手の応答を確認する。応答がない間は表示状態を変更しない。
+                foreach(var p in plans)
+                {
+                    UIntPtr ignored;
+                    var h=p.Row.Window.Handle;
+                    if(Native.IsZoomed(h) && Native.SendMessageTimeout(h,0,IntPtr.Zero,IntPtr.Zero,3,600,out ignored)==IntPtr.Zero)
+                        throw new InvalidOperationException(L.T("配置を変更できませんでした"));
                 }
                 int attempted=0;
                 try
@@ -263,8 +314,7 @@ namespace AppLayout
                     {
                         var p=plans[i];
                         if(WindowScanner.ReadCurrent(p.Row.Window,true)==null)continue;
-                        p.Original.flags|=4;
-                        Native.SetWindowPlacement(p.Row.Window.Handle,ref p.Original);
+                        p.Original.Restore(p.Row.Window.Handle,true);
                     }
                     throw;
                 }
@@ -292,7 +342,7 @@ namespace AppLayout
                 bool restoring=window.Maximized || window.Minimized;
                 var rect = OuterBounds(window,zone);
                 int result = WindowScanner.Apply(window.Handle,window.Pid,rect.X,rect.Y,rect.Width,rect.Height,
-                    false,valid,verify,true,0);
+                    false,valid,verify,true,0,600);
                 window = WindowScanner.ReadCurrent(window);
                 // 最大化解除時に OS が以前の通常位置を優先することがある。
                 // 通常状態へ移ったことを確認してから、改めて移動する。

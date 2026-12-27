@@ -3,6 +3,30 @@ using System.Threading;
 using System.Windows.Forms;
 namespace AppLayout {
  public static class Shell {
+  static bool ShowBlockingPopup(Form owner) {
+   if(!owner.IsHandleCreated || Native.IsWindowEnabled(owner.Handle))return false;
+   var popup=Native.GetWindow(owner.Handle,6); // GW_ENABLEDPOPUP
+   if(popup!=IntPtr.Zero && popup!=owner.Handle && Native.IsWindowVisible(popup) && Native.IsWindowEnabled(popup))
+    Native.SetForegroundWindow(popup);
+   return true;
+  }
+  internal static void ShowMainOrDialog(Form form) {
+   // トレイから開いたモーダル画面の編集中は親のハンドルを作り直さない。
+   foreach(Form owned in form.OwnedForms) {
+    if(!owned.Modal || !owned.Visible || owned.Disposing)continue;
+    if(ShowBlockingPopup(owned))return;
+    owned.Activate();owned.BringToFront();Native.SetForegroundWindow(owned.Handle);
+    if(owned is SplitDialog)((SplitDialog)owned).KeepAbovePreview();
+    return;
+   }
+   // ネイティブのメッセージボックスやファイル選択画面は OwnedForms に含まれない。
+   if(ShowBlockingPopup(form))return;
+   form.ShowInTaskbar=true;
+   if(!form.Visible)TrayTransition.SetWindowsTransitions(form.Handle,true);
+   if(form.WindowState==FormWindowState.Minimized)form.WindowState=FormWindowState.Normal;
+   form.Show();
+   form.Activate();form.BringToFront();Native.SetForegroundWindow(form.Handle);
+  }
   public static void Run(Form form, AppController controller, bool startHidden) {
    bool exiting = false;
    int languageRefreshPending = 0;
@@ -21,13 +45,7 @@ namespace AppLayout {
      if(exiting || form.IsDisposed || form.Disposing)return;
      if(transition!=null && !transition.IsDisposed)transition.Close();
      transition=null;
-     form.ShowInTaskbar=true;
-     if(!form.Visible)TrayTransition.SetWindowsTransitions(form.Handle,true);
-     if(form.WindowState==FormWindowState.Minimized)form.WindowState=FormWindowState.Normal;
-     form.Show();
-     Form target=form;
-     foreach(Form owned in form.OwnedForms)if(owned.Modal && owned.Visible)target=owned;
-     target.Activate();target.BringToFront();Native.SetForegroundWindow(target.Handle);
+     ShowMainOrDialog(form);
     };
     menu.Items.Add(L.T("アプリを開く"), null, delegate { show(); });
     menu.Items.Add(Texts.Restore, null, delegate {
@@ -135,7 +153,12 @@ namespace AppLayout {
     menu.Opening+=delegate {refreshLanguage();};
     form.Activated+=delegate {refreshLanguage();};
     tray.Icon = icon; tray.Text = "AppLayout"; tray.ContextMenuStrip = menu; tray.Visible = true; tray.DoubleClick += delegate { show(); };
-    form.Resize += delegate { if (form.WindowState == FormWindowState.Minimized) { form.Hide(); form.ShowInTaskbar = false; } };
+    form.Resize += delegate {
+     if(form.WindowState==FormWindowState.Minimized && form.IsHandleCreated &&
+        Native.IsWindowEnabled(form.Handle)) {
+      form.Hide();form.ShowInTaskbar=false;
+     }
+    };
     form.FormClosing += delegate(object sender, FormClosingEventArgs e) {
      if (exiting || e.CloseReason != CloseReason.UserClosing || !controller.MinimizeToTrayOnClose) return;
      e.Cancel=true;

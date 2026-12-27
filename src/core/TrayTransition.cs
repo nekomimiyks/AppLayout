@@ -50,7 +50,7 @@ namespace AppLayout {
   }
   TrayTransition(Bitmap image,Rectangle start,Rectangle end) {
    snapshot=image;from=start;to=end;
-   FormBorderStyle=FormBorderStyle.None;ShowInTaskbar=false;TopMost=true;AutoScaleMode=AutoScaleMode.None;
+   FormBorderStyle=FormBorderStyle.None;ShowInTaskbar=false;AutoScaleMode=AutoScaleMode.None;
    StartPosition=FormStartPosition.Manual;Bounds=start;
    timer.Tick+=delegate {
     double t=Math.Min(1,elapsed.Elapsed.TotalMilliseconds/Duration);
@@ -69,7 +69,7 @@ namespace AppLayout {
    DwmSetWindowAttribute(window,transitionsForcedDisabled,ref disable,sizeof(int));
   }
   protected override CreateParams CreateParams {
-   get{var p=base.CreateParams;p.ExStyle|=0x08000000|0x00000020|0x00000080|0x00080000;return p;}
+   get{var p=base.CreateParams;p.ExStyle|=0x8|0x08000000|0x00000020|0x00000080|0x00080000;return p;}
   }
   internal bool ShowFirstFrame() {
    IntPtr screen=GetDC(IntPtr.Zero);

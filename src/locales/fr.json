@@ -848,6 +848,10 @@
     "Value": "{0} colonnes × {1} lignes"
   },
   {
+    "Key": "結合枠の中で、残したいマスをドラッグすると枠が縮みます。",
+    "Value": "Dans la zone fusionnée, faites glisser la souris sur les cases à conserver."
+  },
+  {
     "Key": "枠に収まりません。広い範囲を選ぶか、ウィンドウの状態を確認してください。",
     "Value": "La fenêtre ne tient pas dans la zone. Agrandissez la zone ou vérifiez l’état de la fenêtre."
   }

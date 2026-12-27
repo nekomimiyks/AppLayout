@@ -87,6 +87,8 @@ namespace AppLayout
     internal sealed class SplitDialog : DpiAwareForm
     {
         readonly AppController controller;
+        readonly DisplayLayout display;
+        int activeMonitor;
         readonly List<MonitorDesc> monitors;
         readonly List<WindowRow> windows;
         readonly ThemedSelect monitor=new ThemedSelect();
@@ -120,7 +122,7 @@ namespace AppLayout
         }
         internal SplitDialog(AppController owner,SplitLayout layout,IntPtr selected,bool shortcut)
         {
-            controller=owner;windows=owner.SplitTargets();monitors=WindowScanner.GetMonitors();
+            controller=owner;display=owner.CurrentDisplay;windows=owner.SplitTargets();monitors=WindowScanner.GetMonitors();
             live=new AppController.SplitPreview(owner);
             render.Tick+=delegate {render.Stop();RenderWindows(false);};
             settle.Tick+=delegate {settle.Stop();RenderWindows(true);};
@@ -138,15 +140,19 @@ namespace AppLayout
             var current=chosen>=0?Screen.FromHandle(windows[chosen].Window.Handle):Screen.FromPoint(Cursor.Position);
             monitor.Name="SplitMonitor";monitor.AccessibleName=Texts.Monitor;
             monitor.SetItems(monitors.Select(m=>Texts.Monitor+" "+m.Label+"   ·   "+SplitLayout.WorkArea(m).Width+" × "+SplitLayout.WorkArea(m).Height));
-            monitor.SelectedIndex=Math.Max(0,monitors.FindIndex(m=>m.Device==current.DeviceName));
+            monitor.SelectedIndex=owner.SplitMonitor(monitors,Math.Max(0,monitors.FindIndex(m=>m.Device==current.DeviceName)),
+                chosen<0?null:windows[chosen]);
             grid=new SplitGrid(layout){Name="SplitGrid",Work=SplitLayout.WorkArea(monitors[monitor.SelectedIndex])};
+            activeMonitor=monitor.SelectedIndex;
+            grid.Apps=owner.ReadBoard(monitors[activeMonitor],layout,windows);
+            grid.RememberAssignments();
             targets.Name="SplitWindows";targets.AccessibleName=title.Text;
             targets.DrawMode=DrawMode.OwnerDrawFixed;targets.IntegralHeight=false;targets.BorderStyle=BorderStyle.None;
             targets.BackColor=AppTheme.Surface;targets.ForeColor=AppTheme.Foreground;
             targets.DrawItem+=DrawTarget;
             targets.Items.AddRange(windows.Select(w=>w.Name).ToArray());targets.SelectedIndex=chosen;
-            grid.Pending=chosen<0?null:windows[chosen];
-            targets.SelectedIndexChanged+=delegate {grid.Pending=targets.SelectedIndex<0?null:windows[targets.SelectedIndex];};
+            grid.Pick(chosen<0?null:windows[chosen]);
+            targets.SelectedIndexChanged+=delegate {grid.Pick(targets.SelectedIndex<0?null:windows[targets.SelectedIndex]);};
             targets.MouseDown+=StartDrag;
             targets.MouseMove+=MoveDrag;
             targets.MouseUp+=EndDrag;
@@ -164,7 +170,15 @@ namespace AppLayout
             once=Command("今回だけ配置",false,delegate {Place(false);});
             save=Command("配置して保存",true,delegate {Place(true);});
             save.Name="SplitSave";once.Name="SplitOnce";
-            monitor.SelectedIndexChanged+=delegate {grid.Work=SplitLayout.WorkArea(monitors[monitor.SelectedIndex]);PerformLayout();grid.UpdateSelection();};
+            monitor.SelectedIndexChanged+=delegate {
+                int next=monitor.SelectedIndex;
+                if(next<0 || next==activeMonitor)return;
+                EndHover();
+                var model=controller.GetSplitLayout();
+                var apps=controller.ReadBoard(monitors[next],model,windows);
+                grid.SwitchMonitor(activeMonitor,next,SplitLayout.WorkArea(monitors[next]),model,apps);
+                activeMonitor=next;PerformLayout();
+            };
             grid.SelectionChanged+=RefreshActions;
             grid.Assigned+=delegate {targets.SelectedIndex=-1;};
             int tab=0;foreach(Control child in page.Controls)child.TabIndex=tab++;
@@ -198,6 +212,7 @@ namespace AppLayout
             int i=targets.IndexFromPoint(e.Location);
             if(i<0 || e.Button!=MouseButtons.Left)return;
             origin=e.Location;dragApp=windows[i];targets.Capture=true;
+            if(grid.Pending==dragApp && grid.Apps.ContainsValue(dragApp))grid.Pick(dragApp);
         }
         void MoveDrag(object sender,MouseEventArgs e)
         {
@@ -246,21 +261,22 @@ namespace AppLayout
         void ChangeRows(int n){grid.ResetGrid(grid.Model.Columns,n,true);}
         void Place(bool persist)
         {
-            if(grid.Dragging || dragging || grid.Apps.Count==0)return;
+            if(grid.Dragging || dragging || (!persist && !once.Enabled) || (persist && !save.Enabled))return;
             render.Stop();settle.Stop();outline.Hide();
             bool hadFocus=Native.GetForegroundWindow()==Handle;
             try
             {
                 live.Show(grid.PreviewZones(),monitors[monitor.SelectedIndex],true);
-                controller.PlaceSplit(grid.Apps,monitors[monitor.SelectedIndex],grid.Model,persist);
-                live.Finish(grid.Apps.Values);
-                Placed=(grid.Apps.ContainsKey(grid.Selected)?grid.Apps[grid.Selected]:grid.Apps.Values.Last()).Window.Handle;
+                var moves=grid.Apps.Where(p=>p.Value.Window!=null && grid.ChangedCell(p.Key)).ToDictionary(p=>p.Key,p=>p.Value);
+                controller.PlaceSplit(moves,monitors[monitor.SelectedIndex],grid.Model,persist,grid.Apps,display);
+                live.Finish(moves.Values);
+                if(moves.Count>0)Placed=(moves.ContainsKey(grid.Selected)?moves[grid.Selected]:moves.Values.Last()).Window.Handle;
                 DialogResult=DialogResult.OK;
             }
             catch(Exception ex)
             {
                 var foreground=Native.GetForegroundWindow();
-                if(hadFocus && grid.Apps.Values.Any(w=>w.Window.Handle==foreground))Activate();
+                if(hadFocus && grid.Apps.Values.Any(w=>w.Window!=null && w.Window.Handle==foreground))Activate();
                 KeepAbovePreview();
                 MessageBox.Show(this,ex.Message,L.T("配置を変更できませんでした"),MessageBoxButtons.OK,MessageBoxIcon.Warning);
             }
@@ -272,8 +288,11 @@ namespace AppLayout
             bool ambiguous=grid.Apps.Values.Any(w=>w.Saved && w.Entry==null);
             state.Text=ambiguous?L.T("該当が複数"):known?L.T("登録済みの配置を更新します。"):L.F("配置予定 {0} 件",n);
             state.ForeColor=ambiguous?AppTheme.Warning:AppTheme.Muted;
-            once.Visible=!known;once.Enabled=n>0 && !known;save.Enabled=n>0 && !ambiguous;
+            once.Visible=!known;once.Enabled=n>0 && !known;save.Enabled=grid.Edited && !ambiguous;
             remove.Enabled=grid.Apps.ContainsKey(grid.Selected);undo.Enabled=grid.CanUndo;
+            hint.Text=remove.Enabled && grid.Apps[grid.Selected].Window!=null && grid.Model.Parts(grid.Selected).Count>1
+                ?L.T("結合枠の中で、残したいマスをドラッグすると枠が縮みます。")
+                :L.T("左で行数、下で列数を選択。マスをなぞって結合し、アプリをドラッグして配置します。");
             var zone=grid.Selection;
             size.Text=zone.IsEmpty?"":zone.Width+" × "+zone.Height+" px";
             bottom.Count=grid.Model.Columns;left.Count=grid.Model.Rows;

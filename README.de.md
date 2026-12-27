@@ -29,15 +29,18 @@ Beim Start stellt AppLayout minimierte registrierte Fenster einmalig an ihrer ge
 
 ## Raster
 
-Mit dem neuen Raster ordnen Sie geöffnete Apps in bis zu 18 Zeilen und 18 Spalten an. Die Fenster passen sich sofort an.
+Ordnen Sie Apps in einem Raster mit bis zu 18 Zeilen und 18 Spalten an. Wenn Sie das Raster nach einem Neustart öffnen, sehen Sie die gespeicherten Apps für jeden Monitor.
 
-![Raster](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/de/split.png)
+![Raster](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/de/split.png)
 
 1. Öffnen Sie das Raster im Hauptfenster oder im Infobereich. Mit Strg + Alt + Z öffnen Sie es mit der aktiven App als Vorauswahl.
 2. Wählen Sie den Monitor, links die Zeilenzahl und unten die Spaltenzahl. Zwei Zeilen und vier Spalten ergeben acht Bereiche.
 3. Ziehen Sie von der Mitte einer Zelle über benachbarte Zellen, um sie zu verbinden. Ziehen Sie eine App aus der Liste in einen Bereich. Das Fenster wird sofort verschoben.
 4. Die Trennlinien sind zunächst gesperrt. Aktivieren Sie „Trennlinien verschieben“, um Breite und Höhe mit der Maus anzupassen.
-5. Klicken Sie auf „Anordnen und speichern“. Ist keine der Apps registriert, steht auch „Einmal anordnen“ zur Verfügung. Strg + Z macht den letzten Schritt rückgängig. Esc stellt die ursprüngliche Anordnung wieder her.
+5. Wählen Sie links eine App aus. Der zugehörige Bereich wird hervorgehoben, ohne dass sich das Fenster bewegt.
+6. Ziehen Sie in einem verbundenen Bereich über die Zellen, die Sie behalten möchten. Ziehen Sie im Beispiel den rechten Rand des Code-Editors links über die gepunktete Linie, um nur die linke Zelle zu behalten.
+7. Verschieben Sie die App in einen anderen Bereich oder klicken Sie auf „Lösen“. Die ursprünglichen Zellen erscheinen wieder. Der Eintrag im Hauptfenster bleibt erhalten.
+8. Klicken Sie auf „Anordnen und speichern“. Ist keine der Apps registriert, steht auch „Einmal anordnen“ zur Verfügung. Strg + Z macht den letzten Schritt rückgängig. Esc stellt die ursprüngliche Anordnung wieder her.
 
 ## Einstellungen sichern und wiederherstellen
 
@@ -45,11 +48,11 @@ Mit dem neuen Raster ordnen Sie geöffnete Apps in bis zu 18 Zeilen und 18 Spalt
 
 ## Screenshots
 
-![Hauptfenster im Dunkelmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/de/main-dark.png)
+![Hauptfenster im Dunkelmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/de/main-dark.png)
 
-![Hauptfenster im Hellmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/de/main-light.png)
+![Hauptfenster im Hellmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/de/main-light.png)
 
-![Einstellungen und Sicherung](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/de/settings-backup.png)
+![Einstellungen und Sicherung](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/de/settings-backup.png)
 
 Unter „Über AppLayout“ unten rechts finden Sie die laufende Version und Links zu den veröffentlichten Apps. Falls die Microsoft Store-App nicht geöffnet werden kann, öffnet sich die Seite im Standardbrowser.
 

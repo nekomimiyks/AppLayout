@@ -29,15 +29,18 @@ At startup, AppLayout restores minimized registered windows to their saved posit
 
 ## Grid layout
 
-Grid layout lets you arrange running apps in up to 18 columns and 18 rows. See windows move and resize as you edit.
+Arrange apps on a grid of up to 18 columns and 18 rows. When you reopen Grid layout after a restart, each monitor shows its saved apps.
 
-![Grid layout](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/en/split.png)
+![Grid layout](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/en/split.png)
 
 1. Open Grid layout from the main window or the tray. Press Ctrl + Alt + Z to start with the active app selected.
 2. Choose a monitor. Pick rows on the left and columns along the bottom. Two rows and four columns give you eight zones.
 3. Drag from inside one cell across others to merge them. Drag an app from the list into a zone to move its window immediately.
 4. Dividers are locked by default. Turn on Drag dividers to adjust widths and heights with the mouse.
-5. Choose Place and save. If none of the apps are registered, you can also choose Place once. Ctrl + Z undoes one edit. Esc restores the original layout.
+5. Select an app in the list to highlight its zone. Selecting it leaves the window in place.
+6. To shrink a merged zone, drag across the cells you want to keep. In the example above, drag the code editor’s right edge to the left of the dotted line to keep just the left cell.
+7. Move the app to another zone or choose Unassign. The empty zone splits back into its original cells. The app stays registered in the main window.
+8. Choose Place and save. If none of the apps are registered, you can also choose Place once. Ctrl + Z undoes one edit. Esc restores the original layout.
 
 ## Back up and restore settings
 
@@ -45,11 +48,11 @@ On the old PC, open settings and choose **Back up settings**. Copy the JSON file
 
 ## Screenshots
 
-![Main window in dark mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/en/main-dark.png)
+![Main window in dark mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/en/main-dark.png)
 
-![Main window in light mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/en/main-light.png)
+![Main window in light mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/en/main-light.png)
 
-![Settings and backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/en/settings-backup.png)
+![Settings and backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/en/settings-backup.png)
 
 Select About AppLayout in the lower-right corner to see the running version and links to the developer’s published apps. If the Microsoft Store app cannot open, the link opens in your default browser.
 

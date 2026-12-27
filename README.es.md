@@ -29,15 +29,18 @@ Al iniciarse, AppLayout restaura una sola vez la posición y el tamaño de las v
 
 ## Cuadrícula
 
-La nueva cuadrícula permite organizar las aplicaciones abiertas en hasta 18 filas y 18 columnas. Las ventanas se ajustan en tiempo real.
+Organiza las aplicaciones en una cuadrícula de hasta 18 filas y 18 columnas. Al volver a abrir Cuadrícula después de reiniciar, verás las aplicaciones guardadas en cada monitor.
 
-![Cuadrícula](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/es/split.png)
+![Cuadrícula](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/es/split.png)
 
 1. Abre Cuadrícula desde la ventana principal o la bandeja del sistema. Pulsa Ctrl + Alt + Z para abrirla con la aplicación activa seleccionada.
 2. Elige el monitor, las filas a la izquierda y las columnas abajo. Dos filas y cuatro columnas crean ocho zonas.
 3. Arrastra desde el interior de una celda hasta las contiguas para unirlas. Arrastra una aplicación de la lista a una zona para mover su ventana al instante.
 4. Los divisores están bloqueados de forma predeterminada. Activa Mover divisores para ajustar el ancho y el alto con el ratón.
-5. Elige Colocar y guardar. Si ninguna aplicación está registrada, también puedes usar Colocar una vez. Ctrl + Z deshace el último cambio y Esc restaura la disposición original.
+5. Selecciona una aplicación en la lista de la izquierda para resaltar su zona sin mover la ventana.
+6. Para reducir una zona combinada, arrastra sobre las celdas que quieras conservar. En la imagen, arrastra el borde derecho del editor de código a la izquierda de la línea de puntos para conservar solo la celda izquierda.
+7. Mueve la aplicación a otra zona o elige Desasignar. La zona vacía recuperará sus celdas originales y la aplicación seguirá registrada en la ventana principal.
+8. Elige Colocar y guardar. Si ninguna aplicación está registrada, también puedes usar Colocar una vez. Ctrl + Z deshace el último cambio y Esc restaura la disposición original.
 
 ## Copia de seguridad y restauración
 
@@ -45,11 +48,11 @@ Abre la configuración en el PC anterior y guarda la copia en JSON. Copia el arc
 
 ## Capturas de pantalla
 
-![Ventana principal en modo oscuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/es/main-dark.png)
+![Ventana principal en modo oscuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/es/main-dark.png)
 
-![Ventana principal en modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/es/main-light.png)
+![Ventana principal en modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/es/main-light.png)
 
-![Ajustes y copia de seguridad](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/es/settings-backup.png)
+![Ajustes y copia de seguridad](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/es/settings-backup.png)
 
 En la esquina inferior derecha, selecciona Acerca de AppLayout para ver la versión en uso y los enlaces a las aplicaciones del desarrollador. Si no se puede abrir la aplicación Microsoft Store, se abre el navegador predeterminado.
 

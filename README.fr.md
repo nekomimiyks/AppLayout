@@ -29,15 +29,18 @@ Au démarrage, AppLayout restaure une seule fois la position et la taille des fe
 
 ## Grille
 
-La nouvelle grille permet de répartir les applications ouvertes sur 18 lignes et 18 colonnes au maximum. Les fenêtres s’ajustent en temps réel.
+La grille peut contenir jusqu’à 18 lignes et 18 colonnes. Après un redémarrage, ouvrez Grille pour retrouver les applications enregistrées sur chaque écran.
 
-![Grille](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/fr/split.png)
+![Grille](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/fr/split.png)
 
 1. Ouvrez Grille depuis la fenêtre principale ou la zone de notification. Ctrl + Alt + Z ouvre la grille avec l’application active sélectionnée.
 2. Choisissez l’écran, puis le nombre de lignes à gauche et de colonnes en bas. Deux lignes et quatre colonnes donnent huit zones.
 3. Faites glisser la souris depuis l’intérieur d’une case vers les cases voisines pour les fusionner. Faites glisser une application de la liste vers une zone pour déplacer sa fenêtre immédiatement.
 4. Les séparateurs sont verrouillés par défaut. Activez Déplacer les séparateurs pour régler la largeur et la hauteur à la souris.
-5. Sélectionnez Placer et enregistrer. Si aucune application n’est enregistrée, vous pouvez aussi choisir Placer une fois. Ctrl + Z annule la dernière modification et Échap rétablit la disposition initiale.
+5. Sélectionnez une application dans la liste de gauche pour mettre sa zone en évidence sans déplacer la fenêtre.
+6. Pour réduire une zone fusionnée, faites glisser la souris sur les cases à conserver. Dans l’exemple, faites glisser le bord droit de l’éditeur de code à gauche des pointillés pour ne garder que la case de gauche.
+7. Déplacez l’application vers une autre zone ou choisissez Retirer. La zone libérée retrouve ses cases d’origine. L’application reste enregistrée dans la fenêtre principale.
+8. Sélectionnez Placer et enregistrer. Si aucune application n’est enregistrée, vous pouvez aussi choisir Placer une fois. Ctrl + Z annule la dernière modification et Échap rétablit la disposition initiale.
 
 ## Sauvegarder et restaurer les paramètres
 
@@ -45,11 +48,11 @@ Sur l’ancien PC, ouvrez les paramètres et créez une sauvegarde JSON. Copiez 
 
 ## Captures d’écran
 
-![Fenêtre principale en mode sombre](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/fr/main-dark.png)
+![Fenêtre principale en mode sombre](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/fr/main-dark.png)
 
-![Fenêtre principale en mode clair](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/fr/main-light.png)
+![Fenêtre principale en mode clair](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/fr/main-light.png)
 
-![Paramètres et sauvegarde](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/fr/settings-backup.png)
+![Paramètres et sauvegarde](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/fr/settings-backup.png)
 
 En bas à droite, ouvrez À propos d’AppLayout pour voir la version en cours et les liens vers les applications publiées. Si l’application Microsoft Store ne peut pas s’ouvrir, le lien s’ouvre dans le navigateur par défaut.
 

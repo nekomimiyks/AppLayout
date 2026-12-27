@@ -29,15 +29,18 @@ AppLayout 可以保存 Windows 窗口的位置和大小，并将窗口恢复到�
 
 ## 分区布局
 
-新增分区布局，最多支持18列×18行。调整布局时，正在运行的应用窗口会实时移动和缩放。
+分区布局支持最多 18 列 × 18 行。重启后再次打开时，每台显示器都会显示已保存的应用。
 
-![分区布局](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/zh-Hans/split.png)
+![分区布局](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/zh-Hans/split.png)
 
 1. 从主窗口或系统托盘打开“分区布局”。按 Ctrl + Alt + Z 可在打开时选中当前应用。
 2. 选择显示器，在左侧选择行数，在下方选择列数。例如，2行4列可分成8个区域。
 3. 从一个单元格内部拖到相邻单元格即可合并。将列表中的应用拖入区域，窗口会立即移动。
 4. 分隔线默认锁定。开启“移动分隔线”后，可用鼠标拖动调整宽度和高度。
-5. 选择“排列并保存”。如果所有应用都未注册，也可以选择“仅本次排列”。按 Ctrl + Z 撤销上一步，按 Esc 恢复原来的布局。
+5. 在左侧列表中选择应用，对应区域就会高亮显示。仅选择应用不会移动窗口。
+6. 要缩小合并区域，请沿虚线拖选想保留的格子。例如，在上图中将代码编辑器的右边缘拖到虚线左侧，即可只保留左边的格子。
+7. 将应用移到其他区域或选择“移出格子”，空出的区域就会恢复为原来的格子。主窗口中的注册记录会保留。
+8. 选择“排列并保存”。如果所有应用都未注册，也可以选择“仅本次排列”。按 Ctrl + Z 撤销上一步，按 Esc 恢复原来的布局。
 
 ## 备份和还原设置
 
@@ -45,11 +48,11 @@ AppLayout 可以保存 Windows 窗口的位置和大小，并将窗口恢复到�
 
 ## 界面截图
 
-![主界面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/zh-Hans/main-dark.png)
+![主界面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/zh-Hans/main-dark.png)
 
-![主界面（浅色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/zh-Hans/main-light.png)
+![主界面（浅色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/zh-Hans/main-light.png)
 
-![设置与备份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/zh-Hans/settings-backup.png)
+![设置与备份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/zh-Hans/settings-backup.png)
 
 点击主窗口右下角的“关于 AppLayout”可查看当前版本和开发者发布的应用。无法打开 Microsoft Store 应用时，将在默认浏览器中打开列表。
 

@@ -16,6 +16,34 @@ namespace AppLayout
         internal int Selected=-1;
         int hover=-1, start=-1, last=-1;
         SplitLayout.Edge edge,hot;
+        Point pressed;
+        Rectangle reduced;
+        WindowRow shrinking;
+        readonly Dictionary<WindowRow,Rectangle> initial=new Dictionary<WindowRow,Rectangle>();
+        int[] originalLayout;
+        internal void RememberAssignments()
+        {
+            initial.Clear();
+            foreach(var pair in Apps)initial[pair.Value]=SplitLayout.Project(Work,Model.Cells[pair.Key]);
+            originalLayout=Model.Snapshot();
+            edits.Clear();Selected=hover=-1;hot=null;
+        }
+        internal bool ChangedCell(int index)
+        {
+            Rectangle before;
+            return !initial.TryGetValue(Apps[index],out before) || before!=SplitLayout.Project(Work,Model.Cells[index]);
+        }
+        internal bool Edited {get{return initial.Count!=Apps.Count || Apps.Keys.Any(ChangedCell) ||
+            (originalLayout!=null && !originalLayout.SequenceEqual(Model.Snapshot()));}}
+        internal void Pick(WindowRow row)
+        {
+            Pending=row;
+            if(row!=null && !dragging)
+            {
+                Selected=Apps.Where(p=>p.Value==row).Select(p=>p.Key).DefaultIfEmpty(-1).First();
+                UpdateSelection();
+            }
+        }
         bool dragging;
         internal bool Dragging {get{return dragging;}}
         bool movable;
@@ -37,6 +65,26 @@ namespace AppLayout
             internal int Selected;
         }
         readonly List<Edit> edits=new List<Edit>();
+        readonly Dictionary<int,Action> drafts=new Dictionary<int,Action>();
+        internal void SwitchMonitor(int previous,int next,Rectangle work,SplitLayout layout,Dictionary<int,WindowRow> apps)
+        {
+            if(dragging){dragging=false;edge=null;shrinking=null;reduced=Rectangle.Empty;Capture=false;}
+            Work=work;
+            // 未登録アプリだけの新規配置は従来どおり、行き先を切り替えて続けられる。
+            if(initial.Count==0 && Apps.Count>0 && apps.Count==0 && !drafts.ContainsKey(next)){UpdateSelection();return;}
+            var data=Model.Snapshot();var rows=Apps;int selected=Selected;
+            var before=initial.ToArray();var original=originalLayout;var history=edits.ToArray();
+            drafts[previous]=delegate {
+                Model.Load(data);Apps=rows;Selected=selected;originalLayout=original;
+                initial.Clear();foreach(var p in before)initial.Add(p.Key,p.Value);
+                edits.Clear();edits.AddRange(history);
+            };
+            Action restore;
+            if(drafts.TryGetValue(next,out restore)){restore();drafts.Remove(next);}
+            else {Model.Load(layout.Snapshot());Apps=apps;RememberAssignments();}
+            hover=-1;hot=null;
+            if(Pending!=null)Pick(Pending);else UpdateSelection();
+        }
         internal bool CanUndo { get {return edits.Count>0;} }
         void Checkpoint()
         {
@@ -73,7 +121,22 @@ namespace AppLayout
         internal void Unassign()
         {
             if(dragging || !Apps.ContainsKey(Selected))return;
-            Checkpoint();Apps.Remove(Selected);UpdateSelection();
+            Checkpoint();
+            bool clear=Pending==Apps[Selected];
+            Vacate(Selected);hover=-1;hot=null;
+            if(clear){Pending=null;if(Assigned!=null)Assigned();}
+            UpdateSelection();
+        }
+        void Vacate(int index)
+        {
+            Apps.Remove(index);
+            if(Model.Parts(index).Count<2)return;
+            var keep=Apps.ToDictionary(p=>Model.Cells[p.Key],p=>p.Value);
+            var selected=Model.Cells[Selected];
+            Model.Separate(index);
+            Apps.Clear();
+            foreach(var item in keep)Apps.Add(Model.Cells.IndexOf(item.Key),item.Value);
+            Selected=Model.Cells.FindIndex(c=>c.Contains(selected.Location));
         }
         internal SplitGrid(SplitLayout model)
         {
@@ -86,6 +149,7 @@ namespace AppLayout
         {
             get
             {
+                if(dragging && !reduced.IsEmpty)return reduced;
                 if(dragging && edge==null)return Model.Span(start,last);
                 return Selected<0?Rectangle.Empty:Model.Cells[Selected];
             }
@@ -103,8 +167,11 @@ namespace AppLayout
         {
             var result=new Dictionary<WindowRow,Rectangle>();
             foreach(var pair in Apps)
-                result[pair.Value]=SplitLayout.Project(Work,Model.Cells[pair.Key]);
-            if(dragging && edge==null && Pending!=null)
+                if(pair.Value.Window!=null && ChangedCell(pair.Key))
+                    result[pair.Value]=SplitLayout.Project(Work,Model.Cells[pair.Key]);
+            if(dragging && shrinking!=null && !reduced.IsEmpty)result[shrinking]=Selection;
+            Rectangle original;
+            if(dragging && edge==null && Pending!=null && (!initial.TryGetValue(Pending,out original) || original!=Selection))
                 result[Pending]=Selection;
             return result;
         }
@@ -141,26 +208,27 @@ namespace AppLayout
             if(dy<=Math.Min(S(5),r.Height/4))return Model.Boundary(i,false,p.Y-r.Top>r.Height/2);
             return null;
         }
+        void MergeRange(Rectangle rect)
+        {
+            var occupied=Apps.ToDictionary(p=>Model.Cells[p.Key],p=>p.Value);
+            Selected=Model.Merge(rect);
+            Apps.Clear();
+            foreach(var item in occupied)
+            {
+                int index=Model.Cells.IndexOf(item.Key);
+                if(index>=0)Apps.Add(index,item.Value);
+                else if(rect.Contains(item.Key) && !Apps.ContainsKey(Selected))Apps[Selected]=item.Value;
+            }
+        }
         internal void SelectRange(int from,int to,WindowRow app)
         {
             var rect=Model.Span(from,to);
             if(from!=to || app!=null)Checkpoint();
-            if(from!=to)
-            {
-                var occupied=Apps.ToDictionary(p=>Model.Cells[p.Key],p=>p.Value);
-                Selected=Model.Merge(rect);
-                Apps.Clear();
-                foreach(var item in occupied)
-                {
-                    int index=Model.Cells.IndexOf(item.Key);
-                    if(index>=0)Apps.Add(index,item.Value);
-                    else if(rect.Contains(item.Key) && !Apps.ContainsKey(Selected))Apps[Selected]=item.Value;
-                }
-            }
+            if(from!=to)MergeRange(rect);
             else Selected=from;
             if(app!=null)
             {
-                foreach(int key in Apps.Where(p=>p.Value==app).Select(p=>p.Key).ToArray())Apps.Remove(key);
+                foreach(int key in Apps.Where(p=>p.Value==app && p.Key!=Selected).Select(p=>p.Key).ToArray())Vacate(key);
                 Apps[Selected]=app;
                 if(Assigned!=null)Assigned();
             }
@@ -171,6 +239,35 @@ namespace AppLayout
             hover=Hit(p);hot=null;Invalidate();
             if(release && hover>=0)SelectRange(hover,hover,app);
         }
+        void ReduceAt(Point p)
+        {
+            reduced=Rectangle.Empty;
+            if(shrinking==null || last!=start || Math.Abs(p.X-pressed.X)+Math.Abs(p.Y-pressed.Y)<S(5))return;
+            var parts=Model.Parts(start);
+            var board=Board;
+            var first=parts.Find(t=>SplitLayout.Project(board,t).Contains(pressed));
+            var end=parts.Find(t=>SplitLayout.Project(board,t).Contains(p));
+            if(!first.IsEmpty && !end.IsEmpty)
+            {
+                var cell=Model.Cells[start];
+                var tile=SplitLayout.Project(board,cell);
+                // 外周をつかんだ時は反対側を固定。内側からならなぞったマスを残す。
+                int grip=Math.Min(S(10),Math.Min(tile.Width,tile.Height)/5);
+                var zone=Rectangle.Union(first,end);
+                if(Math.Abs(pressed.X-p.X)>=Math.Abs(pressed.Y-p.Y))
+                {
+                    if(pressed.X-tile.Left<grip)zone=Rectangle.FromLTRB(end.Left,cell.Top,cell.Right,cell.Bottom);
+                    else if(tile.Right-pressed.X<=grip)zone=Rectangle.FromLTRB(cell.Left,cell.Top,end.Right,cell.Bottom);
+                }
+                else
+                {
+                    if(pressed.Y-tile.Top<grip)zone=Rectangle.FromLTRB(cell.Left,end.Top,cell.Right,cell.Bottom);
+                    else if(tile.Bottom-pressed.Y<=grip)zone=Rectangle.FromLTRB(cell.Left,cell.Top,cell.Right,end.Bottom);
+                }
+                zone=SplitLayout.Span(parts,zone,zone);
+                if(zone!=cell)reduced=zone;
+            }
+        }
         protected override void OnMouseDown(MouseEventArgs e)
         {
             base.OnMouseDown(e);
@@ -180,11 +277,21 @@ namespace AppLayout
             if(e.Button!=MouseButtons.Left)return;
             Focus();
             var divider=Divider(i,e.Location);
+            WindowRow row;
+            bool canShrink=Apps.TryGetValue(i,out row) && row.Window!=null && (Pending==null || Pending==row) && Model.Parts(i).Count>1;
             // 固定中の境界からドラッグしても、隣り合う枠を誤って結合しない。
-            if(!movable && divider!=null)return;
+            if(!movable && divider!=null)
+            {
+                if(!canShrink || Selected!=i)return;
+                divider=null;
+            }
             edge=divider;
             if(edge!=null)Checkpoint();
-            else start=last=i;
+            else
+            {
+                start=last=i;pressed=e.Location;
+                if(canShrink)shrinking=row;
+            }
             hot=null;dragging=true;Capture=true;UpdateSelection();
         }
         protected override void OnMouseMove(MouseEventArgs e)
@@ -199,7 +306,7 @@ namespace AppLayout
                     double value=edge.Vertical?(double)(e.X-a.Left)/a.Width:(double)(e.Y-a.Top)/a.Height;
                     edge.Move(Model,(int)Math.Round(value*SplitLayout.Scale));
                 }
-                else if(i>=0)last=i;
+                else if(i>=0){last=i;ReduceAt(e.Location);}
                 UpdateSelection();return;
             }
             if(hover==i && !movable)return;
@@ -211,15 +318,25 @@ namespace AppLayout
         {
             if(e.Button==MouseButtons.Left && dragging)
             {
+                int end=Hit(e.Location);
+                if(edge==null && end>=0){last=end;ReduceAt(e.Location);}
                 dragging=false;Capture=false;
-                if(edge==null && Hit(e.Location)>=0)SelectRange(start,Hit(e.Location),Pending);
+                if(edge==null && end>=0 && !reduced.IsEmpty)
+                {
+                    Checkpoint();Selected=start;Vacate(start);
+                    MergeRange(reduced);Apps[Selected]=shrinking;
+                    if(Assigned!=null)Assigned();
+                    hover=-1;hot=null;
+                }
+                else if(edge==null && end>=0)SelectRange(start,end,Pending);
+                shrinking=null;reduced=Rectangle.Empty;
                 edge=null;UpdateSelection();
             }
             base.OnMouseUp(e);
         }
         protected override void OnMouseCaptureChanged(EventArgs e)
         {
-            if(!Capture && dragging){dragging=false;edge=null;UpdateSelection();}
+            if(!Capture && dragging){dragging=false;edge=null;shrinking=null;reduced=Rectangle.Empty;UpdateSelection();}
             base.OnMouseCaptureChanged(e);
         }
         protected override void OnMouseLeave(EventArgs e){hover=-1;hot=null;Invalidate();base.OnMouseLeave(e);}
@@ -265,8 +382,31 @@ namespace AppLayout
                 tile.Inflate(-inset,-inset);
                 bool active=range.Contains(cell),over=hover==i && !dragging && hot==null;
                 WindowRow app;bool occupied=Apps.TryGetValue(i,out app);
-                InputLook.Frame(g,tile,occupied||active?AppTheme.ActiveRow:over?AppTheme.Band:AppTheme.Surface,
+                bool marked=occupied && (active || (dragging && i==start && shrinking!=null));
+                string name=occupied && tile.Width-2*inset>=S(62)?(app.Entry!=null?app.Entry.Name:app.Window.ProcessName):(i+1).ToString();
+                InputLook.Frame(g,tile,marked?AppTheme.Primary:occupied||active?AppTheme.ActiveRow:over?AppTheme.Band:AppTheme.Surface,
                     active||over?AppTheme.Accent:AppTheme.Border,Math.Min(S(5),inset+2));
+                if(marked)
+                {
+                    var parts=Model.Parts(i);
+                    if(parts.Count>1)using(var guide=new Pen(Color.FromArgb(110,AppTheme.OnPrimary),S(1)))
+                    {
+                        guide.DashStyle=System.Drawing.Drawing2D.DashStyle.Dash;
+                        var clip=g.Save();
+                        var margin=Math.Max(TextRenderer.MeasureText(name,Font).Width,TextRenderer.MeasureText("8888 × 8888",Font).Width)+S(6);
+                        g.ExcludeClip(new Rectangle(tile.Left+(tile.Width-margin)/2,tile.Top+tile.Height/2-Font.Height-S(5),
+                            margin,Font.Height*2+S(10)));
+                        foreach(var part in parts)
+                        {
+                            var sub=SplitLayout.Project(board,part);
+                            if(part.Right<cell.Right)g.DrawLine(guide,sub.Right,Math.Max(tile.Top,sub.Top),sub.Right,Math.Min(tile.Bottom,sub.Bottom));
+                            if(part.Bottom<cell.Bottom)g.DrawLine(guide,Math.Max(tile.Left,sub.Left),sub.Bottom,Math.Min(tile.Right,sub.Right),sub.Bottom);
+                        }
+                        g.Restore(clip);
+                    }
+                    if(!reduced.IsEmpty)using(var brush=new SolidBrush(Color.FromArgb(65,AppTheme.OnPrimary)))
+                        g.FillRectangle(brush,SplitLayout.Project(board,reduced));
+                }
                 if(tile.Width<S(16) || tile.Height<Font.Height)continue;
                 var size=SplitLayout.Project(Work,cell);
                 string dim=size.Width+" × "+size.Height;
@@ -274,9 +414,9 @@ namespace AppLayout
                 var line=tile;line.Inflate(-inset,0);
                 if(!detail && line.Width<TextRenderer.MeasureText("888",Font).Width)continue;
                 if(detail){line.Y+=tile.Height/2-Font.Height-S(2);line.Height=Font.Height;}
-                TextRenderer.DrawText(g,occupied && line.Width>=S(62)?(app.Entry!=null?app.Entry.Name:app.Window.ProcessName):(i+1).ToString(),
-                    Font,line,occupied?AppTheme.Foreground:active?AppTheme.Accent:AppTheme.Muted,flags);
-                if(detail){line.Y+=Font.Height+S(4);TextRenderer.DrawText(g,dim,Font,line,AppTheme.Muted,flags);}
+                TextRenderer.DrawText(g,name,
+                    Font,line,marked?AppTheme.OnPrimary:occupied && app.Window!=null?AppTheme.Foreground:active?AppTheme.Accent:AppTheme.Muted,flags);
+                if(detail){line.Y+=Font.Height+S(4);TextRenderer.DrawText(g,occupied && app.Window==null?L.T("未起動"):dim,Font,line,marked?AppTheme.OnPrimary:AppTheme.Muted,flags);}
             }
             if(!range.IsEmpty)
             {

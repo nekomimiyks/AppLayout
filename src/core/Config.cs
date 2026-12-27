@@ -124,6 +124,15 @@ namespace AppLayout
     }
 
     [DataContract]
+    internal sealed class SplitBoard
+    {
+        [DataMember] internal string Key;
+        [DataMember] internal int[] Grid;
+        [DataMember] internal string[] Slots;
+        [DataMember] internal string[] Detached;
+    }
+
+    [DataContract]
     public class LayoutConfig
     {
         [DataMember(Name = "enabled", Order = 1)] public bool Enabled;
@@ -137,6 +146,7 @@ namespace AppLayout
         [DataMember(Name = "displayLayouts", Order = 9, EmitDefaultValue = false)] internal List<DisplayLayout> DisplayLayouts;
         [DataMember(Name = "keepMinimizedAtStartup", Order = 10, EmitDefaultValue = false)] public bool KeepMinimizedAtStartup;
         [DataMember(Name = "splitGrid", Order = 11, EmitDefaultValue = false)] internal int[] SplitGrid;
+        [DataMember(Name = "splitBoards", Order = 12, EmitDefaultValue = false)] internal List<SplitBoard> SplitBoards;
 
         internal IEnumerable<List<AppEntry>> Layouts
         {

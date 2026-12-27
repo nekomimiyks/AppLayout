@@ -848,6 +848,10 @@
     "Value": "{0} columnas × {1} filas"
   },
   {
+    "Key": "結合枠の中で、残したいマスをドラッグすると枠が縮みます。",
+    "Value": "Para reducir la zona combinada, arrastra sobre las celdas que quieras conservar."
+  },
+  {
     "Key": "枠に収まりません。広い範囲を選ぶか、ウィンドウの状態を確認してください。",
     "Value": "La ventana no cabe. Elija un área mayor o compruebe su estado."
   }

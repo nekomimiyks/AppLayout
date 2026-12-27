@@ -29,15 +29,18 @@ AppLayout은 Windows 창의 위치와 크기를 저장하고 저장된 배치로
 
 ## 분할 배치
 
-분할 배치를 추가했습니다. 최대 18열 × 18행의 격자에 실행 중인 앱을 배치하면 실제 창의 위치와 크기가 즉시 바뀝니다.
+분할 배치는 최대 18열 × 18행을 지원합니다. 다시 시작한 후 분할 배치를 열면 모니터별로 저장된 앱이 표시됩니다.
 
-![분할 배치](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/ko/split.png)
+![분할 배치](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/ko/split.png)
 
 1. 메인 창이나 시스템 트레이에서 ‘분할 배치’를 엽니다. Ctrl + Alt + Z를 누르면 현재 앱이 선택된 상태로 열립니다.
 2. 모니터를 선택하고 왼쪽에서 행 수, 아래에서 열 수를 지정합니다. 2행 4열로 설정하면 8개 영역이 됩니다.
 3. 셀 안쪽에서 이웃한 셀까지 드래그하면 셀이 합쳐집니다. 목록에서 앱을 영역으로 끌어 놓으면 창이 바로 이동합니다.
 4. 경계선은 기본적으로 고정됩니다. ‘경계선 이동’을 켜면 마우스로 너비와 높이를 조절할 수 있습니다.
-5. ‘배치 및 저장’을 선택합니다. 모두 미등록 앱이면 ‘한 번만 배치’도 가능합니다. Ctrl + Z로 직전 작업을 취소하고 Esc로 원래 배치로 돌아갑니다.
+5. 왼쪽 목록에서 앱을 선택하면 해당 영역이 강조됩니다. 선택만으로 창이 이동하지는 않습니다.
+6. 병합된 영역을 줄이려면 점선을 따라 남길 칸을 드래그하세요. 위 그림에서 코드 편집기의 오른쪽 가장자리를 점선 왼쪽으로 끌면 왼쪽 칸만 남습니다.
+7. 앱을 다른 영역으로 옮기거나 ‘배정 해제’를 누르면 빈 영역이 원래 칸으로 나뉩니다. 기본 창의 앱 등록은 유지됩니다.
+8. ‘배치 및 저장’을 선택합니다. 모두 미등록 앱이면 ‘한 번만 배치’도 가능합니다. Ctrl + Z로 직전 작업을 취소하고 Esc로 원래 배치로 돌아갑니다.
 
 ## 설정 백업 및 복원
 
@@ -45,11 +48,11 @@ AppLayout은 Windows 창의 위치와 크기를 저장하고 저장된 배치로
 
 ## 스크린샷
 
-![기본 화면(어두운 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/ko/main-dark.png)
+![기본 화면(어두운 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/ko/main-dark.png)
 
-![기본 화면(밝은 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/ko/main-light.png)
+![기본 화면(밝은 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/ko/main-light.png)
 
-![설정 및 백업](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/ko/settings-backup.png)
+![설정 및 백업](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/ko/settings-backup.png)
 
 오른쪽 아래의 AppLayout 정보에서 실행 중인 버전과 개발자가 공개한 앱의 링크를 볼 수 있습니다. Microsoft Store 앱을 열 수 없으면 기본 브라우저에서 목록을 엽니다.
 

@@ -29,15 +29,18 @@ Ao iniciar, o AppLayout restaura uma única vez a posição e o tamanho das jane
 
 ## Grade
 
-A nova grade permite organizar os aplicativos abertos em até 18 linhas e 18 colunas. As janelas mudam de posição e tamanho em tempo real.
+Organize os aplicativos em uma grade de até 18 linhas e 18 colunas. Ao abrir a Grade após reiniciar, você verá os aplicativos salvos em cada monitor.
 
-![Grade](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/pt/split.png)
+![Grade](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/pt/split.png)
 
 1. Abra Grade na janela principal ou na área de notificação. Use Ctrl + Alt + Z para abrir a grade com o aplicativo ativo selecionado.
 2. Escolha o monitor, o número de linhas à esquerda e o de colunas embaixo. Duas linhas e quatro colunas criam oito áreas.
 3. Arraste de dentro de uma célula até as vizinhas para mesclá-las. Arraste um aplicativo da lista para uma área e a janela se moverá imediatamente.
 4. As divisórias começam bloqueadas. Ative Mover divisórias para ajustar a largura e a altura com o mouse.
-5. Escolha Posicionar e salvar. Se nenhum aplicativo estiver registrado, você também pode usar Posicionar uma vez. Ctrl + Z desfaz a última edição e Esc restaura a disposição original.
+5. Selecione um aplicativo na lista à esquerda para destacar a área correspondente sem mover a janela.
+6. Para reduzir uma área unida, arraste sobre as células que deseja manter. Na imagem, arraste a borda direita do editor de código para a esquerda da linha pontilhada para manter apenas a célula esquerda.
+7. Mova o aplicativo para outra área ou escolha Desvincular. A área vazia volta a exibir as células originais. O aplicativo continua registrado na janela principal.
+8. Escolha Posicionar e salvar. Se nenhum aplicativo estiver registrado, você também pode usar Posicionar uma vez. Ctrl + Z desfaz a última edição e Esc restaura a disposição original.
 
 ## Backup e restauração das configurações
 
@@ -45,11 +48,11 @@ No PC antigo, abra as configurações e faça um backup em JSON. Copie o arquivo
 
 ## Capturas de tela
 
-![Janela principal no modo escuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/pt/main-dark.png)
+![Janela principal no modo escuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/pt/main-dark.png)
 
-![Janela principal no modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/pt/main-light.png)
+![Janela principal no modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/pt/main-light.png)
 
-![Configurações e backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/pt/settings-backup.png)
+![Configurações e backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/pt/settings-backup.png)
 
 No canto inferior direito, abra Sobre o AppLayout para ver a versão em uso e os links para os aplicativos publicados. Se o aplicativo Microsoft Store não puder ser aberto, o link abrirá no navegador padrão.
 

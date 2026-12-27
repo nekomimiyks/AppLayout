@@ -29,15 +29,18 @@ AppLayout 可以儲存 Windows 視窗的位置和大小，並將視窗還原到�
 
 ## 分割配置
 
-新增分割配置，最多支援18欄×18列。調整配置時，執行中的應用程式視窗會即時移動和縮放。
+分割配置最多支援 18 欄 × 18 列。重新啟動後再開啟時，每台螢幕都會顯示已儲存的應用程式。
 
-![分割配置](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/zh-Hant/split.png)
+![分割配置](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/zh-Hant/split.png)
 
 1. 從主視窗或系統匣開啟「分割配置」。按 Ctrl + Alt + Z 即可在開啟時選取目前的應用程式。
 2. 選取螢幕後，在左側選擇橫列數，在下方選擇直欄數。例如，2列4欄可分成8個區域。
 3. 從儲存格內部拖曳到相鄰的儲存格即可合併。將清單中的應用程式拖入區域，視窗會立即移動。
 4. 分隔線預設為鎖定。開啟「移動分隔線」後，就能用滑鼠拖曳調整寬度與高度。
-5. 選取「排列並儲存」。若所有應用程式皆未登錄，也可選擇「僅排列一次」。按 Ctrl + Z 復原上一步，按 Esc 還原原本的配置。
+5. 在左側清單選取應用程式，對應的區域就會反白顯示。只做選取不會移動視窗。
+6. 若要縮小合併區域，請依虛線拖曳選取要保留的格子。以上圖為例，將程式碼編輯器的右側邊緣拖到虛線左側，即可只保留左邊的格子。
+7. 將應用程式移至其他區域或選取「移出格子」，空出的區域就會恢復為原來的格子。主視窗中的登錄資料會保留。
+8. 選取「排列並儲存」。若所有應用程式皆未登錄，也可選擇「僅排列一次」。按 Ctrl + Z 復原上一步，按 Esc 還原原本的配置。
 
 ## 備份和還原設定
 
@@ -45,11 +48,11 @@ AppLayout 可以儲存 Windows 視窗的位置和大小，並將視窗還原到�
 
 ## 介面截圖
 
-![主介面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/zh-Hant/main-dark.png)
+![主介面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/zh-Hant/main-dark.png)
 
-![主介面（淺色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/zh-Hant/main-light.png)
+![主介面（淺色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/zh-Hant/main-light.png)
 
-![設定與備份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/dd06858d45e80542019d2c39163278e480d8cae4/zh-Hant/settings-backup.png)
+![設定與備份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/zh-Hant/settings-backup.png)
 
 點選主視窗右下角的「關於 AppLayout」即可查看目前版本及開發者發佈的應用程式。若無法開啟 Microsoft Store 應用程式，會在預設瀏覽器中開啟清單。
 

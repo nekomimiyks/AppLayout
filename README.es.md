@@ -27,17 +27,29 @@ Al editar una disposición, escriba la ruta de inicio o elija un archivo EXE con
 
 Al iniciarse, AppLayout restaura una sola vez la posición y el tamaño de las ventanas registradas que están minimizadas. Para evitarlo, active «Mantener minimizadas» en la configuración. Las ventanas que minimice después permanecerán minimizadas.
 
+## Cuadrícula
+
+La nueva cuadrícula permite organizar las aplicaciones abiertas en hasta 18 filas y 18 columnas. Las ventanas se ajustan en tiempo real.
+
+![Cuadrícula](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/es/split.png)
+
+1. Abre Cuadrícula desde la ventana principal o la bandeja del sistema. Pulsa Ctrl + Alt + Z para abrirla con la aplicación activa seleccionada.
+2. Elige el monitor, las filas a la izquierda y las columnas abajo. Dos filas y cuatro columnas crean ocho zonas.
+3. Arrastra desde el interior de una celda hasta las contiguas para unirlas. Arrastra una aplicación de la lista a una zona para mover su ventana al instante.
+4. Los divisores están bloqueados de forma predeterminada. Activa Mover divisores para ajustar el ancho y el alto con el ratón.
+5. Elige Colocar y guardar. Si ninguna aplicación está registrada, también puedes usar Colocar una vez. Ctrl + Z deshace el último cambio y Esc restaura la disposición original.
+
 ## Copia de seguridad y restauración
 
 Abre la configuración en el PC anterior y guarda la copia en JSON. Copia el archivo al nuevo PC y selecciona **Restaurar desde una copia**. Revisa los monitores antes de reactivar la disposición automática.
 
 ## Capturas de pantalla
 
-![Ventana principal en modo oscuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/es/main-dark.png)
+![Ventana principal en modo oscuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/es/main-dark.png)
 
-![Ventana principal en modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/es/main-light.png)
+![Ventana principal en modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/es/main-light.png)
 
-![Ajustes y copia de seguridad](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/es/settings-backup.png)
+![Ajustes y copia de seguridad](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/es/settings-backup.png)
 
 En la esquina inferior derecha, selecciona Acerca de AppLayout para ver la versión en uso y los enlaces a las aplicaciones del desarrollador. Si no se puede abrir la aplicación Microsoft Store, se abre el navegador predeterminado.
 

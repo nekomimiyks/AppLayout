@@ -27,17 +27,29 @@ In Edit, enter the launch path or choose an EXE with Browse. If the running app 
 
 At startup, AppLayout restores minimized registered windows to their saved positions and sizes once. Turn on “Keep minimized at startup” in Settings to leave them minimized. Windows you minimize later stay minimized.
 
+## Grid layout
+
+Grid layout lets you arrange running apps in up to 18 columns and 18 rows. See windows move and resize as you edit.
+
+![Grid layout](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/en/split.png)
+
+1. Open Grid layout from the main window or the tray. Press Ctrl + Alt + Z to start with the active app selected.
+2. Choose a monitor. Pick rows on the left and columns along the bottom. Two rows and four columns give you eight zones.
+3. Drag from inside one cell across others to merge them. Drag an app from the list into a zone to move its window immediately.
+4. Dividers are locked by default. Turn on Drag dividers to adjust widths and heights with the mouse.
+5. Choose Place and save. If none of the apps are registered, you can also choose Place once. Ctrl + Z undoes one edit. Esc restores the original layout.
+
 ## Back up and restore settings
 
 On the old PC, open settings and choose **Back up settings**. Copy the JSON file to the new PC and select **Restore from backup**. Check the monitor layout before turning automatic layout back on.
 
 ## Screenshots
 
-![Main window in dark mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/en/main-dark.png)
+![Main window in dark mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/en/main-dark.png)
 
-![Main window in light mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/en/main-light.png)
+![Main window in light mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/en/main-light.png)
 
-![Settings and backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/en/settings-backup.png)
+![Settings and backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/en/settings-backup.png)
 
 Select About AppLayout in the lower-right corner to see the running version and links to the developer’s published apps. If the Microsoft Store app cannot open, the link opens in your default browser.
 

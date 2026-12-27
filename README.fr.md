@@ -27,17 +27,29 @@ Dans la fenêtre de modification, saisissez le chemin de lancement ou choisissez
 
 Au démarrage, AppLayout restaure une seule fois la position et la taille des fenêtres enregistrées réduites. Activez « Garder les fenêtres réduites » dans les paramètres pour éviter cette restauration. Les fenêtres réduites par la suite restent réduites.
 
+## Grille
+
+La nouvelle grille permet de répartir les applications ouvertes sur 18 lignes et 18 colonnes au maximum. Les fenêtres s’ajustent en temps réel.
+
+![Grille](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/fr/split.png)
+
+1. Ouvrez Grille depuis la fenêtre principale ou la zone de notification. Ctrl + Alt + Z ouvre la grille avec l’application active sélectionnée.
+2. Choisissez l’écran, puis le nombre de lignes à gauche et de colonnes en bas. Deux lignes et quatre colonnes donnent huit zones.
+3. Faites glisser la souris depuis l’intérieur d’une case vers les cases voisines pour les fusionner. Faites glisser une application de la liste vers une zone pour déplacer sa fenêtre immédiatement.
+4. Les séparateurs sont verrouillés par défaut. Activez Déplacer les séparateurs pour régler la largeur et la hauteur à la souris.
+5. Sélectionnez Placer et enregistrer. Si aucune application n’est enregistrée, vous pouvez aussi choisir Placer une fois. Ctrl + Z annule la dernière modification et Échap rétablit la disposition initiale.
+
 ## Sauvegarder et restaurer les paramètres
 
 Sur l’ancien PC, ouvrez les paramètres et créez une sauvegarde JSON. Copiez le fichier sur le nouveau PC et choisissez **Restaurer une sauvegarde**. Vérifiez les écrans avant de réactiver la disposition automatique.
 
 ## Captures d’écran
 
-![Fenêtre principale en mode sombre](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/fr/main-dark.png)
+![Fenêtre principale en mode sombre](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/fr/main-dark.png)
 
-![Fenêtre principale en mode clair](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/fr/main-light.png)
+![Fenêtre principale en mode clair](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/fr/main-light.png)
 
-![Paramètres et sauvegarde](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/fr/settings-backup.png)
+![Paramètres et sauvegarde](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/fr/settings-backup.png)
 
 En bas à droite, ouvrez À propos d’AppLayout pour voir la version en cours et les liens vers les applications publiées. Si l’application Microsoft Store ne peut pas s’ouvrir, le lien s’ouvre dans le navigateur par défaut.
 

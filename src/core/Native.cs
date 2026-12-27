@@ -39,6 +39,7 @@ namespace AppLayout
         [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr w);
         [DllImport("user32.dll")] public static extern bool IsWindow(IntPtr w);
         [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr w);
+        [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
         [DllImport("user32.dll")] public static extern bool AllowSetForegroundWindow(int pid);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowText(IntPtr w, StringBuilder b, int n);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetClassName(IntPtr w, StringBuilder b, int n);
@@ -136,7 +137,7 @@ namespace AppLayout
 
     public class MonitorDesc
     {
-        public IntPtr Handle; public int Number; public Native.RECT Bounds; public bool Primary; public string Device;
+        public IntPtr Handle; public int Number; public Native.RECT Bounds, Work; public bool Primary; public string Device;
         /// Windowsの「設定 > ディスプレイ」に表示される番号（\.\DISPLAYn の n）
         public string Label { get { return Number > 0 ? Number.ToString() : "?"; } }
     }
@@ -305,7 +306,7 @@ namespace AppLayout
                 var mi = new Native.MONITORINFOEX(); mi.cbSize = Marshal.SizeOf(mi);
                 if (Native.GetMonitorInfo(hm, ref mi))
                 {
-                    var d = new MonitorDesc { Handle = hm, Bounds = mi.rcMonitor, Primary = (mi.dwFlags & 1) != 0, Device = mi.szDevice ?? "" };
+                    var d = new MonitorDesc { Handle = hm, Bounds = mi.rcMonitor, Work = mi.rcWork, Primary = (mi.dwFlags & 1) != 0, Device = mi.szDevice ?? "" };
                     var m = System.Text.RegularExpressions.Regex.Match(d.Device, @"(\d+)$");
                     if (m.Success) d.Number = int.Parse(m.Groups[1].Value);
                     list.Add(d);
@@ -338,7 +339,7 @@ namespace AppLayout
         }
 
         internal static int Apply(IntPtr w, uint expectedPid, int x, int y, int width, int height, bool maximized,
-            Func<bool> canContinue, Func<bool> uniqueMatch, bool restoreMinimized = false)
+            Func<bool> canContinue, Func<bool> uniqueMatch, bool restoreMinimized = false, int tolerance = 2)
         {
             if (w == IntPtr.Zero || width <= 0 || height <= 0 ||
                 (long)x + width > int.MaxValue || (long)y + height > int.MaxValue) return -1;
@@ -360,14 +361,14 @@ namespace AppLayout
             bool zoomed = Native.IsZoomed(w);
             // 最大化時の枠はWindowsが決める。モニタが合っていれば再最大化しない。
             if (zoomed && maximized && Native.MonitorFromRect(ref now, 0) == targetMonitor) return 0;
-            if (!zoomed && !maximized && SameBounds(now, r)) return 0;
+            if (!zoomed && !maximized && SameBounds(now, r, tolerance)) return 0;
             if (Native.GetAsyncKeyState(1) < 0) return PlacementDeferred;
             if (!uniqueMatch() || !stillTarget()) return -1;
             if (Native.GetAsyncKeyState(1) < 0) return PlacementDeferred;
             if (!Native.GetWindowRect(w, out now)) return -1;
             zoomed = Native.IsZoomed(w);
             if (zoomed && maximized && Native.MonitorFromRect(ref now, 0) == targetMonitor) return 0;
-            if (!zoomed && !maximized && SameBounds(now, r)) return 0;
+            if (!zoomed && !maximized && SameBounds(now, r, tolerance)) return 0;
             if (restoreMinimized && Native.IsIconic(w))
             {
                 if (!SetDisplayPlacement(w, r, targetMonitor, ref now, maximized)) return -1;
@@ -390,7 +391,7 @@ namespace AppLayout
             return WaitForPlacement(w, stillTarget, delegate(Native.RECT bounds)
             {
                 return !Native.IsIconic(w) && Native.IsZoomed(w) == maximized &&
-                    (maximized ? Native.MonitorFromRect(ref bounds, 0) == targetMonitor : SameBounds(bounds, r));
+                    (maximized ? Native.MonitorFromRect(ref bounds, 0) == targetMonitor : SameBounds(bounds, r, tolerance));
             }) ? 1 : -1;
         }
 
@@ -424,7 +425,7 @@ namespace AppLayout
             return MoveWindow(window, bounds);
         }
 
-        static bool SetDisplayPlacement(IntPtr window, Native.RECT requested, IntPtr monitor, ref Native.RECT current, bool maximized)
+        internal static bool SetDisplayPlacement(IntPtr window, Native.RECT requested, IntPtr monitor, ref Native.RECT current, bool maximized)
         {
             const int asyncPlacement = 4, showMaximized = 3, showNormalWithoutActivation = 4;
             var placement = new Native.WINDOWPLACEMENT { length = Marshal.SizeOf(typeof(Native.WINDOWPLACEMENT)) };
@@ -448,10 +449,10 @@ namespace AppLayout
             return Native.SetWindowPlacement(window, ref placement);
         }
 
-        static bool SameBounds(Native.RECT left, Native.RECT right)
+        static bool SameBounds(Native.RECT left, Native.RECT right, int tolerance)
         {
-            return Math.Abs((long)left.Left - right.Left) <= 2 && Math.Abs((long)left.Top - right.Top) <= 2 &&
-                   Math.Abs((long)left.Right - right.Right) <= 2 && Math.Abs((long)left.Bottom - right.Bottom) <= 2;
+            return Math.Abs((long)left.Left - right.Left) <= tolerance && Math.Abs((long)left.Top - right.Top) <= tolerance &&
+                   Math.Abs((long)left.Right - right.Right) <= tolerance && Math.Abs((long)left.Bottom - right.Bottom) <= tolerance;
         }
 
         static bool WaitForPlacement(IntPtr window, Func<bool> stillTarget, Predicate<Native.RECT> matches)

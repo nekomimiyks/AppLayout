@@ -30,11 +30,23 @@ GitHub版の「設定を開く」で「更新を自動で確認」をONにする
 
 起動時に最小化中の登録ウィンドウを一度だけ元の位置とサイズに戻します。最小化したままにするには、設定で「起動時に最小化を維持」をONにします。起動後に自分で最小化したウィンドウは開き直しません。
 
+## 分割配置
+
+「分割配置」を追加しました。最大18列×18行のグリッドに起動中のアプリを並べ、実際のウィンドウを見ながら調整できます。
+
+![分割配置](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/ja/split.png)
+
+1. メイン画面かトレイの「分割配置」を開きます。手前のアプリを選んで開くには Ctrl + Alt + Z を押します。
+2. モニターを選び、左で行数、下で列数を指定します。左を2、下を4にすると8分割です。
+3. 広い枠を作るには、マスの内側から隣のマスまでドラッグします。左の一覧からアプリを枠にドラッグすると、実際のウィンドウが移動します。
+4. 境界線は初期状態で固定です。「境界線を動かす」をオンにすると、ドラッグで幅や高さを調整できます。
+5. 「配置して保存」で確定します。未登録のアプリだけなら「今回だけ配置」も選べます。Ctrl + Z で一つ前に戻り、Esc で編集前の配置に戻ります。
+
 ## 設定のバックアップと復元
 
 右上の **「設定を開く」** を押すと、バックアップと復元のボタンが表示されます。
 
-![設定画面。「設定をバックアップ」と「バックアップから復元」のボタン](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/ja/settings-backup.png)
+![設定画面。「設定をバックアップ」と「バックアップから復元」のボタン](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/ja/settings-backup.png)
 
 1. 元のPCで **「設定をバックアップ」** を押し、JSONファイルを保存します。
 2. USBメモリやOneDriveなどで、保存したJSONを新しいPCにコピーします。
@@ -45,16 +57,16 @@ GitHub版の「設定を開く」で「更新を自動で確認」をONにする
 
 ## スクリーンショット
 
-![メイン画面（ダーク）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/ja/main-dark.png)
+![メイン画面（ダーク）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/ja/main-dark.png)
 
-![メイン画面（ライト）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/ja/main-light.png)
+![メイン画面（ライト）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/ja/main-light.png)
 
 メイン画面の右下にある「アプリについて」から、実行中のバージョンと開発元の公開アプリ一覧を確認できます。Microsoft StoreのリンクはStoreアプリを優先し、開けない場合は既定のブラウザーで表示します。
 
 
 ## ソースからビルド
 
-インストーラーを作る場合は、Inno Setup の `ISCC.exe` のパスを `-Compiler` に指定して `installer\pack.ps1 -Version 1.4.8 -OutDir .\dist` を実行します。
+インストーラーを作る場合は、Inno Setup の `ISCC.exe` のパスを `-Compiler` に指定して `installer\pack.ps1 -Version 1.5.0 -OutDir .\dist` を実行します。
 
 WindowsのPowerShellで次を実行します。Windowsの.NET Frameworkコンパイラで `AppLayout.exe` が生成されます。
 

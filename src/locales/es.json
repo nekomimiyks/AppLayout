@@ -790,5 +790,65 @@
   {
     "Key": "すべてのファイル",
     "Value": "Todos los archivos"
+  },
+  {
+    "Key": "分割配置",
+    "Value": "Cuadrícula"
+  },
+  {
+    "Key": "行",
+    "Value": "Filas"
+  },
+  {
+    "Key": "列",
+    "Value": "Columnas"
+  },
+  {
+    "Key": "起動中のアプリ",
+    "Value": "Aplicaciones abiertas"
+  },
+  {
+    "Key": "境界線を動かす",
+    "Value": "Mover divisores"
+  },
+  {
+    "Key": "左で行数、下で列数を選択。マスをなぞって結合し、アプリをドラッグして配置します。",
+    "Value": "Elige filas a la izquierda y columnas abajo. Arrastra para unir celdas y colocar aplicaciones."
+  },
+  {
+    "Key": "元に戻す",
+    "Value": "Deshacer"
+  },
+  {
+    "Key": "リセット",
+    "Value": "Restablecer"
+  },
+  {
+    "Key": "枠から外す",
+    "Value": "Desasignar"
+  },
+  {
+    "Key": "今回だけ配置",
+    "Value": "Colocar una vez"
+  },
+  {
+    "Key": "配置して保存",
+    "Value": "Colocar y guardar"
+  },
+  {
+    "Key": "登録済みの配置を更新します。",
+    "Value": "Se actualizarán las posiciones guardadas."
+  },
+  {
+    "Key": "配置予定 {0} 件",
+    "Value": "Asignadas: {0}"
+  },
+  {
+    "Key": "{0} 列 × {1} 行",
+    "Value": "{0} columnas × {1} filas"
+  },
+  {
+    "Key": "枠に収まりません。広い範囲を選ぶか、ウィンドウの状態を確認してください。",
+    "Value": "La ventana no cabe. Elija un área mayor o compruebe su estado."
   }
 ]

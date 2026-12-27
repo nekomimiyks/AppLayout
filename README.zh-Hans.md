@@ -27,17 +27,29 @@ AppLayout 可以保存 Windows 窗口的位置和大小，并将窗口恢复到�
 
 启动时，AppLayout 会将已最小化的已注册窗口恢复到保存的位置和大小，仅恢复一次。若要保持最小化，请在设置中开启“启动时保持最小化”。之后手动最小化的窗口不会再次打开。
 
+## 分区布局
+
+新增分区布局，最多支持18列×18行。调整布局时，正在运行的应用窗口会实时移动和缩放。
+
+![分区布局](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/zh-Hans/split.png)
+
+1. 从主窗口或系统托盘打开“分区布局”。按 Ctrl + Alt + Z 可在打开时选中当前应用。
+2. 选择显示器，在左侧选择行数，在下方选择列数。例如，2行4列可分成8个区域。
+3. 从一个单元格内部拖到相邻单元格即可合并。将列表中的应用拖入区域，窗口会立即移动。
+4. 分隔线默认锁定。开启“移动分隔线”后，可用鼠标拖动调整宽度和高度。
+5. 选择“排列并保存”。如果所有应用都未注册，也可以选择“仅本次排列”。按 Ctrl + Z 撤销上一步，按 Esc 恢复原来的布局。
+
 ## 备份和还原设置
 
 在旧电脑上打开设置，选择**备份设置**并保存 JSON 文件。将文件复制到新电脑，选择**从备份还原**。重新启用自动布局前，请检查显示器。
 
 ## 界面截图
 
-![主界面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/zh-Hans/main-dark.png)
+![主界面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/zh-Hans/main-dark.png)
 
-![主界面（浅色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/zh-Hans/main-light.png)
+![主界面（浅色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/zh-Hans/main-light.png)
 
-![设置与备份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/zh-Hans/settings-backup.png)
+![设置与备份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/zh-Hans/settings-backup.png)
 
 点击主窗口右下角的“关于 AppLayout”可查看当前版本和开发者发布的应用。无法打开 Microsoft Store 应用时，将在默认浏览器中打开列表。
 

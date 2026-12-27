@@ -790,5 +790,65 @@
   {
     "Key": "すべてのファイル",
     "Value": "All files"
+  },
+  {
+    "Key": "分割配置",
+    "Value": "Grid layout"
+  },
+  {
+    "Key": "行",
+    "Value": "Rows"
+  },
+  {
+    "Key": "列",
+    "Value": "Columns"
+  },
+  {
+    "Key": "起動中のアプリ",
+    "Value": "Running apps"
+  },
+  {
+    "Key": "境界線を動かす",
+    "Value": "Drag dividers"
+  },
+  {
+    "Key": "左で行数、下で列数を選択。マスをなぞって結合し、アプリをドラッグして配置します。",
+    "Value": "Choose rows on the left and columns below. Drag across cells to merge, then drop apps into place."
+  },
+  {
+    "Key": "元に戻す",
+    "Value": "Undo"
+  },
+  {
+    "Key": "リセット",
+    "Value": "Reset"
+  },
+  {
+    "Key": "枠から外す",
+    "Value": "Unassign"
+  },
+  {
+    "Key": "今回だけ配置",
+    "Value": "Place once"
+  },
+  {
+    "Key": "配置して保存",
+    "Value": "Place and save"
+  },
+  {
+    "Key": "登録済みの配置を更新します。",
+    "Value": "Saved positions will be updated."
+  },
+  {
+    "Key": "配置予定 {0} 件",
+    "Value": "Assigned: {0}"
+  },
+  {
+    "Key": "{0} 列 × {1} 行",
+    "Value": "{0} columns × {1} rows"
+  },
+  {
+    "Key": "枠に収まりません。広い範囲を選ぶか、ウィンドウの状態を確認してください。",
+    "Value": "The window did not fit. Select a larger area or check the window state."
   }
 ]

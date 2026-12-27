@@ -790,5 +790,65 @@
   {
     "Key": "すべてのファイル",
     "Value": "Alle Dateien"
+  },
+  {
+    "Key": "分割配置",
+    "Value": "Raster"
+  },
+  {
+    "Key": "行",
+    "Value": "Zeilen"
+  },
+  {
+    "Key": "列",
+    "Value": "Spalten"
+  },
+  {
+    "Key": "起動中のアプリ",
+    "Value": "Laufende Apps"
+  },
+  {
+    "Key": "境界線を動かす",
+    "Value": "Trennlinien verschieben"
+  },
+  {
+    "Key": "左で行数、下で列数を選択。マスをなぞって結合し、アプリをドラッグして配置します。",
+    "Value": "Zeilen links, Spalten unten wählen. Zellen durch Ziehen verbinden und Apps hineinziehen."
+  },
+  {
+    "Key": "元に戻す",
+    "Value": "Rückgängig"
+  },
+  {
+    "Key": "リセット",
+    "Value": "Zurücksetzen"
+  },
+  {
+    "Key": "枠から外す",
+    "Value": "Lösen"
+  },
+  {
+    "Key": "今回だけ配置",
+    "Value": "Einmal anordnen"
+  },
+  {
+    "Key": "配置して保存",
+    "Value": "Anordnen und speichern"
+  },
+  {
+    "Key": "登録済みの配置を更新します。",
+    "Value": "Gespeicherte Positionen werden aktualisiert."
+  },
+  {
+    "Key": "配置予定 {0} 件",
+    "Value": "Zugeordnet: {0}"
+  },
+  {
+    "Key": "{0} 列 × {1} 行",
+    "Value": "{0} Spalten × {1} Zeilen"
+  },
+  {
+    "Key": "枠に収まりません。広い範囲を選ぶか、ウィンドウの状態を確認してください。",
+    "Value": "Das Fenster passt nicht. Wählen Sie einen größeren Bereich oder prüfen Sie den Fensterzustand."
   }
 ]

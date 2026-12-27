@@ -19,6 +19,9 @@ namespace AppLayout
         readonly ConfigStore store;
         readonly DisplayDetection displays;
         readonly object placementSync = new object();
+        internal object PlacementSync { get { return placementSync; } }
+        // placementSync を取得してから読み書きする。編集中も他のウィンドウは通常どおり配置する。
+        internal readonly HashSet<IntPtr> PreviewHandles = new HashSet<IntPtr>();
         readonly AutoResetEvent wake = new AutoResetEvent(false);
         Thread thread;
         volatile bool stopping;
@@ -202,6 +205,7 @@ namespace AppLayout
         {
             lock (placementSync)
             {
+                if(previous!=null && PreviewHandles.Contains(previous.Handle))return 0;
                 DisplayLayout display;
                 lock (store.Sync) display = store.ActiveDisplay;
                 var window = WindowScanner.ReadCurrent(previous, restoreMinimized);

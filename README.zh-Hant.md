@@ -27,17 +27,29 @@ AppLayout 可以儲存 Windows 視窗的位置和大小，並將視窗還原到�
 
 啟動時，AppLayout 會將已最小化的已登錄視窗還原至儲存的位置與大小，僅還原一次。若要保持最小化，請在設定中開啟「啟動時保持最小化」。之後手動最小化的視窗不會再開啟。
 
+## 分割配置
+
+新增分割配置，最多支援18欄×18列。調整配置時，執行中的應用程式視窗會即時移動和縮放。
+
+![分割配置](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/zh-Hant/split.png)
+
+1. 從主視窗或系統匣開啟「分割配置」。按 Ctrl + Alt + Z 即可在開啟時選取目前的應用程式。
+2. 選取螢幕後，在左側選擇橫列數，在下方選擇直欄數。例如，2列4欄可分成8個區域。
+3. 從儲存格內部拖曳到相鄰的儲存格即可合併。將清單中的應用程式拖入區域，視窗會立即移動。
+4. 分隔線預設為鎖定。開啟「移動分隔線」後，就能用滑鼠拖曳調整寬度與高度。
+5. 選取「排列並儲存」。若所有應用程式皆未登錄，也可選擇「僅排列一次」。按 Ctrl + Z 復原上一步，按 Esc 還原原本的配置。
+
 ## 備份和還原設定
 
 在舊電腦上開啟設定，選擇**備份設定**並儲存 JSON 檔案。將檔案複製到新電腦，選擇**從備份還原**。重新啟用自動配置前，請檢查螢幕。
 
 ## 介面截圖
 
-![主介面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/zh-Hant/main-dark.png)
+![主介面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/zh-Hant/main-dark.png)
 
-![主介面（淺色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/zh-Hant/main-light.png)
+![主介面（淺色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/zh-Hant/main-light.png)
 
-![設定與備份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/zh-Hant/settings-backup.png)
+![設定與備份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/zh-Hant/settings-backup.png)
 
 點選主視窗右下角的「關於 AppLayout」即可查看目前版本及開發者發佈的應用程式。若無法開啟 Microsoft Store 應用程式，會在預設瀏覽器中開啟清單。
 

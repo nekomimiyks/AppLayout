@@ -27,17 +27,29 @@ Geben Sie beim Bearbeiten den Startpfad ein oder wählen Sie über „Durchsuche
 
 Beim Start stellt AppLayout minimierte registrierte Fenster einmalig an ihrer gespeicherten Position und in ihrer gespeicherten Größe wieder her. Aktivieren Sie „Minimiert lassen“ in den Einstellungen, um dies zu verhindern. Später minimierte Fenster bleiben minimiert.
 
+## Raster
+
+Mit dem neuen Raster ordnen Sie geöffnete Apps in bis zu 18 Zeilen und 18 Spalten an. Die Fenster passen sich sofort an.
+
+![Raster](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/de/split.png)
+
+1. Öffnen Sie das Raster im Hauptfenster oder im Infobereich. Mit Strg + Alt + Z öffnen Sie es mit der aktiven App als Vorauswahl.
+2. Wählen Sie den Monitor, links die Zeilenzahl und unten die Spaltenzahl. Zwei Zeilen und vier Spalten ergeben acht Bereiche.
+3. Ziehen Sie von der Mitte einer Zelle über benachbarte Zellen, um sie zu verbinden. Ziehen Sie eine App aus der Liste in einen Bereich. Das Fenster wird sofort verschoben.
+4. Die Trennlinien sind zunächst gesperrt. Aktivieren Sie „Trennlinien verschieben“, um Breite und Höhe mit der Maus anzupassen.
+5. Klicken Sie auf „Anordnen und speichern“. Ist keine der Apps registriert, steht auch „Einmal anordnen“ zur Verfügung. Strg + Z macht den letzten Schritt rückgängig. Esc stellt die ursprüngliche Anordnung wieder her.
+
 ## Einstellungen sichern und wiederherstellen
 
 Öffnen Sie auf dem alten PC die Einstellungen und sichern Sie sie als JSON-Datei. Kopieren Sie die Datei auf den neuen PC und wählen Sie **Aus Sicherung wiederherstellen**. Prüfen Sie die Bildschirme, bevor Sie die automatische Anordnung wieder aktivieren.
 
 ## Screenshots
 
-![Hauptfenster im Dunkelmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/de/main-dark.png)
+![Hauptfenster im Dunkelmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/de/main-dark.png)
 
-![Hauptfenster im Hellmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/de/main-light.png)
+![Hauptfenster im Hellmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/de/main-light.png)
 
-![Einstellungen und Sicherung](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/de/settings-backup.png)
+![Einstellungen und Sicherung](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/de/settings-backup.png)
 
 Unter „Über AppLayout“ unten rechts finden Sie die laufende Version und Links zu den veröffentlichten Apps. Falls die Microsoft Store-App nicht geöffnet werden kann, öffnet sich die Seite im Standardbrowser.
 

@@ -136,6 +136,7 @@ namespace AppLayout
         [DataMember(Name = "checkForUpdates", Order = 8, EmitDefaultValue = false)] public bool CheckForUpdates;
         [DataMember(Name = "displayLayouts", Order = 9, EmitDefaultValue = false)] internal List<DisplayLayout> DisplayLayouts;
         [DataMember(Name = "keepMinimizedAtStartup", Order = 10, EmitDefaultValue = false)] public bool KeepMinimizedAtStartup;
+        [DataMember(Name = "splitGrid", Order = 11, EmitDefaultValue = false)] internal int[] SplitGrid;
 
         internal IEnumerable<List<AppEntry>> Layouts
         {

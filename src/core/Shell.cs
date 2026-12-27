@@ -34,6 +34,11 @@ namespace AppLayout {
      try{controller.RestoreNow(new System.Collections.Generic.List<WindowRow>());}
      catch(Exception ex){MessageBox.Show(ex.Message,L.T("配置を変更できませんでした"),MessageBoxButtons.OK,MessageBoxIcon.Error);}
     });
+    var ledger=form as LedgerForm;
+    if(ledger!=null)ledger.EnableSplitShortcut();
+    var splitItem=menu.Items.Add(L.T("分割配置"),null,delegate {
+     if(!exiting && ledger!=null && !form.IsDisposed)form.BeginInvoke((Action)delegate {ledger.OpenSplit(IntPtr.Zero);});
+    });
     menu.Items.Add(new ToolStripSeparator());
     var exitItem = menu.Items.Add(L.T("アプリを終了する"), null, delegate { exiting = true; form.Close(); });
     ReleaseCheck.Update available = null;
@@ -117,6 +122,7 @@ namespace AppLayout {
     };
     updateTimer.Tick += delegate { checkRelease(); };
     EventHandler languageChanged=delegate {
+     splitItem.Text=L.T("分割配置");
      menu.Items[0].Text=L.T("アプリを開く");menu.Items[1].Text=Texts.Restore;exitItem.Text=L.T("アプリを終了する");
      menu.AccessibleName=L.T("AppLayout のメニュー");
      refreshUpdate();

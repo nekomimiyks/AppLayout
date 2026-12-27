@@ -27,17 +27,29 @@ AppLayout은 Windows 창의 위치와 크기를 저장하고 저장된 배치로
 
 시작할 때 최소화된 등록 창을 저장한 위치와 크기로 한 번만 복원합니다. 최소화 상태를 유지하려면 설정에서 ‘시작 시 최소화 유지’를 켜세요. 이후 직접 최소화한 창은 다시 열리지 않습니다.
 
+## 분할 배치
+
+분할 배치를 추가했습니다. 최대 18열 × 18행의 격자에 실행 중인 앱을 배치하면 실제 창의 위치와 크기가 즉시 바뀝니다.
+
+![분할 배치](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/ko/split.png)
+
+1. 메인 창이나 시스템 트레이에서 ‘분할 배치’를 엽니다. Ctrl + Alt + Z를 누르면 현재 앱이 선택된 상태로 열립니다.
+2. 모니터를 선택하고 왼쪽에서 행 수, 아래에서 열 수를 지정합니다. 2행 4열로 설정하면 8개 영역이 됩니다.
+3. 셀 안쪽에서 이웃한 셀까지 드래그하면 셀이 합쳐집니다. 목록에서 앱을 영역으로 끌어 놓으면 창이 바로 이동합니다.
+4. 경계선은 기본적으로 고정됩니다. ‘경계선 이동’을 켜면 마우스로 너비와 높이를 조절할 수 있습니다.
+5. ‘배치 및 저장’을 선택합니다. 모두 미등록 앱이면 ‘한 번만 배치’도 가능합니다. Ctrl + Z로 직전 작업을 취소하고 Esc로 원래 배치로 돌아갑니다.
+
 ## 설정 백업 및 복원
 
 기존 PC에서 설정을 열고 **설정 백업**을 선택해 JSON 파일을 저장합니다. 새 PC로 복사한 뒤 **백업에서 복원**을 선택합니다. 자동 배치를 다시 켜기 전에 모니터를 확인하세요.
 
 ## 스크린샷
 
-![기본 화면(어두운 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/ko/main-dark.png)
+![기본 화면(어두운 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/ko/main-dark.png)
 
-![기본 화면(밝은 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/ko/main-light.png)
+![기본 화면(밝은 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/ko/main-light.png)
 
-![설정 및 백업](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/ko/settings-backup.png)
+![설정 및 백업](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/ko/settings-backup.png)
 
 오른쪽 아래의 AppLayout 정보에서 실행 중인 버전과 개발자가 공개한 앱의 링크를 볼 수 있습니다. Microsoft Store 앱을 열 수 없으면 기본 브라우저에서 목록을 엽니다.
 

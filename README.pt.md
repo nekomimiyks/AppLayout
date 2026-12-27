@@ -27,17 +27,29 @@ Ao editar um layout, digite o caminho de inicialização ou selecione um arquivo
 
 Ao iniciar, o AppLayout restaura uma única vez a posição e o tamanho das janelas cadastradas que estão minimizadas. Para evitar isso, ative “Manter minimizadas” nas configurações. As janelas minimizadas depois continuarão minimizadas.
 
+## Grade
+
+A nova grade permite organizar os aplicativos abertos em até 18 linhas e 18 colunas. As janelas mudam de posição e tamanho em tempo real.
+
+![Grade](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/pt/split.png)
+
+1. Abra Grade na janela principal ou na área de notificação. Use Ctrl + Alt + Z para abrir a grade com o aplicativo ativo selecionado.
+2. Escolha o monitor, o número de linhas à esquerda e o de colunas embaixo. Duas linhas e quatro colunas criam oito áreas.
+3. Arraste de dentro de uma célula até as vizinhas para mesclá-las. Arraste um aplicativo da lista para uma área e a janela se moverá imediatamente.
+4. As divisórias começam bloqueadas. Ative Mover divisórias para ajustar a largura e a altura com o mouse.
+5. Escolha Posicionar e salvar. Se nenhum aplicativo estiver registrado, você também pode usar Posicionar uma vez. Ctrl + Z desfaz a última edição e Esc restaura a disposição original.
+
 ## Backup e restauração das configurações
 
 No PC antigo, abra as configurações e faça um backup em JSON. Copie o arquivo para o novo PC e selecione **Restaurar backup**. Confira os monitores antes de reativar o layout automático.
 
 ## Capturas de tela
 
-![Janela principal no modo escuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/pt/main-dark.png)
+![Janela principal no modo escuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/pt/main-dark.png)
 
-![Janela principal no modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/pt/main-light.png)
+![Janela principal no modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/pt/main-light.png)
 
-![Configurações e backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/300b7a5b8abe32b23be83325bc8c0ec665897e30/pt/settings-backup.png)
+![Configurações e backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/e116800a5ae0954e33e13a3d30fde0f381acc1f7/pt/settings-backup.png)
 
 No canto inferior direito, abra Sobre o AppLayout para ver a versão em uso e os links para os aplicativos publicados. Se o aplicativo Microsoft Store não puder ser aberto, o link abrirá no navegador padrão.
 

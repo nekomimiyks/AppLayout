@@ -42,6 +42,11 @@ namespace AppLayout
         bool arranging;
         readonly Label savedCount, autoStatus, displayStatus, message;
         readonly Button execute, clear;
+        readonly Button split;
+        bool splitShortcut;
+        const int SplitHotkey = 0x4A32;
+        [DllImport("user32.dll")] static extern bool RegisterHotKey(IntPtr window, int id, uint modifiers, uint key);
+        [DllImport("user32.dll")] static extern bool UnregisterHotKey(IntPtr window, int id);
         readonly TableLayoutPanel preferences;
         readonly RowStyle preferencesRow;
         readonly FlowLayoutPanel backupActions;
@@ -93,6 +98,11 @@ namespace AppLayout
             title.Controls.Add(savedCount);
             commands = Flow();
             execute = AppTheme.Button(Texts.Restore, true);
+            split = AppTheme.Button(L.T("分割配置"), false);
+            split.Name = "SplitButton";
+            split.Margin = Pad(0, 0, 8, 4);
+            L.BindText(split, "分割配置");
+            split.Click += delegate { OpenSplit(IntPtr.Zero); };
             clear = new ClearLayoutsButton(Texts.Unsave);
             execute.Margin = Pad(0, 0, 8, 4);
             clear.Margin = Pad(0, 0, 16, 4);
@@ -103,7 +113,7 @@ namespace AppLayout
             settings.Margin = Pad(0, 0, 0, 4);
             settings.BackColor = AppTheme.Background;
             settings.FlatAppearance.BorderColor = AppTheme.Muted;
-            commands.Controls.AddRange(new Control[] { execute, clear, settings });
+            commands.Controls.AddRange(new Control[] { execute, split, clear, settings });
             command.Controls.Add(title, 0, 0); command.Controls.Add(commands, 1, 0);
             root.Controls.Add(command, 0, 0);
 
@@ -236,12 +246,59 @@ namespace AppLayout
                 tips.SetToolTip(enabled,Texts.EnabledTip);tips.SetToolTip(login,Texts.AutoStartTip);
                 tips.SetToolTip(launch,Texts.LaunchMissingTip);tips.SetToolTip(tray,Texts.MinimizeToTrayOnCloseTip);
                 tips.SetToolTip(keepMinimized, Texts.KeepMinimizedTip);
+                UpdateSplitTip();
                 if (updateCheck != null) tips.SetToolTip(updateCheck,L.T("GitHubで新しいバージョンが見つかると通知します。"));
                 UpdateStatusChanged(null, EventArgs.Empty);
                 ReadSettings();RefreshLedger();MeasureGrid();ArrangeCommands();
             });
         }
 
+        void UpdateSplitTip()
+        {
+            if(split!=null && !Disposing && !IsDisposed)
+                tips.SetToolTip(split,splitShortcut ? L.T("分割配置")+"   Ctrl + Alt + Z" : L.T("分割配置"));
+        }
+        internal void EnableSplitShortcut()
+        {
+            HandleCreated+=delegate {
+                splitShortcut=RegisterHotKey(Handle,SplitHotkey,0x4003,(uint)Keys.Z);
+                UpdateSplitTip();
+            };
+            HandleDestroyed+=delegate {
+                if(splitShortcut && IsHandleCreated)UnregisterHotKey(Handle,SplitHotkey);
+                splitShortcut=false;
+            };
+            if(IsHandleCreated)
+            {
+                splitShortcut=RegisterHotKey(Handle,SplitHotkey,0x4003,(uint)Keys.Z);
+                UpdateSplitTip();
+            }
+        }
+        protected override void WndProc(ref Message m)
+        {
+            if(m.Msg==0x0312 && m.WParam.ToInt32()==SplitHotkey && splitShortcut)
+            {
+                var active=Native.GetForegroundWindow();
+                if(!IsDisposed && !Disposing)
+                {
+                    var selected=active==Handle ? IntPtr.Zero : active;
+                    BeginInvoke((Action)delegate { OpenSplit(selected); });
+                }
+                return;
+            }
+            base.WndProc(ref m);
+        }
+        internal void OpenSplit(IntPtr selected)
+        {
+            if(IsDisposed || Disposing || busy || Application.OpenForms.Cast<Form>().Any(f=>f.Modal))return;
+            Perform(delegate {
+                using(var dialog=new SplitDialog(controller,controller.GetSplitLayout(),selected,splitShortcut))
+                {
+                    if(dialog.ShowDialog(this)==DialogResult.OK && dialog.Placed!=IntPtr.Zero)
+                        Native.SetForegroundWindow(dialog.Placed);
+                }
+            });
+        }
         void ReadLanguage() {
             readingLanguage=true;
             try {

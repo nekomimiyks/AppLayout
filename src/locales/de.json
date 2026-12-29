@@ -1,5 +1,9 @@
 [
   {
+    "Key": "AppLayout – ウィンドウ配置の保存と復元",
+    "Value": "AppLayout – Fensterlayouts sichern und laden"
+  },
+  {
     "Key": "\r\nアプリID: ",
     "Value": "\r\nApp-ID: "
   },
@@ -848,8 +852,8 @@
     "Value": "{0} Spalten × {1} Zeilen"
   },
   {
-    "Key": "結合枠の中で、残したいマスをドラッグすると枠が縮みます。",
-    "Value": "Zum Verkleinern die gewünschten Zellen im verbundenen Bereich markieren."
+    "Key": "配置した枠の辺や四隅をドラッグすると、マス単位でサイズを変更できます。",
+    "Value": "Ziehen Sie am Rand oder an einer Ecke, um den Bereich im Raster zu vergrößern oder zu verkleinern."
   },
   {
     "Key": "枠に収まりません。広い範囲を選ぶか、ウィンドウの状態を確認してください。",

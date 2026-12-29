@@ -72,7 +72,7 @@ namespace AppLayout
 
         void Accept()
         {
-            if (list.SelectedItems.Count != 1) { MessageBox.Show(this, L.T("ウィンドウを1つ選んでください。"), "AppLayout"); return; }
+            if (list.SelectedItems.Count != 1) { MessageBox.Show(this, L.T("ウィンドウを1つ選んでください。"), L.T("AppLayout – ウィンドウ配置の保存と復元")); return; }
             Selected = (WinInfo)list.SelectedItems[0].Tag;
             DialogResult = DialogResult.OK;
         }
@@ -427,13 +427,13 @@ namespace AppLayout
 
         void Accept()
         {
-            if (txtName.Text.Trim().Length == 0) { MessageBox.Show(this, L.T("名前を入力してください。"), "AppLayout"); return; }
+            if (txtName.Text.Trim().Length == 0) { MessageBox.Show(this, L.T("名前を入力してください。"), L.T("AppLayout – ウィンドウ配置の保存と復元")); return; }
             var p = Preview();
-            if (p.TitleMode != "none" && p.Title.Length == 0) { MessageBox.Show(this, L.T("タイトル条件を入力するか、「アプリで判定」を選んでください。"), "AppLayout"); return; }
+            if (p.TitleMode != "none" && p.Title.Length == 0) { MessageBox.Show(this, L.T("タイトル条件を入力するか、「アプリで判定」を選んでください。"), L.T("AppLayout – ウィンドウ配置の保存と復元")); return; }
             if (p.TitleMode == "regex")
             {
                 try { new System.Text.RegularExpressions.Regex(p.Title, System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(100)); }
-                catch (ArgumentException) { MessageBox.Show(this, L.T("正規表現の書き方が正しくありません。"), "AppLayout", MessageBoxButtons.OK, MessageBoxIcon.Warning); txtTitle.Focus(); return; }
+                catch (ArgumentException) { MessageBox.Show(this, L.T("正規表現の書き方が正しくありません。"), L.T("AppLayout – ウィンドウ配置の保存と復元"), MessageBoxButtons.OK, MessageBoxIcon.Warning); txtTitle.Focus(); return; }
             }
             string path = EnteredPath();
             if (!string.Equals(path, entry.ExePath ?? "", StringComparison.OrdinalIgnoreCase))

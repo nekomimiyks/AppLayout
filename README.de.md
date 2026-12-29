@@ -1,10 +1,12 @@
-# AppLayout
+# AppLayout – Fensterlayouts sichern und laden
 
 [日本語](README.md) · [English](README.en.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch** · [Português (Brasil)](README.pt.md)
 
 AppLayout speichert die Position und Größe von Windows-Fenstern und stellt gespeicherte Layouts wieder her. Mehrere Monitore und maximierte Fenster werden unterstützt.
 
 Unter „Über die App“ können Sie die App im Microsoft Store bewerten und auf GitHub Funktionen vorschlagen oder Fehler melden.
+
+1.5.3 — Der App-Name beschreibt die Funktion in Ihrer Sprache. Die GitHub-Version erstellt nur bei der Erstinstallation eine Desktopverknüpfung.
 
 ## Download
 
@@ -31,7 +33,7 @@ Beim Start stellt AppLayout minimierte registrierte Fenster einmalig an ihrer ge
 
 Ordnen Sie Apps in einem Raster mit bis zu 18 Zeilen und 18 Spalten an. Wenn Sie das Raster nach einem Neustart öffnen, sehen Sie die gespeicherten Apps für jeden Monitor.
 
-![Raster](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/de/split.png)
+![Raster](docs/images/de/split.png)
 
 1. Öffnen Sie das Raster im Hauptfenster oder im Infobereich. Mit Strg + Alt + Z öffnen Sie es mit der aktiven App als Vorauswahl.
 2. Wählen Sie den Monitor, links die Zeilenzahl und unten die Spaltenzahl. Zwei Zeilen und vier Spalten ergeben acht Bereiche.
@@ -48,11 +50,11 @@ Ordnen Sie Apps in einem Raster mit bis zu 18 Zeilen und 18 Spalten an. Wenn Sie
 
 ## Screenshots
 
-![Hauptfenster im Dunkelmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/de/main-dark.png)
+![Hauptfenster im Dunkelmodus](docs/images/de/main-dark.png)
 
-![Hauptfenster im Hellmodus](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/de/main-light.png)
+![Hauptfenster im Hellmodus](docs/images/de/main-light.png)
 
-![Einstellungen und Sicherung](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/de/settings-backup.png)
+![Einstellungen und Sicherung](docs/images/de/settings-backup.png)
 
 Unter „Über AppLayout“ unten rechts finden Sie die laufende Version und Links zu den veröffentlichten Apps. Falls die Microsoft Store-App nicht geöffnet werden kann, öffnet sich die Seite im Standardbrowser.
 

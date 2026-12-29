@@ -1,10 +1,12 @@
-# AppLayout
+# AppLayout – Salvar e restaurar janelas
 
 [日本語](README.md) · [English](README.en.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · **Português (Brasil)**
 
 O AppLayout salva a posição e o tamanho das janelas do Windows e restaura o layout salvo. O aplicativo oferece suporte a vários monitores e a janelas maximizadas.
 
 Em “Sobre o aplicativo”, você pode avaliar o aplicativo na Microsoft Store e sugerir recursos ou relatar erros no GitHub.
+
+1.5.3 — O nome do aplicativo indica sua função no seu idioma. A versão do GitHub cria um atalho na área de trabalho apenas na primeira instalação.
 
 ## Download
 
@@ -31,7 +33,7 @@ Ao iniciar, o AppLayout restaura uma única vez a posição e o tamanho das jane
 
 Organize os aplicativos em uma grade de até 18 linhas e 18 colunas. Ao abrir a Grade após reiniciar, você verá os aplicativos salvos em cada monitor.
 
-![Grade](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/pt/split.png)
+![Grade](docs/images/pt/split.png)
 
 1. Abra Grade na janela principal ou na área de notificação. Use Ctrl + Alt + Z para abrir a grade com o aplicativo ativo selecionado.
 2. Escolha o monitor, o número de linhas à esquerda e o de colunas embaixo. Duas linhas e quatro colunas criam oito áreas.
@@ -48,11 +50,11 @@ No PC antigo, abra as configurações e faça um backup em JSON. Copie o arquivo
 
 ## Capturas de tela
 
-![Janela principal no modo escuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/pt/main-dark.png)
+![Janela principal no modo escuro](docs/images/pt/main-dark.png)
 
-![Janela principal no modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/pt/main-light.png)
+![Janela principal no modo claro](docs/images/pt/main-light.png)
 
-![Configurações e backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/pt/settings-backup.png)
+![Configurações e backup](docs/images/pt/settings-backup.png)
 
 No canto inferior direito, abra Sobre o AppLayout para ver a versão em uso e os links para os aplicativos publicados. Se o aplicativo Microsoft Store não puder ser aberto, o link abrirá no navegador padrão.
 

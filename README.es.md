@@ -1,10 +1,12 @@
-# AppLayout
+# AppLayout – Guardar y restaurar ventanas
 
 [日本語](README.md) · [English](README.en.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [한국어](README.ko.md) · **Español** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt.md)
 
 AppLayout guarda la posición y el tamaño de las ventanas de Windows y restaura la disposición guardada. Es compatible con varios monitores y ventanas maximizadas.
 
 Desde «Acerca de la app» puedes calificar la aplicación en Microsoft Store y solicitar funciones o informar de errores en GitHub.
+
+1.5.3 — El nombre de la aplicación incluye su función en tu idioma. La versión de GitHub solo crea un acceso directo en el escritorio en la primera instalación.
 
 ## Descarga
 
@@ -31,7 +33,7 @@ Al iniciarse, AppLayout restaura una sola vez la posición y el tamaño de las v
 
 Organiza las aplicaciones en una cuadrícula de hasta 18 filas y 18 columnas. Al volver a abrir Cuadrícula después de reiniciar, verás las aplicaciones guardadas en cada monitor.
 
-![Cuadrícula](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/es/split.png)
+![Cuadrícula](docs/images/es/split.png)
 
 1. Abre Cuadrícula desde la ventana principal o la bandeja del sistema. Pulsa Ctrl + Alt + Z para abrirla con la aplicación activa seleccionada.
 2. Elige el monitor, las filas a la izquierda y las columnas abajo. Dos filas y cuatro columnas crean ocho zonas.
@@ -48,11 +50,11 @@ Abre la configuración en el PC anterior y guarda la copia en JSON. Copia el arc
 
 ## Capturas de pantalla
 
-![Ventana principal en modo oscuro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/es/main-dark.png)
+![Ventana principal en modo oscuro](docs/images/es/main-dark.png)
 
-![Ventana principal en modo claro](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/es/main-light.png)
+![Ventana principal en modo claro](docs/images/es/main-light.png)
 
-![Ajustes y copia de seguridad](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/es/settings-backup.png)
+![Ajustes y copia de seguridad](docs/images/es/settings-backup.png)
 
 En la esquina inferior derecha, selecciona Acerca de AppLayout para ver la versión en uso y los enlaces a las aplicaciones del desarrollador. Si no se puede abrir la aplicación Microsoft Store, se abre el navegador predeterminado.
 

@@ -290,8 +290,8 @@ namespace AppLayout
             state.ForeColor=ambiguous?AppTheme.Warning:AppTheme.Muted;
             once.Visible=!known;once.Enabled=n>0 && !known;save.Enabled=grid.Edited && !ambiguous;
             remove.Enabled=grid.Apps.ContainsKey(grid.Selected);undo.Enabled=grid.CanUndo;
-            hint.Text=remove.Enabled && grid.Apps[grid.Selected].Window!=null && grid.Model.Parts(grid.Selected).Count>1
-                ?L.T("結合枠の中で、残したいマスをドラッグすると枠が縮みます。")
+            hint.Text=remove.Enabled && grid.Apps[grid.Selected].Window!=null
+                ?L.T("配置した枠の辺や四隅をドラッグすると、マス単位でサイズを変更できます。")
                 :L.T("左で行数、下で列数を選択。マスをなぞって結合し、アプリをドラッグして配置します。");
             var zone=grid.Selection;
             size.Text=zone.IsEmpty?"":zone.Width+" × "+zone.Height+" px";

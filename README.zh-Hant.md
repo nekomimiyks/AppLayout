@@ -1,10 +1,12 @@
-# AppLayout
+# AppLayout – 儲存與還原視窗配置
 
 [日本語](README.md) · [English](README.en.md) · [简体中文](README.zh-Hans.md) · **繁體中文** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt.md)
 
 AppLayout 可以儲存 Windows 視窗的位置和大小，並將視窗還原到已儲存的配置。支援多部顯示器和最大化視窗。
 
 在「關於此應用程式」中，可前往 Microsoft Store 評分，或在 GitHub 上建議新功能及回報問題。
+
+1.5.3 — 應用程式名稱現在包含本地化功能說明。GitHub 版只在首次安裝時建立桌面捷徑，更新時不會還原已刪除的捷徑。
 
 ## 下載
 
@@ -31,7 +33,7 @@ AppLayout 可以儲存 Windows 視窗的位置和大小，並將視窗還原到�
 
 分割配置最多支援 18 欄 × 18 列。重新啟動後再開啟時，每台螢幕都會顯示已儲存的應用程式。
 
-![分割配置](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/zh-Hant/split.png)
+![分割配置](docs/images/zh-Hant/split.png)
 
 1. 從主視窗或系統匣開啟「分割配置」。按 Ctrl + Alt + Z 即可在開啟時選取目前的應用程式。
 2. 選取螢幕後，在左側選擇橫列數，在下方選擇直欄數。例如，2列4欄可分成8個區域。
@@ -48,11 +50,11 @@ AppLayout 可以儲存 Windows 視窗的位置和大小，並將視窗還原到�
 
 ## 介面截圖
 
-![主介面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/zh-Hant/main-dark.png)
+![主介面（深色模式）](docs/images/zh-Hant/main-dark.png)
 
-![主介面（淺色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/zh-Hant/main-light.png)
+![主介面（淺色模式）](docs/images/zh-Hant/main-light.png)
 
-![設定與備份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/zh-Hant/settings-backup.png)
+![設定與備份](docs/images/zh-Hant/settings-backup.png)
 
 點選主視窗右下角的「關於 AppLayout」即可查看目前版本及開發者發佈的應用程式。若無法開啟 Microsoft Store 應用程式，會在預設瀏覽器中開啟清單。
 

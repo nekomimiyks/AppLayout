@@ -1,4 +1,4 @@
-# AppLayout
+# AppLayout – ウィンドウ配置の保存と復元
 
 **日本語** · [English](README.en.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt.md)
 
@@ -6,13 +6,15 @@ Windowsのウィンドウの位置とサイズを保存し、登録した配置�
 
 「アプリについて」から、Microsoft Storeでの評価と、GitHubでの機能リクエスト・不具合報告ができるようになりました。
 
+1.5.3 — アプリ名に各言語の機能説明を追加しました。GitHub版は初回インストール時にデスクトップショートカットを作成します。更新時には削除したショートカットを復元しません。
+
 ## ダウンロード
 
 [GitHub Releasesから最新版をダウンロード](https://github.com/nekomimiyks/AppLayout/releases/latest)
 
 `AppLayout-Setup.exe` を実行します。インストールの「完了」を押すと、すぐに AppLayout を起動するか確認されます。「いいえ」を選んだ場合は、後でスタートメニューから開けます。
 
-アップデートも同じ手順です。更新先のAppLayoutが起動中なら、インストーラーが終了させてから更新します。設定は引き継がれます。インストール時にデスクトップへのショートカットを作成できます。
+アップデートも同じ手順です。更新先のAppLayoutが起動中なら、インストーラーが終了させてから更新します。設定は引き継がれます。初回インストール時だけデスクトップショートカットを作成します。
 
 GitHub版の「設定を開く」で「更新を自動で確認」をONにすると、新版が見つかったときに更新ボタンが表示されます。ボタンを押すとインストーラーが起動します。Microsoft Store版はStoreから更新されます。
 
@@ -34,7 +36,7 @@ GitHub版の「設定を開く」で「更新を自動で確認」をONにする
 
 分割配置では、最大18列×18行のグリッドにアプリを並べられます。再起動後に開くと、モニターごとに登録したアプリが表示されます。
 
-![分割配置](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/ja/split.png)
+![分割配置](docs/images/ja/split.png)
 
 1. メイン画面かトレイの「分割配置」を開きます。手前のアプリを選んで開くには Ctrl + Alt + Z を押します。
 2. モニターを選び、左で行数、下で列数を指定します。左を2、下を4にすると8分割です。
@@ -49,7 +51,7 @@ GitHub版の「設定を開く」で「更新を自動で確認」をONにする
 
 右上の **「設定を開く」** を押すと、バックアップと復元のボタンが表示されます。
 
-![設定画面。「設定をバックアップ」と「バックアップから復元」のボタン](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/ja/settings-backup.png)
+![設定画面。「設定をバックアップ」と「バックアップから復元」のボタン](docs/images/ja/settings-backup.png)
 
 1. 元のPCで **「設定をバックアップ」** を押し、JSONファイルを保存します。
 2. USBメモリやOneDriveなどで、保存したJSONを新しいPCにコピーします。
@@ -60,16 +62,16 @@ GitHub版の「設定を開く」で「更新を自動で確認」をONにする
 
 ## スクリーンショット
 
-![メイン画面（ダーク）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/ja/main-dark.png)
+![メイン画面（ダーク）](docs/images/ja/main-dark.png)
 
-![メイン画面（ライト）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/ja/main-light.png)
+![メイン画面（ライト）](docs/images/ja/main-light.png)
 
 メイン画面の右下にある「アプリについて」から、実行中のバージョンと開発元の公開アプリ一覧を確認できます。Microsoft StoreのリンクはStoreアプリを優先し、開けない場合は既定のブラウザーで表示します。
 
 
 ## ソースからビルド
 
-インストーラーを作る場合は、Inno Setup の `ISCC.exe` のパスを `-Compiler` に指定して `installer\pack.ps1 -Version 1.5.2 -OutDir .\dist` を実行します。
+インストーラーを作る場合は、Inno Setup の `ISCC.exe` のパスを `-Compiler` に指定して `installer\pack.ps1 -Version 1.5.3 -OutDir .\dist` を実行します。
 
 WindowsのPowerShellで次を実行します。Windowsの.NET Frameworkコンパイラで `AppLayout.exe` が生成されます。
 

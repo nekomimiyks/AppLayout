@@ -46,11 +46,22 @@ namespace AppLayout
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
                 ConfigStore store = null;
-                try { store = ConfigStore.OpenDefault(); store.Load(); }
+                try
+                {
+                    store = ConfigStore.OpenDefault();
+#if STORE_BUILD
+                    bool firstLaunch = args.Length == 0 && !File.Exists(store.Path)
+                        && !Directory.Exists(Path.GetDirectoryName(store.Path));
+#endif
+                    store.Load();
+#if STORE_BUILD
+                    StoreShortcut.Offer(firstLaunch);
+#endif
+                }
                 catch (Exception ex)
                 {
                     L.SetLanguage("auto");
-                    MessageBox.Show(L.T("設定ファイルを読み込めませんでした。\n") + (store == null ? "" : store.Path + "\n\n") + ex.Message, "AppLayout", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(L.T("設定ファイルを読み込めませんでした。\n") + (store == null ? "" : store.Path + "\n\n") + ex.Message, L.T("AppLayout – ウィンドウ配置の保存と復元"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
                 L.SetLanguage(store.Config.Language);

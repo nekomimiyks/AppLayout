@@ -1,10 +1,12 @@
-# AppLayout
+# AppLayout – 保存和恢复窗口布局
 
 [日本語](README.md) · [English](README.en.md) · **简体中文** · [繁體中文](README.zh-Hant.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt.md)
 
 AppLayout 可以保存 Windows 窗口的位置和大小，并将窗口恢复到已保存的布局。支持多显示器和最大化窗口。
 
 在“关于此应用”中，可以前往 Microsoft Store 评价应用，或在 GitHub 上建议新功能和报告问题。
+
+1.5.3 — 应用名称现在包含本地化功能说明。GitHub 版仅在首次安装时创建桌面快捷方式，更新时不会恢复已删除的快捷方式。
 
 ## 下载
 
@@ -31,7 +33,7 @@ AppLayout 可以保存 Windows 窗口的位置和大小，并将窗口恢复到�
 
 分区布局支持最多 18 列 × 18 行。重启后再次打开时，每台显示器都会显示已保存的应用。
 
-![分区布局](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/zh-Hans/split.png)
+![分区布局](docs/images/zh-Hans/split.png)
 
 1. 从主窗口或系统托盘打开“分区布局”。按 Ctrl + Alt + Z 可在打开时选中当前应用。
 2. 选择显示器，在左侧选择行数，在下方选择列数。例如，2行4列可分成8个区域。
@@ -48,11 +50,11 @@ AppLayout 可以保存 Windows 窗口的位置和大小，并将窗口恢复到�
 
 ## 界面截图
 
-![主界面（深色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/zh-Hans/main-dark.png)
+![主界面（深色模式）](docs/images/zh-Hans/main-dark.png)
 
-![主界面（浅色模式）](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/zh-Hans/main-light.png)
+![主界面（浅色模式）](docs/images/zh-Hans/main-light.png)
 
-![设置与备份](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/zh-Hans/settings-backup.png)
+![设置与备份](docs/images/zh-Hans/settings-backup.png)
 
 点击主窗口右下角的“关于 AppLayout”可查看当前版本和开发者发布的应用。无法打开 Microsoft Store 应用时，将在默认浏览器中打开列表。
 

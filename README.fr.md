@@ -1,10 +1,12 @@
-# AppLayout
+# AppLayout – Enregistrer et restaurer les fenêtres
 
 [日本語](README.md) · [English](README.en.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Français** · [Deutsch](README.de.md) · [Português (Brasil)](README.pt.md)
 
 AppLayout enregistre la position et la taille de vos fenêtres Windows et restaure la disposition enregistrée. Il prend en charge plusieurs moniteurs et les fenêtres agrandies.
 
 Dans « À propos », vous pouvez évaluer l’application dans le Microsoft Store et proposer une fonctionnalité ou signaler un bug sur GitHub.
+
+1.5.3 — Le nom de l’application indique sa fonction dans votre langue. La version GitHub crée un raccourci sur le bureau uniquement à la première installation.
 
 ## Téléchargement
 
@@ -31,7 +33,7 @@ Au démarrage, AppLayout restaure une seule fois la position et la taille des fe
 
 La grille peut contenir jusqu’à 18 lignes et 18 colonnes. Après un redémarrage, ouvrez Grille pour retrouver les applications enregistrées sur chaque écran.
 
-![Grille](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/fr/split.png)
+![Grille](docs/images/fr/split.png)
 
 1. Ouvrez Grille depuis la fenêtre principale ou la zone de notification. Ctrl + Alt + Z ouvre la grille avec l’application active sélectionnée.
 2. Choisissez l’écran, puis le nombre de lignes à gauche et de colonnes en bas. Deux lignes et quatre colonnes donnent huit zones.
@@ -48,11 +50,11 @@ Sur l’ancien PC, ouvrez les paramètres et créez une sauvegarde JSON. Copiez 
 
 ## Captures d’écran
 
-![Fenêtre principale en mode sombre](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/fr/main-dark.png)
+![Fenêtre principale en mode sombre](docs/images/fr/main-dark.png)
 
-![Fenêtre principale en mode clair](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/fr/main-light.png)
+![Fenêtre principale en mode clair](docs/images/fr/main-light.png)
 
-![Paramètres et sauvegarde](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/fr/settings-backup.png)
+![Paramètres et sauvegarde](docs/images/fr/settings-backup.png)
 
 En bas à droite, ouvrez À propos d’AppLayout pour voir la version en cours et les liens vers les applications publiées. Si l’application Microsoft Store ne peut pas s’ouvrir, le lien s’ouvre dans le navigateur par défaut.
 

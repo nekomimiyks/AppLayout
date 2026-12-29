@@ -1,10 +1,12 @@
-# AppLayout
+# AppLayout – Save and Restore Window Layouts
 
 [日本語](README.md) · **English** · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt.md)
 
 AppLayout saves the position and size of Windows application windows and restores your saved layouts. It supports multiple monitors and maximized windows.
 
 Open About to rate the app in Microsoft Store, request a feature or report a bug on GitHub.
+
+1.5.3 — The app name now describes its function in your language. The GitHub installer creates a desktop shortcut only on first install. Updates leave deleted shortcuts removed.
 
 ## Download
 
@@ -31,7 +33,7 @@ At startup, AppLayout restores minimized registered windows to their saved posit
 
 Arrange apps on a grid of up to 18 columns and 18 rows. When you reopen Grid layout after a restart, each monitor shows its saved apps.
 
-![Grid layout](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/en/split.png)
+![Grid layout](docs/images/en/split.png)
 
 1. Open Grid layout from the main window or the tray. Press Ctrl + Alt + Z to start with the active app selected.
 2. Choose a monitor. Pick rows on the left and columns along the bottom. Two rows and four columns give you eight zones.
@@ -48,11 +50,11 @@ On the old PC, open settings and choose **Back up settings**. Copy the JSON file
 
 ## Screenshots
 
-![Main window in dark mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/en/main-dark.png)
+![Main window in dark mode](docs/images/en/main-dark.png)
 
-![Main window in light mode](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/en/main-light.png)
+![Main window in light mode](docs/images/en/main-light.png)
 
-![Settings and backup](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/en/settings-backup.png)
+![Settings and backup](docs/images/en/settings-backup.png)
 
 Select About AppLayout in the lower-right corner to see the running version and links to the developer’s published apps. If the Microsoft Store app cannot open, the link opens in your default browser.
 

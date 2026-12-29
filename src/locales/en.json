@@ -1,5 +1,9 @@
 [
   {
+    "Key": "AppLayout – ウィンドウ配置の保存と復元",
+    "Value": "AppLayout – Save and Restore Window Layouts"
+  },
+  {
     "Key": "\r\nアプリID: ",
     "Value": "\r\nApp ID: "
   },
@@ -848,8 +852,8 @@
     "Value": "{0} columns × {1} rows"
   },
   {
-    "Key": "結合枠の中で、残したいマスをドラッグすると枠が縮みます。",
-    "Value": "Drag over the cells to keep inside the merged zone to shrink it."
+    "Key": "配置した枠の辺や四隅をドラッグすると、マス単位でサイズを変更できます。",
+    "Value": "Drag an edge or corner of an assigned zone to resize it in grid steps."
   },
   {
     "Key": "枠に収まりません。広い範囲を選ぶか、ウィンドウの状態を確認してください。",

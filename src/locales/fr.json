@@ -1,5 +1,9 @@
 [
   {
+    "Key": "AppLayout – ウィンドウ配置の保存と復元",
+    "Value": "AppLayout – Enregistrer et restaurer les fenêtres"
+  },
+  {
     "Key": "\r\nアプリID: ",
     "Value": "\r\nID de l’application : "
   },
@@ -848,8 +852,8 @@
     "Value": "{0} colonnes × {1} lignes"
   },
   {
-    "Key": "結合枠の中で、残したいマスをドラッグすると枠が縮みます。",
-    "Value": "Dans la zone fusionnée, faites glisser la souris sur les cases à conserver."
+    "Key": "配置した枠の辺や四隅をドラッグすると、マス単位でサイズを変更できます。",
+    "Value": "Faites glisser un bord ou un coin de la zone attribuée pour la redimensionner par cases."
   },
   {
     "Key": "枠に収まりません。広い範囲を選ぶか、ウィンドウの状態を確認してください。",

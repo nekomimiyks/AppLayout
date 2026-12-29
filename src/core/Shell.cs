@@ -105,7 +105,7 @@ namespace AppLayout {
        installing=false;
        refreshUpdate();
        MessageBox.Show(form,L.T("アップデートを開始できませんでした。時間をおいて再試行してください。"),
-        "AppLayout",MessageBoxButtons.OK,MessageBoxIcon.Error);
+        L.T("AppLayout – ウィンドウ配置の保存と復元"),MessageBoxButtons.OK,MessageBoxIcon.Error);
       },null); } catch(InvalidOperationException) { if(path!=null)ReleaseCheck.RemoveDownload(path); }
      });
     };
@@ -127,7 +127,7 @@ namespace AppLayout {
        refreshUpdate();
        if(latest.Version==notified)return;
        notified=latest.Version;
-       tray.ShowBalloonTip(6500,"AppLayout",L.F("新しいバージョン v{0} があります。設定から更新できます。",latest.Version),ToolTipIcon.Info);
+       tray.ShowBalloonTip(6500,L.T("AppLayout – ウィンドウ配置の保存と復元"),L.F("新しいバージョン v{0} があります。設定から更新できます。",latest.Version),ToolTipIcon.Info);
       },null); } catch(InvalidOperationException) { }
      });
     };
@@ -140,6 +140,7 @@ namespace AppLayout {
     };
     updateTimer.Tick += delegate { checkRelease(); };
     EventHandler languageChanged=delegate {
+     tray.Text=L.T("AppLayout – ウィンドウ配置の保存と復元");
      splitItem.Text=L.T("分割配置");
      menu.Items[0].Text=L.T("アプリを開く");menu.Items[1].Text=Texts.Restore;exitItem.Text=L.T("アプリを終了する");
      menu.AccessibleName=L.T("AppLayout のメニュー");
@@ -152,7 +153,7 @@ namespace AppLayout {
     };
     menu.Opening+=delegate {refreshLanguage();};
     form.Activated+=delegate {refreshLanguage();};
-    tray.Icon = icon; tray.Text = "AppLayout"; tray.ContextMenuStrip = menu; tray.Visible = true; tray.DoubleClick += delegate { show(); };
+    tray.Icon = icon; tray.Text = L.T("AppLayout – ウィンドウ配置の保存と復元"); tray.ContextMenuStrip = menu; tray.Visible = true; tray.DoubleClick += delegate { show(); };
     form.Resize += delegate {
      if(form.WindowState==FormWindowState.Minimized && form.IsHandleCreated &&
         Native.IsWindowEnabled(form.Handle)) {

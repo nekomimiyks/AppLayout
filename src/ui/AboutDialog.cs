@@ -29,7 +29,7 @@ namespace AppLayout
 
             var content = new TableLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 ColumnCount = 1, Dock = DockStyle.Fill, Padding = new Padding(Ui.S(20)), Margin = Padding.Empty };
-            var name = new Label { AutoSize = true, Text = "AppLayout", Margin = new Padding(0, 0, 0, Ui.S(6)) };
+            var name = new Label { AutoSize = true, Text = L.T("AppLayout – ウィンドウ配置の保存と復元"), Margin = new Padding(0, 0, 0, Ui.S(6)) };
             var version = new Label { Name = "AboutVersion", AutoSize = true, Text = L.F("バージョン: {0}", RunningVersion()),
                 ForeColor = AppTheme.Muted, Margin = new Padding(0, 0, 0, Ui.S(16)) };
             var github = MakeLink(L.T("GitHubの公開アプリ"), GitHubUrl);

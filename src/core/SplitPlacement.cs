@@ -86,7 +86,10 @@ namespace AppLayout
         }
         internal List<Rectangle> Parts(int index)
         {
-            var cell=Cells[index];
+            return Parts(Cells[index]);
+        }
+        internal List<Rectangle> Parts(Rectangle cell)
+        {
             return tiles.FindAll(t=>cell.Contains(t));
         }
         internal void Separate(int index)

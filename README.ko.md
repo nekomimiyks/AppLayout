@@ -1,10 +1,12 @@
-# AppLayout
+# AppLayout – 창 배치 저장 및 복원
 
 [日本語](README.md) · [English](README.en.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt.md)
 
 AppLayout은 Windows 창의 위치와 크기를 저장하고 저장된 배치로 되돌리는 앱입니다. 여러 모니터와 최대화된 창을 지원합니다.
 
 앱 정보에서 Microsoft Store에 평점을 남기거나 GitHub에서 기능을 요청하고 버그를 신고할 수 있습니다.
+
+1.5.3 — 앱 이름에 한국어 기능 설명을 추가했습니다. GitHub 버전은 처음 설치할 때만 바탕 화면 바로 가기를 만듭니다.
 
 ## 다운로드
 
@@ -31,7 +33,7 @@ AppLayout은 Windows 창의 위치와 크기를 저장하고 저장된 배치로
 
 분할 배치는 최대 18열 × 18행을 지원합니다. 다시 시작한 후 분할 배치를 열면 모니터별로 저장된 앱이 표시됩니다.
 
-![분할 배치](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/ko/split.png)
+![분할 배치](docs/images/ko/split.png)
 
 1. 메인 창이나 시스템 트레이에서 ‘분할 배치’를 엽니다. Ctrl + Alt + Z를 누르면 현재 앱이 선택된 상태로 열립니다.
 2. 모니터를 선택하고 왼쪽에서 행 수, 아래에서 열 수를 지정합니다. 2행 4열로 설정하면 8개 영역이 됩니다.
@@ -48,11 +50,11 @@ AppLayout은 Windows 창의 위치와 크기를 저장하고 저장된 배치로
 
 ## 스크린샷
 
-![기본 화면(어두운 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/ko/main-dark.png)
+![기본 화면(어두운 모드)](docs/images/ko/main-dark.png)
 
-![기본 화면(밝은 모드)](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/ko/main-light.png)
+![기본 화면(밝은 모드)](docs/images/ko/main-light.png)
 
-![설정 및 백업](https://raw.githubusercontent.com/nekomimiyks/AppLayout/4552b1791aad74522af7d0acf035fbcfb12dbbed/ko/settings-backup.png)
+![설정 및 백업](docs/images/ko/settings-backup.png)
 
 오른쪽 아래의 AppLayout 정보에서 실행 중인 버전과 개발자가 공개한 앱의 링크를 볼 수 있습니다. Microsoft Store 앱을 열 수 없으면 기본 브라우저에서 목록을 엽니다.
 

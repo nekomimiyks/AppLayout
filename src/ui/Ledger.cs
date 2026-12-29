@@ -71,7 +71,7 @@ namespace AppLayout
             AppTheme.Apply(this);
             windowIcon = AppIcon.Create();
             Icon = windowIcon;
-            Text = "AppLayout";
+            Text = L.T("AppLayout – ウィンドウ配置の保存と復元");
             StartPosition = FormStartPosition.Manual;
             var work = Screen.FromPoint(StartupPoint()).WorkingArea;
             Size initial = FitStartupSize(Ui.Sz(860, 440), Size - ClientSize, work, Ui.S(14));
@@ -240,6 +240,7 @@ namespace AppLayout
             };
             L.Attach(this,delegate {
                 controller.ClearMessage();
+                Text = L.T("AppLayout – ウィンドウ配置の保存と復元");
                 ReadLanguage();
                 settings.Text=L.T(preferences.Visible?"設定を閉じる":"設定を開く");
                 settings.AccessibleName=settings.Text;
